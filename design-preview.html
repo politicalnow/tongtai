@@ -1,0 +1,3527 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>同台 — 藝術工作者社群視覺稿</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      /* Canvas & Surfaces */
+      --bg-canvas: #FAF8F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2EFEA;
+      --bg-stage: #18181A;
+      --bg-stage-soft: #252427;
+
+      /* Text */
+      --text-primary: #1A1918;
+      --text-secondary: #5E5B56;
+      --text-tertiary: #8D8880;
+      --text-inverse: #FAF8F5;
+      --text-inverse-muted: rgba(250, 248, 245, 0.72);
+
+      /* Borders */
+      --border-hairline: #E6E1D9;
+      --border-strong: #D4CEC4;
+      --border-dark: rgba(255, 255, 255, 0.14);
+
+      /* Accents */
+      --accent-vermilion: #9E2A2B;
+      --accent-vermilion-hover: #832122;
+      --accent-vermilion-soft: #F7ECEA;
+      --accent-teal: #2E524E;
+      --accent-teal-soft: #EBF1F0;
+      --accent-amber: #A67C3E;
+      --accent-amber-soft: #F5EFE4;
+
+      /* Typography */
+      --font-serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+      --font-sans: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, sans-serif;
+
+      /* Radii */
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --radius-pill: 999px;
+
+      /* Shadows */
+      --shadow-soft: 0 2px 14px rgba(26, 25, 24, 0.045);
+      --shadow-float: 0 12px 32px rgba(26, 25, 24, 0.12);
+
+      /* Motion */
+      --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-fast: 180ms;
+      --dur-base: 260ms;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #EAE5DD;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    /* ========== Desktop Presentation Stage ========== */
+    .stage-shell {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 44px;
+      padding: 32px 24px 48px;
+    }
+
+    .reviewer-panel {
+      width: 280px;
+      position: sticky;
+      top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .reviewer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .reviewer-seal {
+      width: 34px;
+      height: 34px;
+      border-radius: 7px;
+      background: var(--accent-vermilion);
+      color: var(--text-inverse);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+
+    .reviewer-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.2;
+    }
+
+    .reviewer-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .reviewer-card {
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(26, 25, 24, 0.08);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+
+    .reviewer-section-label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: var(--text-tertiary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .quick-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .quick-nav-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background var(--dur-fast) var(--ease-editorial), color var(--dur-fast) var(--ease-editorial);
+    }
+
+    .quick-nav-btn:hover {
+      background: rgba(26, 25, 24, 0.05);
+      color: var(--text-primary);
+    }
+
+    .quick-nav-btn.is-active {
+      background: var(--bg-stage);
+      color: var(--text-inverse);
+      font-weight: 500;
+    }
+
+    .quick-nav-meta {
+      font-size: 11.5px;
+      opacity: 0.7;
+    }
+
+    .reviewer-note {
+      font-size: 12.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+
+    .swatch-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .swatch {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid rgba(26, 25, 24, 0.12);
+    }
+
+    /* ========== Mobile Device Frame ========== */
+    .phone-frame {
+      width: 393px;
+      height: 852px;
+      background: var(--bg-canvas);
+      border-radius: 40px;
+      box-shadow:
+        0 28px 70px rgba(24, 22, 19, 0.16),
+        0 2px 12px rgba(24, 22, 19, 0.06),
+        0 0 0 1px rgba(26, 25, 24, 0.1);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .app-viewport {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+      position: relative;
+      padding-bottom: 84px;
+      background: var(--bg-canvas);
+    }
+
+    .app-viewport::-webkit-scrollbar {
+      width: 0;
+      display: none;
+    }
+
+    /* ========== App Header ========== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(250, 248, 245, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 14px 20px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 56px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: var(--accent-vermilion);
+      color: var(--text-inverse);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 11px;
+      line-height: 1.02;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--text-primary);
+    }
+
+    .header-page-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-pill);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: background var(--dur-fast) var(--ease-editorial), color var(--dur-fast);
+    }
+
+    .icon-btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .icon-btn-back {
+      margin-left: -8px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .header-text-btn {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      transition: border-color var(--dur-fast), color var(--dur-fast);
+    }
+
+    .header-text-btn:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    /* ========== Typography Helpers ========== */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eyebrow-accent {
+      color: var(--accent-vermilion);
+    }
+
+    .serif-title {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1.32;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .optical-book-title {
+      margin-left: -0.42em;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ========== Avatars (Circular = People) ========== */
+    .avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-inverse);
+      flex-shrink: 0;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 0;
+    }
+
+    .avatar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+      pointer-events: none;
+    }
+
+    .avatar-sm { width: 30px; height: 30px; font-size: 12px; }
+    .avatar-md { width: 42px; height: 42px; font-size: 16px; }
+    .avatar-lg { width: 64px; height: 64px; font-size: 24px; }
+
+    /* Curated Gallery Portrait Tones */
+    .av-lin   { background: linear-gradient(145deg, #8F3432, #632120); }
+    .av-ye    { background: linear-gradient(145deg, #365C57, #223B38); }
+    .av-xie   { background: linear-gradient(145deg, #745D4D, #4E3E33); }
+    .av-gao   { background: linear-gradient(145deg, #4B5544, #2F362B); }
+    .av-wu    { background: linear-gradient(145deg, #3D4E3B, #253024); }
+    .av-zhou  { background: linear-gradient(145deg, #35476B, #212D45); }
+    .av-chen  { background: linear-gradient(145deg, #2B3648, #1A212C); }
+    .av-zheng { background: linear-gradient(145deg, #49443F, #2D2A27); }
+    .av-jian  { background: linear-gradient(145deg, #63493B, #3E2E25); }
+    .av-huang { background: linear-gradient(145deg, #7A374C, #4D2130); }
+    .av-luo   { background: linear-gradient(145deg, #693E4A, #452831); }
+    .av-zhang { background: linear-gradient(145deg, #7C5C38, #513B23); }
+
+    .avatar-stack {
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .avatar-stack .avatar {
+      width: 28px;
+      height: 28px;
+      font-size: 11px;
+      border: 2px solid var(--bg-canvas);
+      margin-left: -8px;
+    }
+
+    .avatar-stack .avatar:first-child {
+      margin-left: 0;
+    }
+
+    .avatar-stack-white .avatar {
+      border-color: var(--bg-surface);
+    }
+
+    /* ========== Badges & Chips ========== */
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      line-height: 1.3;
+    }
+
+    .status-upcoming {
+      background: var(--accent-vermilion-soft);
+      color: var(--accent-vermilion);
+    }
+    .status-upcoming .status-dot { background: var(--accent-vermilion); }
+
+    .status-rehearsal {
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+    }
+    .status-rehearsal .status-dot { background: var(--accent-teal); }
+
+    .status-exhibition {
+      background: var(--accent-amber-soft);
+      color: #825E28;
+    }
+    .status-exhibition .status-dot { background: var(--accent-amber); }
+
+    .status-past {
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .role-tag {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+      line-height: 1.4;
+    }
+
+    .co-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--accent-vermilion);
+    }
+
+    /* ========== Sections & Dividers ========== */
+    .section-pad {
+      padding: 20px 20px 0;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+      margin: 0;
+    }
+
+    .section-link {
+      font-size: 12.5px;
+      color: var(--text-tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .section-link:hover {
+      color: var(--text-primary);
+    }
+
+    .hairline {
+      height: 1px;
+      background: var(--border-hairline);
+      border: none;
+      margin: 0;
+    }
+
+    /* ========== View Containers ========== */
+    .screen {
+      display: none;
+      animation: screenFade var(--dur-base) var(--ease-editorial);
+    }
+
+    .screen.is-active {
+      display: block;
+    }
+
+    @keyframes screenFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ========== FEED SCREEN ========== */
+    .composer-strip {
+      margin: 14px 20px 0;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: calc(100% - 40px);
+      text-align: left;
+      transition: border-color var(--dur-fast), box-shadow var(--dur-fast);
+    }
+
+    .composer-strip:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .composer-placeholder {
+      flex: 1;
+      font-size: 14px;
+      color: var(--text-tertiary);
+    }
+
+    .composer-cta {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    /* Horizontal Active Productions Rail */
+    .rail-scroll {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 2px 20px 8px;
+      scroll-snap-type: x proximity;
+    }
+
+    .rail-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mini-prod-card {
+      width: 248px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      text-align: left;
+      transition: transform var(--dur-fast) var(--ease-editorial), border-color var(--dur-fast);
+    }
+
+    .mini-prod-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .mini-prod-visual {
+      height: 82px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: flex-end;
+      padding: 10px 12px;
+    }
+
+    .mini-prod-body {
+      padding: 12px 14px 14px;
+    }
+
+    .mini-prod-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      margin: 2px 0 4px -0.42em;
+    }
+
+    .mini-prod-meta {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-prod-role {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Feed Post Cards */
+    .feed-list {
+      margin-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .post-item {
+      padding: 20px 20px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: var(--bg-canvas);
+    }
+
+    .post-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+    }
+
+    .post-author-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .post-author-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .post-author-name {
+      font-weight: 600;
+      font-size: 14.5px;
+      color: var(--text-primary);
+    }
+
+    .post-author-name:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .post-rel-chip {
+      font-size: 11px;
+      color: var(--accent-vermilion);
+      background: var(--accent-vermilion-soft);
+      padding: 1px 7px;
+      border-radius: var(--radius-pill);
+      font-weight: 500;
+    }
+
+    .post-meta {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      margin-top: 1px;
+    }
+
+    .post-body {
+      margin: 12px 0 0;
+      font-size: 14.5px;
+      line-height: 1.72;
+      color: var(--text-primary);
+      letter-spacing: 0.01em;
+    }
+
+    .post-media {
+      margin-top: 13px;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      position: relative;
+    }
+
+    .post-media-caption {
+      padding: 8px 12px;
+      background: var(--bg-surface);
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .post-prod-ref {
+      margin-top: 12px;
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      text-align: left;
+      transition: border-color var(--dur-fast);
+    }
+
+    .post-prod-ref:hover {
+      border-color: var(--border-strong);
+    }
+
+    .post-prod-ref-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .prod-thumb-mini {
+      width: 34px;
+      height: 34px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .post-prod-ref-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .post-prod-ref-sub {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .post-actions {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      padding: 4px 2px;
+      transition: color var(--dur-fast), transform var(--dur-fast);
+    }
+
+    .action-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .action-btn.is-liked {
+      color: var(--accent-vermilion);
+      font-weight: 500;
+    }
+
+    .action-btn.is-liked svg {
+      fill: var(--accent-vermilion);
+      stroke: var(--accent-vermilion);
+      animation: likePop 260ms var(--ease-editorial);
+    }
+
+    @keyframes likePop {
+      0%   { transform: scale(1); }
+      45%  { transform: scale(1.24); }
+      100% { transform: scale(1); }
+    }
+
+    /* Inline Comments Drawer */
+    .comments-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-hairline);
+      display: none;
+    }
+
+    .comments-box.is-open {
+      display: block;
+    }
+
+    .comment-row {
+      display: flex;
+      gap: 9px;
+      margin-bottom: 10px;
+    }
+
+    .comment-bubble {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 8px 11px;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .comment-author {
+      font-weight: 600;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      margin-right: 6px;
+    }
+
+    .comment-role {
+      font-size: 11px;
+      color: var(--text-tertiary);
+    }
+
+    .comment-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .comment-input {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-pill);
+      padding: 7px 13px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .comment-input:focus {
+      border-color: var(--text-primary);
+    }
+
+    .comment-send {
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-stage);
+      color: var(--text-inverse);
+      font-size: 12.5px;
+      font-weight: 500;
+    }
+
+    /* ========== PROFILE SCREEN ========== */
+    .profile-hero {
+      padding: 22px 20px 18px;
+    }
+
+    .profile-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .profile-name {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .profile-subline {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+
+    .profile-bio {
+      margin: 14px 0 0;
+      font-size: 14.5px;
+      line-height: 1.75;
+      color: var(--text-primary);
+    }
+
+    .profile-metrics {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      padding: 13px 0;
+    }
+
+    .metric-cell {
+      text-align: center;
+      position: relative;
+    }
+
+    .metric-cell + .metric-cell::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: var(--border-hairline);
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .metric-label {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      margin-top: 3px;
+    }
+
+    .profile-cta-row {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      flex: 1;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-stage);
+      color: var(--text-inverse);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity var(--dur-fast);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      height: 40px;
+      border-radius: var(--radius-md);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: border-color var(--dur-fast), background var(--dur-fast);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary.is-liked {
+      border-color: rgba(158, 42, 43, 0.35);
+      background: var(--accent-vermilion-soft);
+      color: var(--accent-vermilion);
+    }
+
+    /* Relationship Banner on Profile */
+    .rel-card {
+      margin: 4px 20px 0;
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+    }
+
+    .rel-card-connected {
+      border-color: rgba(158, 42, 43, 0.22);
+      background: linear-gradient(180deg, #FDF9F8 0%, #FFFFFF 100%);
+    }
+
+    .rel-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .rel-card-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 2px 0 0;
+    }
+
+    .rel-work-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rel-work-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid var(--border-hairline);
+      text-align: left;
+      width: 100%;
+    }
+
+    .rel-work-name {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-left: -0.35em;
+    }
+
+    .rel-work-roles {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .rel-work-year {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .rel-bridge-body {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+      margin: 8px 0 12px;
+    }
+
+    .rel-bridge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* Portfolio Gallery Grid */
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .folio-card {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .folio-thumb {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+    }
+
+    .folio-title {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-top: 7px;
+      line-height: 1.35;
+    }
+
+    .folio-caption {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+      margin-top: 2px;
+    }
+
+    /* Credits Timeline on Profile */
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .timeline-row {
+      display: flex;
+      gap: 14px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      width: 100%;
+    }
+
+    .timeline-year {
+      width: 40px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-tertiary);
+      padding-top: 2px;
+      flex-shrink: 0;
+    }
+
+    .timeline-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .timeline-title {
+      font-family: var(--font-serif);
+      font-size: 15px;
+      font-weight: 600;
+      margin-left: -0.35em;
+    }
+
+    .timeline-meta {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* ========== PRODUCTION DETAIL SCREEN ========== */
+    .prod-hero-visual {
+      height: 210px;
+      position: relative;
+      overflow: hidden;
+      background: var(--bg-stage);
+    }
+
+    .prod-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(24,24,26,0.18) 0%, rgba(24,24,26,0.08) 45%, rgba(24,24,26,0.72) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 14px 20px 18px;
+    }
+
+    .prod-hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .glass-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(24, 24, 26, 0.45);
+      backdrop-filter: blur(8px);
+      color: var(--text-inverse);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+
+    .prod-hero-kicker {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prod-pill-dark {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--text-inverse);
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(6px);
+      padding: 3px 10px;
+      border-radius: var(--radius-pill);
+    }
+
+    .prod-info-block {
+      padding: 20px 20px 18px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .prod-title-lg {
+      font-family: var(--font-serif);
+      font-size: 26px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      line-height: 1.25;
+      margin: 0 0 10px -0.44em;
+    }
+
+    .prod-meta-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+
+    .prod-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prod-synopsis {
+      margin: 16px 0 0;
+      font-size: 14.5px;
+      line-height: 1.78;
+      color: var(--text-primary);
+    }
+
+    .my-role-strip {
+      margin-top: 16px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      background: var(--accent-teal-soft);
+      color: var(--accent-teal);
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .verified-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .prod-action-bar {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    /* Playbill Credits Section */
+    .credits-section {
+      padding: 20px 20px 8px;
+    }
+
+    .credit-group {
+      margin-bottom: 22px;
+    }
+
+    .credit-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .credit-group-name {
+      font-family: var(--font-serif);
+      font-size: 14.5px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+
+    .credit-group-count {
+      font-size: 11.5px;
+      color: var(--text-tertiary);
+    }
+
+    .credit-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 11px 4px;
+      border-bottom: 1px solid var(--border-hairline);
+      text-align: left;
+      transition: background var(--dur-fast);
+      border-radius: 6px;
+    }
+
+    .credit-row:hover {
+      background: var(--bg-subtle);
+    }
+
+    .credit-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .credit-name-line {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .credit-name {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .self-pill {
+      font-size: 10.5px;
+      padding: 1px 6px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .credit-role {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      margin-top: 1px;
+    }
+
+    .credit-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* ========== NETWORK SCREEN ========== */
+    .seg-control {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-subtle);
+      padding: 3px;
+      border-radius: var(--radius-md);
+      margin: 14px 20px 0;
+    }
+
+    .seg-btn {
+      padding: 8px 12px;
+      border-radius: 7px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: all var(--dur-fast) var(--ease-editorial);
+    }
+
+    .seg-btn.is-active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(26, 25, 24, 0.08);
+    }
+
+    .person-picker {
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      padding: 16px 20px 10px;
+    }
+
+    .person-picker::-webkit-scrollbar {
+      display: none;
+    }
+
+    .picker-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+      width: 56px;
+    }
+
+    .picker-ring {
+      padding: 2px;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      transition: border-color var(--dur-fast);
+    }
+
+    .picker-item.is-active .picker-ring {
+      border-color: var(--accent-vermilion);
+    }
+
+    .picker-name {
+      font-size: 12px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .picker-item.is-active .picker-name {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .net-summary-bar {
+      margin: 4px 20px 14px;
+      padding: 12px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .net-node-card {
+      margin: 0 20px 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 15px 16px;
+    }
+
+    .net-node-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .net-node-title {
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      font-weight: 600;
+      margin: 2px 0 2px -0.4em;
+    }
+
+    .net-node-role {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .net-peers-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .net-peer-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 9px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-hairline);
+      text-align: left;
+      transition: border-color var(--dur-fast);
+    }
+
+    .net-peer-chip:hover {
+      border-color: var(--border-strong);
+    }
+
+    .net-peer-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.25;
+    }
+
+    .net-peer-role {
+      font-size: 11px;
+      color: var(--text-tertiary);
+      line-height: 1.3;
+    }
+
+    /* ========== EXPLORE SCREEN ========== */
+    .search-wrap {
+      margin: 14px 20px 0;
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 13px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-tertiary);
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 42px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-md);
+      padding: 0 14px 0 40px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color var(--dur-fast);
+    }
+
+    .search-input:focus {
+      border-color: var(--text-primary);
+    }
+
+    .filter-rail {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 12px 20px 6px;
+    }
+
+    .filter-rail::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-pill {
+      flex-shrink: 0;
+      padding: 6px 13px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      transition: all var(--dur-fast);
+    }
+
+    .filter-pill.is-active {
+      background: var(--bg-stage);
+      border-color: var(--bg-stage);
+      color: var(--text-inverse);
+      font-weight: 500;
+    }
+
+    .explore-list {
+      padding: 10px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .artist-card {
+      width: 100%;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      text-align: left;
+      transition: border-color var(--dur-fast), transform var(--dur-fast);
+    }
+
+    .artist-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .artist-card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .artist-card-bio {
+      margin: 10px 0 0;
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .artist-card-foot {
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+
+    /* ========== EMPTY STATE SCREEN ========== */
+    .empty-box {
+      margin: 36px 20px;
+      padding: 36px 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      text-align: center;
+    }
+
+    .empty-icon-ring {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .empty-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      margin: 0 0 8px;
+    }
+
+    .empty-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin: 0 0 22px;
+    }
+
+    /* ========== BOTTOM NAVIGATION ========== */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      height: 68px;
+      padding-bottom: 6px;
+      background: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tab-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      color: var(--text-tertiary);
+      font-size: 11px;
+      font-weight: 500;
+      transition: color var(--dur-fast);
+    }
+
+    .tab-btn.is-active {
+      color: var(--accent-vermilion);
+    }
+
+    .tab-btn svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.65;
+    }
+
+    /* ========== COMPOSER MODAL SHEET ========== */
+    .sheet-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 60;
+      background: rgba(24, 24, 26, 0.42);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: flex-end;
+    }
+
+    .sheet-backdrop.is-open {
+      display: flex;
+      animation: fadeIn 180ms ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    .sheet-panel {
+      width: 100%;
+      background: var(--bg-canvas);
+      border-radius: 20px 20px 0 0;
+      padding: 16px 20px 26px;
+      box-shadow: var(--shadow-float);
+      animation: slideUp 260ms var(--ease-editorial);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(28px); opacity: 0; }
+      to   { transform: translateY(0); opacity: 1; }
+    }
+
+    .sheet-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .sheet-textarea {
+      width: 100%;
+      min-height: 108px;
+      margin-top: 14px;
+      border: none;
+      background: transparent;
+      font-size: 15px;
+      line-height: 1.7;
+      resize: none;
+      outline: none;
+    }
+
+    .sheet-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .tag-select-chip {
+      font-size: 12px;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+    }
+
+    .tag-select-chip.is-selected {
+      background: var(--accent-vermilion-soft);
+      border-color: rgba(158, 42, 43, 0.35);
+      color: var(--accent-vermilion);
+      font-weight: 500;
+    }
+
+    /* Toast Feedback */
+    .toast {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%) translateY(12px);
+      background: var(--bg-stage);
+      color: var(--text-inverse);
+      font-size: 12.5px;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 240ms var(--ease-editorial);
+      z-index: 80;
+      white-space: nowrap;
+    }
+
+    .toast.is-visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ========== Responsive: Mobile Full-Bleed Mode ========== */
+    @media (max-width: 820px) {
+      body {
+        background: var(--bg-canvas);
+      }
+      .stage-shell {
+        padding: 0;
+        display: block;
+      }
+      .reviewer-panel {
+        display: none;
+      }
+      .phone-frame {
+        width: 100%;
+        height: 100dvh;
+        border-radius: 0;
+        box-shadow: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="stage-shell">
+    <!-- Desktop Reviewer Control Panel (Strictly outside the mobile app UI) -->
+    <aside class="reviewer-panel" aria-label="設計稿導覽控制列">
+      <div class="reviewer-brand">
+        <div class="reviewer-seal">同<br/>台</div>
+        <div>
+          <div class="reviewer-title">同台 UI 靜態視覺稿</div>
+          <div class="reviewer-sub">當代藝廊 × 劇場節目冊語彙</div>
+        </div>
+      </div>
+
+      <div class="reviewer-card">
+        <div class="reviewer-section-label">核心畫面快速檢視</div>
+        <div class="quick-nav" id="quickNav">
+          <button class="quick-nav-btn is-active" data-goto="feed">
+            <span>動態首頁</span><span class="quick-nav-meta">Feed</span>
+          </button>
+          <button class="quick-nav-btn" data-goto="production" data-id="tidal">
+            <span>作品頁：《潮汐身體》</span><span class="quick-nav-meta">幕前幕後</span>
+          </button>
+          <button class="quick-nav-btn" data-goto="profile" data-id="lin">
+            <span>個人頁：林可恩</span><span class="quick-nav-meta">自己視角</span>
+          </button>
+          <button class="quick-nav-btn" data-goto="profile" data-id="ye">
+            <span>個人頁：葉品妍</span><span class="quick-nav-meta">已同台 3 場</span>
+          </button>
+          <button class="quick-nav-btn" data-goto="profile" data-id="xie">
+            <span>個人頁：謝宜真</span><span class="quick-nav-meta">二度連結</span>
+          </button>
+          <button class="quick-nav-btn" data-goto="network">
+            <span>人脈關係</span><span class="quick-nav-meta">人／作品</span>
+          </button>
+          <button class="quick-nav-btn" data-goto="explore">
+            <span>探索</span><span class="quick-nav-meta">找人／作品</span>
+          </button>
+          <button class="quick-nav-btn" data-goto="empty">
+            <span>空狀態示範</span><span class="quick-nav-meta">新進工作者</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="reviewer-card">
+        <div class="reviewer-section-label">視覺色票與設計重點</div>
+        <p class="reviewer-note">
+          手機畫面內維持 100% 正式產品介面，移除原型教學與切換列。可實際點擊按讚、留言、發文、篩選與跨頁瀏覽。
+        </p>
+        <div class="swatch-row" aria-label="核心色票">
+          <div class="swatch" style="background:#FAF8F5" title="宣紙白 #FAF8F5"></div>
+          <div class="swatch" style="background:#18181A" title="黑盒子墨色 #18181A"></div>
+          <div class="swatch" style="background:#9E2A2B" title="劇院朱紅 #9E2A2B"></div>
+          <div class="swatch" style="background:#2E524E" title="藝廊黛青 #2E524E"></div>
+          <div class="swatch" style="background:#A67C3E" title="聚光琥珀 #A67C3E"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Mobile App Canvas (393 × 852 on Desktop, Fullscreen on Mobile) -->
+    <main class="phone-frame" id="phoneFrame">
+      <div class="app-viewport" id="appViewport">
+
+        <!-- ==================== 1. FEED SCREEN ==================== -->
+        <section class="screen is-active" id="screen-feed" aria-label="動態">
+          <header class="app-header">
+            <div class="header-left">
+              <div class="brand-lockup">
+                <span class="brand-mark">同<br/>台</span>
+                <span class="brand-name">同台</span>
+              </div>
+            </div>
+            <div class="header-actions">
+              <button class="icon-btn" id="openComposerBtn" aria-label="發布近況" title="發布近況">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              </button>
+              <button class="icon-btn" onclick="showToast('目前沒有未讀通知')" aria-label="通知" title="通知">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+              </button>
+            </div>
+          </header>
+
+          <!-- Light Composer Trigger -->
+          <button class="composer-strip" id="composerStrip">
+            <span class="avatar avatar-sm av-lin">林</span>
+            <span class="composer-placeholder">記下排練、創作或演出片刻…</span>
+            <span class="composer-cta">發布</span>
+          </button>
+
+          <!-- Compact Active Productions Rail -->
+          <div class="section-pad">
+            <div class="section-head">
+              <h2 class="section-title">進行中的作品</h2>
+              <button class="section-link" onclick="navigateTo('network', { mode: 'works' })">
+                全部 4 部
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="rail-scroll">
+            <!-- Card 1: 潮汐身體 -->
+            <button class="mini-prod-card" onclick="navigateTo('production', { id: 'tidal' })">
+              <div class="mini-prod-visual" style="background:#17282D;">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 260 90" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="tideGlow" cx="78%" cy="22%" r="65%">
+                      <stop offset="0%" stop-color="#D7B784" stop-opacity="0.45"/>
+                      <stop offset="100%" stop-color="#17282D" stop-opacity="0"/>
+                    </radialGradient>
+                  </defs>
+                  <rect width="260" height="90" fill="#17282D"/>
+                  <rect width="260" height="90" fill="url(#tideGlow)"/>
+                  <path d="M0 64 Q65 48 130 62 T260 54 L260 90 L0 90 Z" fill="#28474B" opacity="0.72"/>
+                  <path d="M0 74 Q80 62 165 73 T260 68 L260 90 L0 90 Z" fill="#3B6164" opacity="0.55"/>
+                  <circle cx="206" cy="24" r="11" fill="#E8CFA0" opacity="0.88"/>
+                </svg>
+                <span class="status-badge status-rehearsal" style="position:relative;z-index:2;background:rgba(235,241,240,0.92);">
+                  <span class="status-dot"></span>彩排中
+                </span>
+              </div>
+              <div class="mini-prod-body">
+                <div class="eyebrow">舞蹈演出</div>
+                <div class="mini-prod-title">《潮汐身體》</div>
+                <div class="mini-prod-meta tabular">2027.03.20 · 淡水雲門劇場</div>
+                <div class="mini-prod-role">
+                  <span>你擔任 舞者、編舞</span>
+                  <span class="tabular" style="color:var(--text-tertiary);">7 人同台</span>
+                </div>
+              </div>
+            </button>
+
+            <!-- Card 2: 第三排 -->
+            <button class="mini-prod-card" onclick="navigateTo('production', { id: 'thirdrow' })">
+              <div class="mini-prod-visual" style="background:#2A1F1D;">
+                <svg style="position:absolute;inset:0;width:100%;height:100%;" viewBox="0 0 260 90" preserveAspectRatio="none" aria-hidden="true">
+                  <rect width="260" height="90" fill="#261D1B"/>
+                  <polygon points="160,0 245,90 75,90" fill="#D29F68" opacity="0.16"/>
+                  <line x1="20" y1="74" x2="240" y2="74" stroke="#E5D5C3" stroke-opacity="0.32" stroke-width="1"/>
+                  <rect x="155" y="42" width="10" height="32" rx="2" fill="#9E2A2B" opacity="0.88"/>
+                </svg>
+                <span class="status-badge status-upcoming" style="position:relative;z-index:2;background:rgba(247,236,234,0.94);">
+                  <span class="status-dot"></span>即將上演
+                </span>
+              </div>
+              <div class="mini-prod-body">
+                <div class="eyebrow">讀劇</div>
+                <div class="mini-prod-title">《第三排》</div>
+                <div class="mini-prod-meta tabular">2026.12.27 · 水源劇場</div>
+                <div class="mini-prod-role">
+                  <span>你擔任 動作設計</span>
+                  <span class="tabular" style="color:var(--text-tertiary);">5 人同台</span>
+                </div>
+              </div>
+            </button>
+          </div>
+
+          <!-- Editorial Feed Stream -->
+          <div class="feed-list" id="feedList"></div>
+        </section>
+
+        <!-- ==================== 2. PRODUCTION DETAIL SCREEN ==================== -->
+        <section class="screen" id="screen-production" aria-label="作品頁"></section>
+
+        <!-- ==================== 3. PROFILE SCREEN ==================== -->
+        <section class="screen" id="screen-profile" aria-label="個人頁"></section>
+
+        <!-- ==================== 4. NETWORK SCREEN ==================== -->
+        <section class="screen" id="screen-network" aria-label="人脈">
+          <header class="app-header">
+            <div class="header-left">
+              <span class="header-page-title">合作人脈</span>
+            </div>
+            <div class="header-actions">
+              <button class="header-text-btn" onclick="navigateTo('explore')">找新夥伴</button>
+            </div>
+          </header>
+
+          <div class="seg-control" role="tablist" aria-label="檢視人脈方式">
+            <button class="seg-btn is-active" id="netTabPeople" onclick="setNetworkMode('people')">從人看</button>
+            <button class="seg-btn" id="netTabWorks" onclick="setNetworkMode('works')">從作品看</button>
+          </div>
+
+          <div id="networkBody"></div>
+        </section>
+
+        <!-- ==================== 5. EXPLORE SCREEN ==================== -->
+        <section class="screen" id="screen-explore" aria-label="探索">
+          <header class="app-header">
+            <div class="header-left">
+              <span class="header-page-title">探索</span>
+            </div>
+            <div class="header-actions">
+              <span class="eyebrow">跨領域名錄</span>
+            </div>
+          </header>
+
+          <div class="seg-control" role="tablist" aria-label="探索類型">
+            <button class="seg-btn is-active" id="expTabPeople" onclick="setExploreMode('people')">找同行</button>
+            <button class="seg-btn" id="expTabWorks" onclick="setExploreMode('works')">看作品</button>
+          </div>
+
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" class="search-input" id="exploreSearch" placeholder="搜尋姓名、職務、城市或作品…" />
+          </div>
+
+          <div class="filter-rail" id="exploreFilters"></div>
+          <div class="explore-list" id="exploreList"></div>
+        </section>
+
+        <!-- ==================== 6. EMPTY STATE DEMO SCREEN ==================== -->
+        <section class="screen" id="screen-empty" aria-label="空狀態示範">
+          <header class="app-header">
+            <div class="header-left">
+              <button class="icon-btn icon-btn-back" onclick="navigateTo('feed')" aria-label="返回">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <span class="header-page-title">新進工作者首頁</span>
+            </div>
+            <span class="eyebrow">空狀態</span>
+          </header>
+
+          <div class="empty-box">
+            <div class="empty-icon-ring">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h2 class="empty-title">你的第一場同台，從這裡開始</h2>
+            <p class="empty-desc">
+              在同台，不需要先寄出好友邀請。只要認領或建立你參與過的演出、展覽、課程或工作坊，名單上的幕前幕後夥伴就會自動與你相連。
+            </p>
+            <div style="display:flex;flex-direction:column;gap:10px;">
+              <button class="btn-primary" onclick="navigateTo('explore', { mode: 'works' })">搜尋並認領參與過的作品</button>
+              <button class="btn-secondary" onclick="showToast('已開啟建立作品草稿流程')">建立第一部作品或展覽</button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Bottom Navigation Bar -->
+      <nav class="bottom-nav" aria-label="主導覽">
+        <button class="tab-btn is-active" data-tab="feed" onclick="navigateTo('feed')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/></svg>
+          <span>動態</span>
+        </button>
+        <button class="tab-btn" data-tab="explore" onclick="navigateTo('explore')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+          <span>探索</span>
+        </button>
+        <button class="tab-btn" data-tab="network" onclick="navigateTo('network')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M10.8 7.2L6.8 15.8M13.2 7.2l4 8.6M8 18h8"/></svg>
+          <span>人脈</span>
+        </button>
+        <button class="tab-btn" data-tab="profile-self" onclick="navigateTo('profile', { id: 'lin' })">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>
+          <span>我的</span>
+        </button>
+      </nav>
+
+      <!-- Composer Bottom Sheet -->
+      <div class="sheet-backdrop" id="composerSheet" aria-hidden="true">
+        <div class="sheet-panel" role="dialog" aria-label="發布近況">
+          <div class="sheet-head">
+            <button style="font-size:13.5px;color:var(--text-secondary);" onclick="closeComposer()">取消</button>
+            <span class="serif-title" style="font-size:15.5px;">寫一則近況</span>
+            <button class="comment-send" id="submitPostBtn">發布</button>
+          </div>
+          <div style="display:flex;align-items:center;gap:10px;margin-top:14px;">
+            <span class="avatar avatar-sm av-lin">林</span>
+            <div>
+              <div style="font-size:13.5px;font-weight:600;">林可恩</div>
+              <div style="font-size:11.5px;color:var(--text-tertiary);">對合作圈公開</div>
+            </div>
+          </div>
+          <textarea class="sheet-textarea" id="composerText" placeholder="分享排練心得、展演預告，或紀錄剛完成的合作…"></textarea>
+          <div class="sheet-tag-row">
+            <span style="font-size:12px;color:var(--text-tertiary);">連結作品：</span>
+            <button class="tag-select-chip is-selected" data-prod="tidal" onclick="selectComposerProd(this)">《潮汐身體》</button>
+            <button class="tag-select-chip" data-prod="thirdrow" onclick="selectComposerProd(this)">《第三排》</button>
+            <button class="tag-select-chip" data-prod="" onclick="selectComposerProd(this)">不連結</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subtle Feedback Toast -->
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+
+  <script>
+    /* ==================== Demo Dataset ==================== */
+    const PEOPLE = {
+      lin: {
+        id: 'lin', name: '林可恩', initial: '林', av: 'av-lin',
+        city: '臺北', years: 11, focus: '大安區成人現代舞',
+        roles: ['舞者', '舞蹈老師', '編舞'],
+        category: '舞蹈',
+        worksCount: 4, peersCount: 11, likes: 18, liked: false,
+        bio: '在大安區帶成人現代舞，也為劇場編排動作。相信一個人可以同時是舞者與舞蹈老師：課堂上的九十分鐘，和舞台上的那一場，用的是同一種誠實。',
+        isSelf: true,
+        sharedWorks: [],
+        mutualPeers: [],
+        portfolio: [
+          { title: '《潮汐身體》排練光譜', caption: '雙人動作筆記 · 2027', art: 'tide' },
+          { title: '大安區週四現代舞課', caption: '身體延展練習 · 2026', art: 'studio' }
+        ],
+        credits: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', role: '舞者、編舞', type: '舞蹈演出' },
+          { prodId: 'thirdrow', title: '《第三排》', year: '2026', role: '動作設計', type: '讀劇' },
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', role: '動作指導', type: '跨界音樂劇場' },
+          { prodId: 'rain', title: '《雨後的排練室》', year: '2025', role: '舞蹈老師、動作引導', type: '工作坊呈現' }
+        ]
+      },
+      ye: {
+        id: 'ye', name: '葉品妍', initial: '葉', av: 'av-ye',
+        city: '臺北', years: 3, focus: '獨立製作與成人班',
+        roles: ['舞者'],
+        category: '舞蹈',
+        worksCount: 4, peersCount: 12, likes: 14, liked: true,
+        bio: '獨立製作裡的舞者，也還在上林可恩的成人班。腳踝上常常有一條還沒拆的肌貼。靜止的時候，她開始學會聽音樂裡的空白。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', myRole: '舞者、編舞', theirRole: '舞者' },
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', myRole: '動作指導', theirRole: '群舞' },
+          { prodId: 'rain', title: '《雨後的排練室》', year: '2025', myRole: '舞蹈老師', theirRole: '舞者' }
+        ],
+        mutualPeers: [],
+        portfolio: [
+          { title: '《港邊的信》獨舞片段', caption: '衛武營彩排側拍 · 2026', art: 'harbor' },
+          { title: '靜止與呼吸練習', caption: '排練室紀實 · 2025', art: 'studio' }
+        ],
+        credits: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', role: '舞者', type: '舞蹈演出' },
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', role: '群舞', type: '跨界音樂劇場' },
+          { prodId: 'rain', title: '《雨後的排練室》', year: '2025', role: '舞者', type: '工作坊呈現' }
+        ]
+      },
+      xie: {
+        id: 'xie', name: '謝宜真', initial: '謝', av: 'av-xie',
+        city: '臺中', years: 16, focus: '臺中成人繪畫與聯展',
+        roles: ['繪畫', '繪畫老師'],
+        category: '繪畫',
+        worksCount: 2, peersCount: 4, likes: 21, liked: false,
+        bio: '在臺中開成人繪畫課，也參加聯展。學生多半下班後才拿得起筆。她覺得這樣剛好，石膏和炭筆都不該只屬於白天有空的人。',
+        isSelf: false,
+        sharedWorks: [],
+        mutualPeers: ['zhou', 'zhang', 'wu', 'chen'],
+        portfolio: [
+          { title: '《晚風與石膏》炭筆系列', caption: '木炭、棉紙 · 2026', art: 'charcoal' },
+          { title: '夜間素描課一隅', caption: '臺中畫室紀錄 · 2026', art: 'easel' }
+        ],
+        credits: [
+          { prodId: 'plaster', title: '《晚風與石膏》', year: '2026', role: '參展畫家、工作坊講師', type: '展覽與工作坊' }
+        ]
+      },
+      chen: {
+        id: 'chen', name: '陳子謙', initial: '陳', av: 'av-chen',
+        city: '臺北', years: 9, focus: '劇場與當代舞燈光',
+        roles: ['燈光設計'],
+        category: '燈光',
+        worksCount: 6, peersCount: 15, likes: 19, liked: false,
+        bio: '偏好用地板低角度冷光與緩慢明暗變化，讓光像空氣與潮汐一樣陪伴表演者，而不是追著人跑。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', myRole: '舞者、編舞', theirRole: '燈光設計' },
+          { prodId: 'thirdrow', title: '《第三排》', year: '2026', myRole: '動作設計', theirRole: '燈光設計' },
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', myRole: '動作指導', theirRole: '燈光設計' }
+        ],
+        mutualPeers: [],
+        portfolio: [
+          { title: '《潮汐身體》燈光佈局草圖', caption: '地板低角度側光 · 2027', art: 'light' },
+          { title: '《第三排》讀劇光位', caption: '水源劇場技術排練 · 2026', art: 'stage' }
+        ],
+        credits: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', role: '燈光設計', type: '舞蹈演出' },
+          { prodId: 'thirdrow', title: '《第三排》', year: '2026', role: '燈光設計', type: '讀劇' },
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', role: '燈光設計', type: '跨界音樂劇場' }
+        ]
+      },
+      huang: {
+        id: 'huang', name: '黃詩涵', initial: '黃', av: 'av-huang',
+        city: '高雄', years: 7, focus: '女高音與跨界音樂劇場',
+        roles: ['聲樂'],
+        category: '聲樂',
+        worksCount: 5, peersCount: 10, likes: 16, liked: false,
+        bio: '活躍於高雄與台北的跨界聲樂家，喜歡在無麥克風的空間裡測試人聲與器樂的共鳴距離。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', myRole: '動作指導', theirRole: '聲樂' }
+        ],
+        mutualPeers: [],
+        portfolio: [
+          { title: '《港邊的信》現場人聲彩排', caption: '衛武營戲劇院 · 2026', art: 'harbor' }
+        ],
+        credits: [
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', role: '聲樂', type: '跨界音樂劇場' }
+        ]
+      },
+      luo: {
+        id: 'luo', name: '羅安祈', initial: '羅', av: 'av-luo',
+        city: '臺南', years: 8, focus: '美聲教學與室內樂',
+        roles: ['聲樂', '聲樂老師'],
+        category: '聲樂',
+        worksCount: 3, peersCount: 6, likes: 9, liked: false,
+        bio: '在臺南教授聲樂與呼吸發聲，致力於讓非科班成人也能享受用聲音說故事的自由。',
+        isSelf: false,
+        sharedWorks: [],
+        mutualPeers: ['huang', 'wu'],
+        portfolio: [
+          { title: '府城室內樂沙龍', caption: '現場錄音紀實 · 2026', art: 'stage' }
+        ],
+        credits: []
+      },
+      wu: {
+        id: 'wu', name: '吳承翰', initial: '吳', av: 'av-wu',
+        city: '臺北', years: 10, focus: '劇場配樂與鋼琴編曲',
+        roles: ['作曲', '聲音設計'],
+        category: '作曲',
+        worksCount: 7, peersCount: 14, likes: 22, liked: false,
+        bio: '為舞蹈與戲劇寫作極簡器樂作品，常用鋼琴延音與環境聲響構築時間感。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', myRole: '舞者、編舞', theirRole: '作曲' },
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', myRole: '動作指導', theirRole: '作曲' }
+        ],
+        mutualPeers: [],
+        portfolio: [
+          { title: '《潮汐身體》六段鋼琴總譜', caption: '手寫修訂稿 · 2026', art: 'tide' }
+        ],
+        credits: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', role: '作曲', type: '舞蹈演出' },
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', role: '作曲', type: '跨界音樂劇場' }
+        ]
+      },
+      zhou: {
+        id: 'zhou', name: '周以安', initial: '周', av: 'av-zhou',
+        city: '臺北', years: 12, focus: '演出主視覺與展覽裝幀',
+        roles: ['主視覺', '平面設計'],
+        category: '布景與視覺',
+        worksCount: 9, peersCount: 18, likes: 27, liked: false,
+        bio: '專注於劇場主視覺、節目冊裝幀與展覽空間字體設計，相信平面也能延續舞台上的呼吸感。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', myRole: '舞者、編舞', theirRole: '主視覺' },
+          { prodId: 'thirdrow', title: '《第三排》', year: '2026', myRole: '動作設計', theirRole: '主視覺' }
+        ],
+        mutualPeers: [],
+        portfolio: [
+          { title: '《晚風與石膏》展場字體系統', caption: '展覽視覺 · 2026', art: 'charcoal' }
+        ],
+        credits: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', role: '主視覺', type: '舞蹈演出' },
+          { prodId: 'thirdrow', title: '《第三排》', year: '2026', role: '主視覺', type: '讀劇' },
+          { prodId: 'plaster', title: '《晚風與石膏》', year: '2026', role: '展覽視覺', type: '展覽與工作坊' }
+        ]
+      },
+      gao: {
+        id: 'gao', name: '高子傑', initial: '高', av: 'av-gao',
+        city: '臺北', years: 6, focus: '現代舞現場鋼琴演奏',
+        roles: ['現場鋼琴'],
+        category: '作曲',
+        worksCount: 4, peersCount: 9, likes: 11, liked: false,
+        bio: '擅長與舞者即興對話的鋼琴家，常駐劇場現場演奏。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', myRole: '舞者、編舞', theirRole: '現場鋼琴' }
+        ],
+        mutualPeers: [],
+        portfolio: [],
+        credits: [{ prodId: 'tidal', title: '《潮汐身體》', year: '2027', role: '現場鋼琴', type: '舞蹈演出' }]
+      },
+      zheng: {
+        id: 'zheng', name: '鄭浩然', initial: '鄭', av: 'av-zheng',
+        city: '新北', years: 13, focus: '舞台監督與布景技術統籌',
+        roles: ['舞台監督', '布景製作'],
+        category: '布景與視覺',
+        worksCount: 11, peersCount: 22, likes: 24, liked: false,
+        bio: '把所有排練表、換景秒數與安全細節穩穩接住的人，讓台上台下都能專心交付作品。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', myRole: '舞者、編舞', theirRole: '舞台監督' },
+          { prodId: 'thirdrow', title: '《第三排》', year: '2026', myRole: '動作設計', theirRole: '舞台監督' }
+        ],
+        mutualPeers: [],
+        portfolio: [],
+        credits: [
+          { prodId: 'tidal', title: '《潮汐身體》', year: '2027', role: '舞台監督', type: '舞蹈演出' },
+          { prodId: 'thirdrow', title: '《第三排》', year: '2026', role: '舞台監督', type: '讀劇' }
+        ]
+      },
+      jian: {
+        id: 'jian', name: '簡沐辰', initial: '簡', av: 'av-jian',
+        city: '臺北', years: 8, focus: '當代劇本創作與讀劇導演',
+        roles: ['編劇', '導演'],
+        category: '戲劇',
+        worksCount: 5, peersCount: 11, likes: 13, liked: false,
+        bio: '寫日常對話裡藏不住的裂縫，近期熱愛以極簡讀劇形式測試劇本的聲音節奏。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'thirdrow', title: '《第三排》', year: '2026', myRole: '動作設計', theirRole: '編劇、導演' }
+        ],
+        mutualPeers: [],
+        portfolio: [],
+        credits: [{ prodId: 'thirdrow', title: '《第三排》', year: '2026', role: '編劇、導演', type: '讀劇' }]
+      },
+      zhang: {
+        id: 'zhang', name: '張雅筑', initial: '張', av: 'av-zhang',
+        city: '臺北', years: 7, focus: '布景木作與展場空間',
+        roles: ['布景製作', '空間美術'],
+        category: '布景與視覺',
+        worksCount: 6, peersCount: 13, likes: 15, liked: false,
+        bio: '在劇場布景與藝廊展牆之間遊走，專長以原木、鐵件與織品打造低調耐看的空間質地。',
+        isSelf: false,
+        sharedWorks: [
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', myRole: '動作指導', theirRole: '布景製作' }
+        ],
+        mutualPeers: [],
+        portfolio: [{ title: '《晚風與石膏》展牆木作', caption: '空間搭建 · 2026', art: 'easel' }],
+        credits: [
+          { prodId: 'plaster', title: '《晚風與石膏》', year: '2026', role: '展場布景', type: '展覽與工作坊' },
+          { prodId: 'harbor', title: '《港邊的信》', year: '2026', role: '布景製作', type: '跨界音樂劇場' }
+        ]
+      }
+    };
+
+    const PRODUCTIONS = {
+      tidal: {
+        id: 'tidal',
+        title: '《潮汐身體》',
+        type: '舞蹈演出',
+        status: '彩排中',
+        statusClass: 'status-rehearsal',
+        date: '2027年3月20日—21日',
+        venue: '淡水雲門劇場 · 新北',
+        myRole: '舞者、編舞',
+        liked: true,
+        likes: 26,
+        art: 'tideHero',
+        synopsis: '六段跟著滿潮時間走的雙人與群舞，現場只有鋼琴。編舞不想模仿海，只想讓身體記得被水推著的重量。光從地板慢慢漲起來，像潮水，不追著舞者跑。',
+        groups: [
+          {
+            label: '演出 · Cast',
+            items: [
+              { personId: 'lin', role: '舞者', isSelf: true },
+              { personId: 'ye', role: '舞者', sharedCount: 3 },
+              { personId: 'gao', role: '現場鋼琴', sharedCount: 2 }
+            ]
+          },
+          {
+            label: '創作 · Creative',
+            items: [
+              { personId: 'lin', role: '編舞', isSelf: true },
+              { personId: 'wu', role: '作曲', sharedCount: 3 },
+              { personId: 'zhou', role: '主視覺', sharedCount: 4 }
+            ]
+          },
+          {
+            label: '技術與製作 · Technical & Production',
+            items: [
+              { personId: 'chen', role: '燈光設計', sharedCount: 3 },
+              { personId: 'zheng', role: '舞台監督', sharedCount: 2 }
+            ]
+          }
+        ],
+        comments: [
+          { personId: 'chen', role: '燈光設計', text: '昨天進劇場試了地板冷光的漸亮速度，第三段進滿潮時和鋼琴延音剛好重疊，很動人。', time: '3 小時前' },
+          { personId: 'ye', role: '舞者', text: '從舞台上看出去光線像真的淹過腳踝，排完超有感覺！', time: '1 小時前' }
+        ]
+      },
+      thirdrow: {
+        id: 'thirdrow',
+        title: '《第三排》',
+        type: '讀劇',
+        status: '即將上演',
+        statusClass: 'status-upcoming',
+        date: '2026年12月27日',
+        venue: '水源劇場 · 臺北',
+        myRole: '動作設計',
+        liked: false,
+        likes: 15,
+        art: 'stageHero',
+        synopsis: '五位不相識的觀眾在熄燈前的第三排座位交換半段記憶。這場讀劇不靠繁複走位，而以細微的身體停頓與呼吸支撐文字張力。',
+        groups: [
+          {
+            label: '創作 · Creative',
+            items: [
+              { personId: 'jian', role: '編劇、導演', sharedCount: 1 },
+              { personId: 'lin', role: '動作設計', isSelf: true },
+              { personId: 'zhou', role: '主視覺', sharedCount: 4 }
+            ]
+          },
+          {
+            label: '技術與製作 · Technical',
+            items: [
+              { personId: 'chen', role: '燈光設計', sharedCount: 3 },
+              { personId: 'zheng', role: '舞台監督', sharedCount: 2 }
+            ]
+          }
+        ],
+        comments: [
+          { personId: 'jian', role: '編劇、導演', text: '謝謝可恩把讀劇的身體節奏調得這麼乾淨，下週見！', time: '昨天' }
+        ]
+      },
+      plaster: {
+        id: 'plaster',
+        title: '《晚風與石膏》',
+        type: '展覽與工作坊',
+        status: '展期中',
+        statusClass: 'status-exhibition',
+        date: '2026年12月10日—2027年1月18日',
+        venue: '工家美術館空間 · 臺中',
+        myRole: null,
+        liked: false,
+        likes: 19,
+        art: 'charcoalHero',
+        synopsis: '集結夜間成人素描畫室三年間的炭筆研究與空間裝置，週末並開放炭筆與光影觀察工作坊。',
+        groups: [
+          {
+            label: '參展與教學 · Artists',
+            items: [
+              { personId: 'xie', role: '參展畫家、工作坊講師', sharedCount: 0 }
+            ]
+          },
+          {
+            label: '空間與視覺 · Exhibition Design',
+            items: [
+              { personId: 'zhou', role: '展覽主視覺', sharedCount: 4 },
+              { personId: 'zhang', role: '展場木作與布景', sharedCount: 2 }
+            ]
+          }
+        ],
+        comments: [
+          { personId: 'zhang', role: '展場布景', text: '這次展牆保留了未上漆的夾板紋理，和宜真老師的炭筆灰階非常合拍。', time: '2 天前' }
+        ]
+      },
+      harbor: {
+        id: 'harbor',
+        title: '《港邊的信》',
+        type: '跨界音樂劇場',
+        status: '已落幕',
+        statusClass: 'status-past',
+        date: '2026年8月15日—16日',
+        venue: '衛武營戲劇院 · 高雄',
+        myRole: '動作指導',
+        liked: true,
+        likes: 31,
+        art: 'harborHero',
+        synopsis: '結合女高音、室內樂與群舞的港都書信劇場，紀錄離岸與返航之間的等待。',
+        groups: [
+          {
+            label: '演出 · Cast',
+            items: [
+              { personId: 'huang', role: '聲樂（女高音）', sharedCount: 2 },
+              { personId: 'ye', role: '群舞', sharedCount: 3 }
+            ]
+          },
+          {
+            label: '創作與技術 · Creative & Crew',
+            items: [
+              { personId: 'lin', role: '動作指導', isSelf: true },
+              { personId: 'wu', role: '作曲', sharedCount: 3 },
+              { personId: 'chen', role: '燈光設計', sharedCount: 3 },
+              { personId: 'zhang', role: '布景製作', sharedCount: 2 }
+            ]
+          }
+        ],
+        comments: []
+      }
+    };
+
+    const POSTS = [
+      {
+        id: 'p1',
+        authorId: 'lin',
+        time: '2 小時前',
+        tag: '新合作確認',
+        relLabel: null,
+        text: '《潮汐身體》確定了。這次同台的有葉品妍、吳承翰、高子傑，燈光還是陳子謙。想把編舞這件事，也放進學員看得到的地方。',
+        media: { art: 'tide', caption: '淡水雲門劇場第一次地板側光排練筆記', date: '2026.12' },
+        prodId: 'tidal',
+        likes: 12,
+        liked: true,
+        comments: [
+          { personId: 'ye', role: '舞者', text: '很期待這次把課堂裡練的重心轉移帶上淡水舞台！' },
+          { personId: 'chen', role: '燈光設計', text: '低角度燈架已經準備好，下週進館見。' }
+        ]
+      },
+      {
+        id: 'p2',
+        authorId: 'chen',
+        time: '昨天',
+        tag: '技術排練',
+        relLabel: '同台 3 場',
+        text: '剛收完《第三排》水源劇場的燈圖。讀劇最迷人的地方在於沒有多餘的景，每一度色溫的移動都像一句沒說出口的台詞。',
+        media: null,
+        prodId: 'thirdrow',
+        likes: 9,
+        liked: false,
+        comments: [
+          { personId: 'zheng', role: '舞台監督', text: 'Cue 表剛同步完畢，明天裝台順利！' }
+        ]
+      },
+      {
+        id: 'p3',
+        authorId: 'zhou',
+        time: '3 天前',
+        tag: '展覽開幕',
+        relLabel: '同台 4 場',
+        text: '幫臺中《晚風與石膏》做的展場字體剛上牆。和張雅筑一起調整了木作展板的角度，下午四點的斜陽打在謝宜真老師的炭筆畫上非常安靜。',
+        media: { art: 'charcoal', caption: '展場主牆與手繪炭筆局部', date: '臺中 · 展期中' },
+        prodId: 'plaster',
+        likes: 17,
+        liked: false,
+        comments: []
+      }
+    ];
+
+    /* ==================== Curated Vector Artworks ==================== */
+    function renderArtSVG(kind) {
+      const arts = {
+        tide: `<svg viewBox="0 0 360 190" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="gTideBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#17282D"/>
+              <stop offset="100%" stop-color="#223B40"/>
+            </linearGradient>
+            <radialGradient id="gMoon" cx="76%" cy="28%" r="45%">
+              <stop offset="0%" stop-color="#EBD1A7" stop-opacity="0.55"/>
+              <stop offset="100%" stop-color="#17282D" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="360" height="190" fill="url(#gTideBg)"/>
+          <rect width="360" height="190" fill="url(#gMoon)"/>
+          <circle cx="274" cy="52" r="20" fill="#EAD0A4" opacity="0.9"/>
+          <path d="M0 128 C75 104, 145 142, 230 120 C290 105, 330 116, 360 112 L360 190 L0 190 Z" fill="#2B4E53" opacity="0.72"/>
+          <path d="M0 148 C95 130, 185 162, 275 144 C320 135, 345 140, 360 138 L360 190 L0 190 Z" fill="#3E686B" opacity="0.55"/>
+          <line x1="28" y1="154" x2="332" y2="154" stroke="#EBD1A7" stroke-opacity="0.32" stroke-width="0.8"/>
+          <path d="M126 154 C128 118, 138 96, 152 84 C156 102, 160 124, 154 154" fill="none" stroke="#FAF8F5" stroke-width="1.3" stroke-opacity="0.72"/>
+          <circle cx="151" cy="74" r="5" fill="#FAF8F5" opacity="0.82"/>
+        </svg>`,
+        tideHero: `<svg viewBox="0 0 400 220" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="thBg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#132126"/>
+              <stop offset="60%" stop-color="#1D3338"/>
+              <stop offset="100%" stop-color="#274348"/>
+            </linearGradient>
+            <radialGradient id="thSpot" cx="72%" cy="28%" r="55%">
+              <stop offset="0%" stop-color="#E9CCA0" stop-opacity="0.45"/>
+              <stop offset="100%" stop-color="#132126" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="400" height="220" fill="url(#thBg)"/>
+          <rect width="400" height="220" fill="url(#thSpot)"/>
+          <circle cx="294" cy="64" r="24" fill="#ECD4AC" opacity="0.88"/>
+          <path d="M0 144 Q100 116 200 142 T400 132 L400 220 L0 220 Z" fill="#294A4F" opacity="0.72"/>
+          <path d="M0 172 Q120 148 240 170 T400 160 L400 220 L0 220 Z" fill="#3D676A" opacity="0.48"/>
+          <line x1="0" y1="184" x2="400" y2="184" stroke="#ECD4AC" stroke-opacity="0.28" stroke-width="1"/>
+        </svg>`,
+        charcoal: `<svg viewBox="0 0 360 190" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="360" height="190" fill="#ECE6DC"/>
+          <polygon points="0,0 210,0 140,190 0,190" fill="#E3DACD"/>
+          <rect x="64" y="28" width="96" height="132" fill="#F9F6F1" stroke="#CFC7BA" stroke-width="1"/>
+          <ellipse cx="112" cy="86" rx="22" ry="30" fill="#2A2826" opacity="0.14"/>
+          <path d="M96 122 Q112 66 130 116" fill="none" stroke="#2B2927" stroke-width="1.4" opacity="0.75"/>
+          <rect x="192" y="42" width="104" height="106" fill="#F9F6F1" stroke="#CFC7BA" stroke-width="1"/>
+          <circle cx="244" cy="95" r="26" fill="none" stroke="#3D3A36" stroke-width="1.2" opacity="0.65"/>
+          <path d="M226 112 L264 76" stroke="#3D3A36" stroke-width="1" opacity="0.45"/>
+        </svg>`,
+        charcoalHero: `<svg viewBox="0 0 400 220" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="220" fill="#332D28"/>
+          <polygon points="240,0 400,0 400,220 140,220" fill="#463E36" opacity="0.6"/>
+          <rect x="132" y="34" width="136" height="152" fill="#EFEAE1" opacity="0.92"/>
+          <ellipse cx="200" cy="108" rx="34" ry="44" fill="#2B2826" opacity="0.16"/>
+          <path d="M174 148 Q202 68 228 142" fill="none" stroke="#242220" stroke-width="1.8" opacity="0.75"/>
+        </svg>`,
+        studio: `<svg viewBox="0 0 240 180" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#EFE9DF"/>
+          <rect x="26" y="24" width="188" height="110" fill="#F8F5F0" stroke="#D8D0C4" stroke-width="1"/>
+          <line x1="26" y1="146" x2="214" y2="146" stroke="#9E2A2B" stroke-width="2" opacity="0.75"/>
+          <circle cx="120" cy="64" r="7" fill="#8C3332"/>
+          <path d="M120 75 L120 134 M120 92 L98 112 M120 92 L144 82" stroke="#8C3332" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>`,
+        easel: `<svg viewBox="0 0 240 180" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#E9E2D8"/>
+          <rect x="64" y="30" width="112" height="92" fill="#FAF7F2" stroke="#C8C0B4"/>
+          <line x1="90" y1="122" x2="76" y2="162" stroke="#6B5744" stroke-width="2"/>
+          <line x1="150" y1="122" x2="164" y2="162" stroke="#6B5744" stroke-width="2"/>
+          <circle cx="118" cy="76" r="20" fill="#2E2B28" opacity="0.14"/>
+        </svg>`,
+        light: `<svg viewBox="0 0 240 180" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#1A2029"/>
+          <polygon points="48,0 148,180 0,180" fill="#8BB6C4" opacity="0.18"/>
+          <polygon points="184,0 240,180 108,180" fill="#E8C994" opacity="0.22"/>
+          <line x1="18" y1="154" x2="222" y2="154" stroke="#FAF8F5" stroke-opacity="0.3" stroke-width="1"/>
+        </svg>`,
+        stage: `<svg viewBox="0 0 240 180" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#231B1A"/>
+          <polygon points="120,0 198,180 42,180" fill="#D4A66E" opacity="0.18"/>
+          <rect x="114" y="108" width="12" height="44" rx="2" fill="#9E2A2B" opacity="0.9"/>
+        </svg>`,
+        stageHero: `<svg viewBox="0 0 400 220" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="220" fill="#231B19"/>
+          <polygon points="200,0 325,220 75,220" fill="#D5A66E" opacity="0.16"/>
+          <line x1="32" y1="176" x2="368" y2="176" stroke="#FAF8F5" stroke-opacity="0.24"/>
+          <rect x="192" y="122" width="16" height="54" rx="2" fill="#9E2A2B"/>
+        </svg>`,
+        harbor: `<svg viewBox="0 0 240 180" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="240" height="180" fill="#202D3E"/>
+          <circle cx="176" cy="52" r="18" fill="#E0A976" opacity="0.82"/>
+          <path d="M0 124 Q60 112 120 126 T240 120 L240 180 L0 180 Z" fill="#324660" opacity="0.75"/>
+        </svg>`,
+        harborHero: `<svg viewBox="0 0 400 220" width="100%" height="100%" style="display:block;" preserveAspectRatio="xMidYMid slice">
+          <rect width="400" height="220" fill="#1D2A3A"/>
+          <circle cx="290" cy="68" r="24" fill="#E2AE7C" opacity="0.82"/>
+          <path d="M0 148 Q100 132 200 150 T400 142 L400 220 L0 220 Z" fill="#314661" opacity="0.72"/>
+        </svg>`
+      };
+      return arts[kind] || arts.tide;
+    }
+
+    /* ==================== State ==================== */
+    const state = {
+      screen: 'feed',
+      history: [],
+      profileId: 'lin',
+      productionId: 'tidal',
+      networkMode: 'people',
+      networkPersonId: 'lin',
+      exploreMode: 'people',
+      exploreFilter: '全部',
+      exploreQuery: '',
+      composerProd: 'tidal'
+    };
+
+    /* ==================== Navigation ==================== */
+    function navigateTo(screen, opts = {}) {
+      if (state.screen !== screen || opts.id) {
+        state.history.push({
+          screen: state.screen,
+          profileId: state.profileId,
+          productionId: state.productionId
+        });
+      }
+
+      state.screen = screen;
+      if (screen === 'profile') state.profileId = opts.id || 'lin';
+      if (screen === 'production') state.productionId = opts.id || 'tidal';
+      if (screen === 'network' && opts.mode) state.networkMode = opts.mode;
+      if (screen === 'explore' && opts.mode) state.exploreMode = opts.mode;
+
+      renderAll();
+      document.getElementById('appViewport').scrollTop = 0;
+    }
+
+    function goBack() {
+      const prev = state.history.pop();
+      if (prev) {
+        state.screen = prev.screen;
+        state.profileId = prev.profileId;
+        state.productionId = prev.productionId;
+        renderAll();
+        document.getElementById('appViewport').scrollTop = 0;
+      } else {
+        navigateTo('feed');
+      }
+    }
+
+    /* ==================== Renderers ==================== */
+    function renderAll() {
+      // Toggle active screen
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('is-active'));
+      const target = document.getElementById(`screen-${state.screen}`);
+      if (target) target.classList.add('is-active');
+
+      // Update bottom nav active state
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const tab = btn.dataset.tab;
+        const active =
+          (state.screen === 'feed' && tab === 'feed') ||
+          (state.screen === 'explore' && tab === 'explore') ||
+          (state.screen === 'network' && tab === 'network') ||
+          (state.screen === 'profile' && state.profileId === 'lin' && tab === 'profile-self');
+        btn.classList.toggle('is-active', active);
+      });
+
+      // Update desktop reviewer quick nav
+      document.querySelectorAll('.quick-nav-btn').forEach(btn => {
+        const g = btn.dataset.goto;
+        const id = btn.dataset.id;
+        let active = false;
+        if (g === state.screen) {
+          if (g === 'profile') active = (id === state.profileId);
+          else if (g === 'production') active = (id === state.productionId);
+          else active = true;
+        }
+        btn.classList.toggle('is-active', active);
+      });
+
+      renderFeed();
+      if (state.screen === 'production') renderProduction(state.productionId);
+      if (state.screen === 'profile') renderProfile(state.profileId);
+      if (state.screen === 'network') renderNetwork();
+      if (state.screen === 'explore') renderExplore();
+    }
+
+    function renderFeed() {
+      const container = document.getElementById('feedList');
+      container.innerHTML = POSTS.map(post => {
+        const author = PEOPLE[post.authorId];
+        const prod = post.prodId ? PRODUCTIONS[post.prodId] : null;
+        return `
+          <article class="post-item">
+            <div class="post-header">
+              <button onclick="navigateTo('profile', { id: '${author.id}' })" aria-label="前往 ${author.name} 個人頁">
+                <span class="avatar avatar-md ${author.av}">${author.initial}</span>
+              </button>
+              <div class="post-author-wrap">
+                <div class="post-author-line">
+                  <button class="post-author-name" onclick="navigateTo('profile', { id: '${author.id}' })">${author.name}</button>
+                  ${post.relLabel ? `<span class="post-rel-chip">${post.relLabel}</span>` : ''}
+                </div>
+                <div class="post-meta">${author.roles.slice(0, 2).join('・')} · ${author.city} · ${post.time}</div>
+              </div>
+              <span class="eyebrow">${post.tag}</span>
+            </div>
+
+            <p class="post-body">${post.text}</p>
+
+            ${post.media ? `
+              <div class="post-media">
+                <div style="aspect-ratio:16/9;">${renderArtSVG(post.media.art)}</div>
+                <div class="post-media-caption">
+                  <span>${post.media.caption}</span>
+                  <span class="tabular">${post.media.date}</span>
+                </div>
+              </div>
+            ` : ''}
+
+            ${prod ? `
+              <button class="post-prod-ref" onclick="navigateTo('production', { id: '${prod.id}' })">
+                <div class="post-prod-ref-left">
+                  <div class="prod-thumb-mini">${renderArtSVG(prod.art)}</div>
+                  <div style="min-width:0;">
+                    <div class="post-prod-ref-title">${prod.title}</div>
+                    <div class="post-prod-ref-sub">${prod.type} · ${prod.venue}</div>
+                  </div>
+                </div>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="color:var(--text-tertiary);flex-shrink:0;"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            ` : ''}
+
+            <div class="post-actions">
+              <button class="action-btn ${post.liked ? 'is-liked' : ''}" onclick="togglePostLike('${post.id}')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="tabular">${post.liked ? '已致意' : '致意'} ${post.likes}</span>
+              </button>
+              <button class="action-btn" onclick="toggleComments('${post.id}')">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span class="tabular">留言 ${post.comments.length}</span>
+              </button>
+            </div>
+
+            <div class="comments-box ${post._commentsOpen ? 'is-open' : ''}" id="comments-${post.id}">
+              ${post.comments.map(c => {
+                const cp = PEOPLE[c.personId];
+                return `
+                  <div class="comment-row">
+                    <span class="avatar avatar-sm ${cp.av}">${cp.initial}</span>
+                    <div class="comment-bubble">
+                      <div><span class="comment-author">${cp.name}</span><span class="comment-role">${c.role}</span></div>
+                      <div style="margin-top:2px;">${c.text}</div>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+              <div class="comment-input-row">
+                <input type="text" class="comment-input" id="cinput-${post.id}" placeholder="留一句話給合作夥伴…" onkeydown="if(event.key==='Enter') addPostComment('${post.id}')" />
+                <button class="comment-send" onclick="addPostComment('${post.id}')">送出</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function renderProduction(id) {
+      const p = PRODUCTIONS[id] || PRODUCTIONS.tidal;
+      const el = document.getElementById('screen-production');
+
+      // Collect unique cast/crew avatars
+      const seen = new Set();
+      const uniquePeople = [];
+      p.groups.forEach(g => g.items.forEach(it => {
+        if (!seen.has(it.personId)) {
+          seen.add(it.personId);
+          uniquePeople.push(PEOPLE[it.personId]);
+        }
+      }));
+
+      el.innerHTML = `
+        <div class="prod-hero-visual">
+          ${renderArtSVG(p.art)}
+          <div class="prod-hero-overlay">
+            <div class="prod-hero-top">
+              <button class="glass-btn" onclick="goBack()" aria-label="返回">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+              <button class="glass-btn" onclick="showToast('已複製作品頁面連結')" aria-label="分享">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              </button>
+            </div>
+            <div class="prod-hero-kicker">
+              <span class="prod-pill-dark">${p.type}</span>
+              <span class="status-badge ${p.statusClass}" style="background:rgba(250,248,245,0.92);">
+                <span class="status-dot"></span>${p.status}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="prod-info-block">
+          <h1 class="prod-title-lg">${p.title}</h1>
+          <div class="prod-meta-grid">
+            <div class="prod-meta-item tabular">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              <span>${p.date}</span>
+            </div>
+            <div class="prod-meta-item">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+              <span>${p.venue}</span>
+            </div>
+          </div>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:14px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <div class="avatar-stack">
+                ${uniquePeople.slice(0, 6).map(u => `<span class="avatar ${u.av}">${u.initial}</span>`).join('')}
+              </div>
+              <span style="font-size:12.5px;color:var(--text-secondary);" class="tabular">${uniquePeople.length} 位幕前幕後同台</span>
+            </div>
+          </div>
+
+          <p class="prod-synopsis">${p.synopsis}</p>
+
+          ${p.myRole ? `
+            <div class="my-role-strip">
+              <span>你在這部作品擔任 <strong>${p.myRole}</strong></span>
+              <span class="verified-chip">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg>
+                已確認同台
+              </span>
+            </div>
+          ` : `
+            <div class="my-role-strip" style="background:var(--bg-subtle);color:var(--text-secondary);">
+              <span>你尚未列在這份名單中</span>
+              <button style="color:var(--accent-vermilion);font-weight:600;font-size:12px;" onclick="showToast('已送出同台職務認領請求')">認領參與</button>
+            </div>
+          `}
+
+          <div class="prod-action-bar">
+            <div style="display:flex;gap:18px;">
+              <button class="action-btn ${p.liked ? 'is-liked' : ''}" onclick="toggleProdLike('${p.id}')">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="tabular">${p.liked ? '已致意' : '致意'} ${p.likes}</span>
+              </button>
+              <button class="action-btn" onclick="document.getElementById('prodComments').scrollIntoView({behavior:'smooth'})">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                <span class="tabular">留言 ${p.comments.length}</span>
+              </button>
+            </div>
+            <button class="header-text-btn" onclick="showToast('已開啟新增幕前幕後夥伴表單')">＋ 補登名單</button>
+          </div>
+        </div>
+
+        <!-- Playbill Credits -->
+        <div class="credits-section">
+          <div class="section-head" style="margin-bottom:16px;">
+            <h2 class="section-title">演職員與製作名單</h2>
+            <span class="eyebrow">PLAYBILL CREDITS</span>
+          </div>
+
+          ${p.groups.map(group => `
+            <div class="credit-group">
+              <div class="credit-group-head">
+                <span class="credit-group-name">${group.label}</span>
+                <span class="credit-group-count tabular">${group.items.length}</span>
+              </div>
+              ${group.items.map(it => {
+                const person = PEOPLE[it.personId];
+                return `
+                  <button class="credit-row" onclick="navigateTo('profile', { id: '${person.id}' })">
+                    <span class="avatar avatar-md ${person.av}">${person.initial}</span>
+                    <div class="credit-info">
+                      <div class="credit-name-line">
+                        <span class="credit-name">${person.name}</span>
+                        ${it.isSelf ? `<span class="self-pill">你</span>` : ''}
+                      </div>
+                      <div class="credit-role">${it.role}</div>
+                    </div>
+                    <div class="credit-right">
+                      ${!it.isSelf && it.sharedCount > 0 ? `<span class="co-badge tabular">同台 ${it.sharedCount} 場</span>` : ''}
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="color:var(--text-tertiary);"><path d="M9 18l6-6-6-6"/></svg>
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `).join('')}
+        </div>
+
+        <!-- Production Discussion -->
+        <div id="prodComments" style="padding:12px 20px 28px;border-top:1px solid var(--border-hairline);">
+          <div class="section-head">
+            <h2 class="section-title">作品筆記與留言</h2>
+            <span class="eyebrow tabular">${p.comments.length} 則</span>
+          </div>
+          ${p.comments.length ? p.comments.map(c => {
+            const cp = PEOPLE[c.personId];
+            return `
+              <div class="comment-row">
+                <button onclick="navigateTo('profile', { id: '${cp.id}' })">
+                  <span class="avatar avatar-sm ${cp.av}">${cp.initial}</span>
+                </button>
+                <div class="comment-bubble">
+                  <div style="display:flex;justify-content:space-between;align-items:baseline;">
+                    <div><span class="comment-author">${cp.name}</span><span class="comment-role">${c.role}</span></div>
+                    <span style="font-size:11px;color:var(--text-tertiary);">${c.time}</span>
+                  </div>
+                  <div style="margin-top:4px;">${c.text}</div>
+                </div>
+              </div>
+            `;
+          }).join('') : `<p style="font-size:13px;color:var(--text-tertiary);margin:6px 0 12px;">還沒有人留下作品筆記，寫下第一則彩排或演出紀錄吧。</p>`}
+          <div class="comment-input-row" style="margin-top:12px;">
+            <input type="text" class="comment-input" id="prodCommentInput" placeholder="在《${p.title.replace(/[《》]/g,'')}》留下筆記或致意…" onkeydown="if(event.key==='Enter') addProdComment('${p.id}')" />
+            <button class="comment-send" onclick="addProdComment('${p.id}')">送出</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderProfile(id) {
+      const u = PEOPLE[id] || PEOPLE.lin;
+      const el = document.getElementById('screen-profile');
+
+      let relationshipBlock = '';
+      if (!u.isSelf) {
+        if (u.sharedWorks.length > 0) {
+          relationshipBlock = `
+            <div class="rel-card rel-card-connected">
+              <div class="rel-card-head">
+                <div>
+                  <div class="eyebrow eyebrow-accent">同台紀錄</div>
+                  <h2 class="rel-card-title tabular">與你合作過 ${u.sharedWorks.length} 部作品</h2>
+                </div>
+                <button class="section-link" onclick="navigateTo('network')">
+                  查看人脈
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+                </button>
+              </div>
+              <div class="rel-work-list">
+                ${u.sharedWorks.map(w => `
+                  <button class="rel-work-row" onclick="navigateTo('production', { id: '${w.prodId === 'rain' ? 'tidal' : w.prodId}' })">
+                    <div>
+                      <div class="rel-work-name">${w.title}</div>
+                      <div class="rel-work-roles">你：${w.myRole} × ${u.name}：${w.theirRole}</div>
+                    </div>
+                    <span class="rel-work-year tabular">
+                      ${w.year}
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 18l6-6-6-6"/></svg>
+                    </span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else {
+          const mutualObjs = u.mutualPeers.map(pid => PEOPLE[pid]).filter(Boolean);
+          relationshipBlock = `
+            <div class="rel-card">
+              <div class="eyebrow">合作圈連結</div>
+              <h2 class="rel-card-title tabular">透過 ${mutualObjs.length} 位共同合作者相連</h2>
+              <p class="rel-bridge-body">
+                你與${u.name}尚未一起出現在同一份演職員或展覽名單上。未來共同參與同一部作品或工作坊時，兩人會自動建立同台連結。
+              </p>
+              <div class="rel-bridge-row">
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="avatar-stack avatar-stack-white">
+                    ${mutualObjs.slice(0, 4).map(m => `<span class="avatar ${m.av}">${m.initial}</span>`).join('')}
+                  </div>
+                  <span style="font-size:12.5px;color:var(--text-secondary);">
+                    ${mutualObjs.slice(0, 2).map(m => m.name).join('、')}${mutualObjs.length > 2 ? ` 等 ${mutualObjs.length} 人` : ''}
+                  </span>
+                </div>
+                <button class="section-link" style="color:var(--accent-vermilion);font-weight:500;" onclick="navigateTo('network')">看關係</button>
+              </div>
+            </div>
+          `;
+        }
+      }
+
+      el.innerHTML = `
+        <header class="app-header">
+          <div class="header-left">
+            ${!u.isSelf ? `
+              <button class="icon-btn icon-btn-back" onclick="goBack()" aria-label="返回">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+              </button>
+            ` : ''}
+            <span class="header-page-title">${u.isSelf ? '我的名片' : u.name}</span>
+          </div>
+          <div class="header-actions">
+            ${u.isSelf ? `
+              <button class="header-text-btn" onclick="showToast('已開啟編輯個人檔案')">編輯</button>
+            ` : ''}
+            <button class="icon-btn" onclick="showToast('已複製 ${u.name} 的名片連結')" aria-label="分享名片">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <div class="profile-hero">
+          <div class="profile-top">
+            <span class="avatar avatar-lg ${u.av}">${u.initial}</span>
+            <div style="min-width:0;">
+              <h1 class="profile-name">${u.name}</h1>
+              <div class="profile-subline">${u.city} · 從業 ${u.years} 年 · ${u.focus}</div>
+            </div>
+          </div>
+
+          <div class="profile-tags">
+            ${u.roles.map(r => `<span class="role-tag">${r}</span>`).join('')}
+          </div>
+
+          <p class="profile-bio">${u.bio}</p>
+
+          <div class="profile-metrics">
+            <div class="metric-cell">
+              <div class="metric-value tabular">${u.worksCount}</div>
+              <div class="metric-label">參與作品</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-value tabular">${u.peersCount}</div>
+              <div class="metric-label">同台夥伴</div>
+            </div>
+            <div class="metric-cell">
+              <div class="metric-value tabular">${u.years}<span style="font-size:13px;font-weight:400;margin-left:2px;">年</span></div>
+              <div class="metric-label">創作資歷</div>
+            </div>
+          </div>
+
+          <div class="profile-cta-row">
+            ${u.isSelf ? `
+              <button class="btn-primary" onclick="openComposer()">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>
+                發布近況
+              </button>
+              <button class="btn-secondary" onclick="navigateTo('network')">查看我的合作圈</button>
+            ` : `
+              <button class="btn-secondary ${u.liked ? 'is-liked' : ''}" onclick="togglePersonLike('${u.id}')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="${u.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.7"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span class="tabular">${u.liked ? '已致意' : '向他致意'} ${u.likes}</span>
+              </button>
+              <button class="btn-primary" onclick="showToast('已開啟給 ${u.name} 的留言板')">留言交流</button>
+            `}
+          </div>
+        </div>
+
+        ${relationshipBlock}
+
+        ${u.portfolio && u.portfolio.length ? `
+          <div class="section-pad" style="margin-top:4px;">
+            <div class="section-head">
+              <h2 class="section-title">作品集與紀錄</h2>
+              <span class="eyebrow">FOLIO</span>
+            </div>
+            <div class="portfolio-grid">
+              ${u.portfolio.map(item => `
+                <div class="folio-card">
+                  <div class="folio-thumb">${renderArtSVG(item.art)}</div>
+                  <div class="folio-title">${item.title}</div>
+                  <div class="folio-caption">${item.caption}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="section-pad" style="padding-bottom:28px;margin-top:8px;">
+          <div class="section-head">
+            <h2 class="section-title">作品資歷</h2>
+            <span class="eyebrow tabular">${u.credits.length} 部</span>
+          </div>
+          <div class="timeline-list">
+            ${u.credits.map(c => `
+              <button class="timeline-row" onclick="navigateTo('production', { id: '${c.prodId === 'rain' ? 'tidal' : c.prodId}' })">
+                <span class="timeline-year tabular">${c.year}</span>
+                <div class="timeline-main">
+                  <div class="timeline-title">${c.title}</div>
+                  <div class="timeline-meta">${c.role} · ${c.type}</div>
+                </div>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="color:var(--text-tertiary);margin-top:4px;"><path d="M9 18l6-6-6-6"/></svg>
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderNetwork() {
+      document.getElementById('netTabPeople').classList.toggle('is-active', state.networkMode === 'people');
+      document.getElementById('netTabWorks').classList.toggle('is-active', state.networkMode === 'works');
+      const body = document.getElementById('networkBody');
+
+      if (state.networkMode === 'people') {
+        const pickerIds = ['lin', 'chen', 'huang', 'wu', 'zhou', 'xie'];
+        const current = PEOPLE[state.networkPersonId] || PEOPLE.lin;
+
+        // Build productions this person participated in
+        const relatedProds = Object.values(PRODUCTIONS).filter(prod =>
+          prod.groups.some(g => g.items.some(i => i.personId === current.id))
+        );
+
+        body.innerHTML = `
+          <div class="person-picker">
+            ${pickerIds.map(pid => {
+              const p = PEOPLE[pid];
+              return `
+                <button class="picker-item ${pid === current.id ? 'is-active' : ''}" onclick="selectNetworkPerson('${pid}')">
+                  <span class="picker-ring">
+                    <span class="avatar avatar-md ${p.av}">${p.initial}</span>
+                  </span>
+                  <span class="picker-name">${p.name}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <div class="net-summary-bar">
+            <div>
+              <div style="font-size:14.5px;font-weight:600;">${current.name} 的作品節點</div>
+              <div style="font-size:12px;color:var(--text-secondary);" class="tabular">${current.worksCount} 部作品 · ${current.peersCount} 位合作者</div>
+            </div>
+            <button class="section-link" style="color:var(--accent-vermilion);font-weight:500;" onclick="navigateTo('profile', { id: '${current.id}' })">
+              個人頁
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 18l6-6-6-6"/></svg>
+            </button>
+          </div>
+
+          ${relatedProds.map(prod => {
+            const myRoles = [];
+            const peerMap = new Map();
+            prod.groups.forEach(g => g.items.forEach(it => {
+              if (it.personId === current.id) myRoles.push(it.role);
+              else if (!peerMap.has(it.personId)) peerMap.set(it.personId, it.role);
+            }));
+            return `
+              <div class="net-node-card">
+                <div class="net-node-head">
+                  <button style="text-align:left;" onclick="navigateTo('production', { id: '${prod.id}' })">
+                    <div class="eyebrow">${prod.type}</div>
+                    <div class="net-node-title">${prod.title}</div>
+                    <div class="net-node-role">${current.name}擔任 ${myRoles.join('、')}</div>
+                  </button>
+                  <span class="status-badge ${prod.statusClass}">${prod.status}</span>
+                </div>
+                <div class="net-peers-grid">
+                  ${Array.from(peerMap.entries()).map(([pid, role]) => {
+                    const peer = PEOPLE[pid];
+                    return `
+                      <button class="net-peer-chip" onclick="navigateTo('profile', { id: '${peer.id}' })">
+                        <span class="avatar avatar-sm ${peer.av}">${peer.initial}</span>
+                        <div style="min-width:0;">
+                          <div class="net-peer-name">${peer.name}</div>
+                          <div class="net-peer-role">${role}</div>
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      } else {
+        // View by productions
+        body.innerHTML = `
+          <div style="padding:14px 20px 6px;">
+            <span class="eyebrow">以共同作品瀏覽幕前幕後連結</span>
+          </div>
+          ${Object.values(PRODUCTIONS).map(prod => {
+            const seen = new Set();
+            const members = [];
+            prod.groups.forEach(g => g.items.forEach(it => {
+              if (!seen.has(it.personId)) {
+                seen.add(it.personId);
+                members.push({ person: PEOPLE[it.personId], role: it.role });
+              }
+            }));
+            return `
+              <div class="net-node-card">
+                <div class="net-node-head">
+                  <button style="text-align:left;" onclick="navigateTo('production', { id: '${prod.id}' })">
+                    <div class="eyebrow">${prod.type} · ${prod.venue}</div>
+                    <div class="net-node-title">${prod.title}</div>
+                    <div class="net-node-role tabular">${prod.date} · ${members.length} 人同台</div>
+                  </button>
+                  <button class="section-link" onclick="navigateTo('production', { id: '${prod.id}' })">名單 →</button>
+                </div>
+                <div class="net-peers-grid">
+                  ${members.slice(0, 6).map(m => `
+                    <button class="net-peer-chip" onclick="navigateTo('profile', { id: '${m.person.id}' })">
+                      <span class="avatar avatar-sm ${m.person.av}">${m.person.initial}</span>
+                      <div style="min-width:0;">
+                        <div class="net-peer-name">${m.person.name}</div>
+                        <div class="net-peer-role">${m.role}</div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        `;
+      }
+    }
+
+    function renderExplore() {
+      document.getElementById('expTabPeople').classList.toggle('is-active', state.exploreMode === 'people');
+      document.getElementById('expTabWorks').classList.toggle('is-active', state.exploreMode === 'works');
+
+      const filtersEl = document.getElementById('exploreFilters');
+      const listEl = document.getElementById('exploreList');
+      const q = state.exploreQuery.trim();
+
+      if (state.exploreMode === 'people') {
+        const categories = ['全部', '舞蹈', '繪畫', '聲樂', '作曲', '燈光', '布景與視覺'];
+        filtersEl.innerHTML = categories.map(cat => `
+          <button class="filter-pill ${state.exploreFilter === cat ? 'is-active' : ''}" onclick="setExploreFilter('${cat}')">${cat}</button>
+        `).join('');
+
+        const results = Object.values(PEOPLE).filter(p => {
+          if (p.isSelf) return false;
+          const catOk = state.exploreFilter === '全部' || p.category === state.exploreFilter;
+          const qOk = !q || p.name.includes(q) || p.city.includes(q) || p.roles.some(r => r.includes(q)) || p.focus.includes(q);
+          return catOk && qOk;
+        });
+
+        if (!results.length) {
+          listEl.innerHTML = `
+            <div class="empty-box" style="margin:12px 0;padding:28px 18px;">
+              <div class="empty-title" style="font-size:16px;">找不到符合條件的同行</div>
+              <p class="empty-desc" style="margin-bottom:14px;">試試看清除關鍵字，或切換到其他藝術領域瀏覽。</p>
+              <button class="header-text-btn" onclick="resetExplore()">重設篩選</button>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = `
+          <div style="font-size:12px;color:var(--text-tertiary);padding:0 2px;" class="tabular">共 ${results.length} 位藝術工作者</div>
+          ${results.map(p => {
+            const relationText = p.sharedWorks.length > 0
+              ? `<span class="co-badge tabular">與你同台過 ${p.sharedWorks.length} 場</span>`
+              : (p.mutualPeers.length > 0
+                ? `<span style="color:var(--text-secondary);">透過 ${PEOPLE[p.mutualPeers[0]].name} 等 ${p.mutualPeers.length} 人相連</span>`
+                : `<span style="color:var(--text-tertiary);">尚未同台</span>`);
+            return `
+              <button class="artist-card" onclick="navigateTo('profile', { id: '${p.id}' })">
+                <div class="artist-card-top">
+                  <span class="avatar avatar-md ${p.av}">${p.initial}</span>
+                  <div style="flex:1;min-width:0;">
+                    <div style="font-size:15px;font-weight:600;">${p.name}</div>
+                    <div style="font-size:12.5px;color:var(--text-secondary);">${p.roles.join('・')} · ${p.city}</div>
+                  </div>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" style="color:var(--text-tertiary);"><path d="M9 18l6-6-6-6"/></svg>
+                </div>
+                <p class="artist-card-bio">${p.bio}</p>
+                <div class="artist-card-foot">
+                  ${relationText}
+                  <span class="tabular" style="color:var(--text-tertiary);">${p.worksCount} 部作品</span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        `;
+      } else {
+        const types = ['全部', '舞蹈演出', '讀劇', '展覽與工作坊', '跨界音樂劇場'];
+        filtersEl.innerHTML = types.map(t => `
+          <button class="filter-pill ${state.exploreFilter === t ? 'is-active' : ''}" onclick="setExploreFilter('${t}')">${t}</button>
+        `).join('');
+
+        const results = Object.values(PRODUCTIONS).filter(prod => {
+          const tOk = state.exploreFilter === '全部' || prod.type === state.exploreFilter;
+          const qOk = !q || prod.title.includes(q) || prod.venue.includes(q) || prod.synopsis.includes(q);
+          return tOk && qOk;
+        });
+
+        listEl.innerHTML = results.map(prod => `
+          <button class="artist-card" style="padding:0;overflow:hidden;" onclick="navigateTo('production', { id: '${prod.id}' })">
+            <div style="height:108px;position:relative;">
+              ${renderArtSVG(prod.art)}
+              <span class="status-badge ${prod.statusClass}" style="position:absolute;left:12px;bottom:10px;background:rgba(250,248,245,0.92);">
+                <span class="status-dot"></span>${prod.status}
+              </span>
+            </div>
+            <div style="padding:13px 15px 15px;">
+              <div class="eyebrow">${prod.type}</div>
+              <div class="serif-title" style="font-size:17px;margin:2px 0 4px -0.4em;">${prod.title}</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);" class="tabular">${prod.date} · ${prod.venue}</div>
+            </div>
+          </button>
+        `).join('');
+      }
+    }
+
+    /* ==================== Interactive Actions ==================== */
+    function togglePostLike(postId) {
+      const post = POSTS.find(p => p.id === postId);
+      if (!post) return;
+      post.liked = !post.liked;
+      post.likes += post.liked ? 1 : -1;
+      renderFeed();
+    }
+
+    function toggleComments(postId) {
+      const post = POSTS.find(p => p.id === postId);
+      if (!post) return;
+      post._commentsOpen = !post._commentsOpen;
+      renderFeed();
+    }
+
+    function addPostComment(postId) {
+      const input = document.getElementById(`cinput-${postId}`);
+      const text = input?.value.trim();
+      if (!text) return;
+      const post = POSTS.find(p => p.id === postId);
+      post.comments.push({ personId: 'lin', role: '舞者・編舞', text });
+      post._commentsOpen = true;
+      renderFeed();
+      showToast('已送出留言');
+    }
+
+    function toggleProdLike(prodId) {
+      const p = PRODUCTIONS[prodId];
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      renderProduction(prodId);
+    }
+
+    function addProdComment(prodId) {
+      const input = document.getElementById('prodCommentInput');
+      const text = input?.value.trim();
+      if (!text) return;
+      PRODUCTIONS[prodId].comments.push({ personId: 'lin', role: '舞者・編舞', text, time: '剛剛' });
+      renderProduction(prodId);
+      showToast('已留下作品筆記');
+    }
+
+    function togglePersonLike(personId) {
+      const u = PEOPLE[personId];
+      u.liked = !u.liked;
+      u.likes += u.liked ? 1 : -1;
+      renderProfile(personId);
+      showToast(u.liked ? `已向 ${u.name} 致意` : '已取消致意');
+    }
+
+    function setNetworkMode(mode) {
+      state.networkMode = mode;
+      renderNetwork();
+    }
+
+    function selectNetworkPerson(id) {
+      state.networkPersonId = id;
+      renderNetwork();
+    }
+
+    function setExploreMode(mode) {
+      state.exploreMode = mode;
+      state.exploreFilter = '全部';
+      renderExplore();
+    }
+
+    function setExploreFilter(cat) {
+      state.exploreFilter = cat;
+      renderExplore();
+    }
+
+    function resetExplore() {
+      state.exploreFilter = '全部';
+      state.exploreQuery = '';
+      document.getElementById('exploreSearch').value = '';
+      renderExplore();
+    }
+
+    /* ==================== Composer Sheet ==================== */
+    function openComposer() {
+      const sheet = document.getElementById('composerSheet');
+      sheet.classList.add('is-open');
+      sheet.setAttribute('aria-hidden', 'false');
+      setTimeout(() => document.getElementById('composerText').focus(), 180);
+    }
+
+    function closeComposer() {
+      const sheet = document.getElementById('composerSheet');
+      sheet.classList.remove('is-open');
+      sheet.setAttribute('aria-hidden', 'true');
+    }
+
+    function selectComposerProd(btn) {
+      document.querySelectorAll('.tag-select-chip').forEach(c => c.classList.remove('is-selected'));
+      btn.classList.add('is-selected');
+      state.composerProd = btn.dataset.prod || null;
+    }
+
+    document.getElementById('openComposerBtn').addEventListener('click', openComposer);
+    document.getElementById('composerStrip').addEventListener('click', openComposer);
+    document.getElementById('composerSheet').addEventListener('click', (e) => {
+      if (e.target.id === 'composerSheet') closeComposer();
+    });
+
+    document.getElementById('submitPostBtn').addEventListener('click', () => {
+      const ta = document.getElementById('composerText');
+      const text = ta.value.trim();
+      if (!text) {
+        showToast('請輸入想分享的近況');
+        return;
+      }
+      POSTS.unshift({
+        id: 'p' + Date.now(),
+        authorId: 'lin',
+        time: '剛剛',
+        tag: '近況分享',
+        relLabel: null,
+        text,
+        media: null,
+        prodId: state.composerProd,
+        likes: 0,
+        liked: false,
+        comments: []
+      });
+      ta.value = '';
+      closeComposer();
+      navigateTo('feed');
+      showToast('近況已發布到合作圈');
+    });
+
+    document.getElementById('exploreSearch').addEventListener('input', (e) => {
+      state.exploreQuery = e.target.value;
+      renderExplore();
+    });
+
+    /* Desktop Quick Nav Listeners */
+    document.getElementById('quickNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('.quick-nav-btn');
+      if (!btn) return;
+      navigateTo(btn.dataset.goto, { id: btn.dataset.id });
+    });
+
+    /* Toast */
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('is-visible');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200);
+    }
+
+    /* Init */
+    renderAll();
+  </script>
+</body>
+</html>
