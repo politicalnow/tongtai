@@ -1,22 +1,726 @@
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <meta
-      name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover"
-    />
-    <meta name="theme-color" content="#f3ecdf" />
-    <meta
-      name="description"
-      content="同台是給舞蹈、繪畫、聲樂、作曲、燈光、布景與前後台工作者的合作網絡。人與人因共同作品而相連。"
-    />
-    <title>同台 — 因作品相連</title>
-    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-    <script type="module" crossorigin src="./assets/index-DyDPrehY.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-DpE7qVnd.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="theme-color" content="#141416" />
+<title>同台 — 藝術工作者社群平台</title>
+<link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --paper: #F8F6F3;
+    --white: #FFFFFF;
+    --subtle: #EFEBE5;
+    --ink: #141416;
+    --ink-2: #5C5852;
+    --ink-3: #8A857D;
+    --line: #E4DFD7;
+    --line-strong: #CFC8BD;
+    --line-dark: rgba(255,255,255,0.16);
+    --verm: #9E2A2B;
+    --verm-soft: #F5E9E7;
+    --amber: #A67C3E;
+    --teal: #2E524E;
+    --serif: 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+    --sans: 'Inter', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, sans-serif;
+    --nav-h: 64px;
+  }
+  *, *::before, *::after { box-sizing: border-box; box-shadow: none !important; text-shadow: none !important; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  button, input, textarea { font: inherit; color: inherit; }
+  button { background: none; border: 0; padding: 0; cursor: pointer; }
+  img { display: block; }
+  a { color: inherit; text-decoration: none; }
+
+  /* Desktop shell */
+  .shell { min-height: 100dvh; display: flex; justify-content: center; align-items: flex-start; gap: 40px; padding: 32px 24px; background: #ECE8E1; }
+  .review { width: 280px; position: sticky; top: 32px; }
+  .review h1 { font-family: var(--serif); font-size: 20px; margin: 0 0 4px; letter-spacing: .04em; }
+  .review p { margin: 0 0 16px; color: var(--ink-2); font-size: 13px; }
+  .review .qn { display: flex; flex-direction: column; border-top: 1px solid var(--line-strong); }
+  .review .qn a { min-height: 44px; display: flex; align-items: center; border-bottom: 1px solid var(--line-strong); font-size: 14px; }
+  .review .qn a:hover { color: var(--verm); }
+  .phone { width: 393px; height: 852px; background: var(--paper); border: 1px solid var(--line-strong); position: relative; overflow: hidden; flex: none; }
+  @media (max-width: 820px) {
+    .shell { padding: 0; display: block; background: var(--paper); }
+    .review { display: none; }
+    .phone { width: 100%; height: 100dvh; border: 0; }
+  }
+
+  .viewport { position: absolute; inset: 0 0 var(--nav-h) 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; }
+  .screen { display: none; }
+  .screen.is-active { display: block; }
+
+  /* Common */
+  .pad { padding-left: 20px; padding-right: 20px; }
+  .serif { font-family: var(--serif); }
+  .num { font-variant-numeric: tabular-nums; font-family: 'Inter', var(--sans); }
+  .eyebrow { font-size: 11px; letter-spacing: .14em; color: var(--ink-3); font-weight: 500; }
+  .eyebrow-light { color: rgba(255,255,255,.78); }
+  .sec-head { display: flex; align-items: baseline; justify-content: space-between; padding: 28px 20px 12px; border-top: 1px solid var(--line); }
+  .sec-title { font-family: var(--serif); font-size: 19px; font-weight: 600; letter-spacing: .03em; margin: 0; }
+  .sec-link { min-height: 44px; display: inline-flex; align-items: center; font-size: 13px; color: var(--verm); padding: 0 2px; }
+  .hr { border: 0; border-top: 1px solid var(--line); margin: 0; }
+
+  /* Top bars */
+  .topbar { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
+  .topbar.over { position: absolute; left: 0; right: 0; top: 0; background: transparent; border-bottom: 0; color: #fff; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .brand .mark { width: 30px; height: 30px; background: var(--verm); color: #fff; font-family: var(--serif); font-size: 10px; line-height: 1.05; display: grid; place-items: center; text-align: center; }
+  .brand .name { font-family: var(--serif); font-size: 19px; letter-spacing: .1em; font-weight: 600; }
+  .page-title { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: .04em; }
+  .icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; color: inherit; flex: none; }
+  .icon-btn svg { width: 22px; height: 22px; }
+  .text-btn { min-height: 44px; padding: 0 10px; display: inline-flex; align-items: center; font-size: 14px; color: var(--verm); font-weight: 500; }
+  .glass { width: 44px; height: 44px; display: inline-grid; place-items: center; background: rgba(20,20,22,.55); color: #fff; border: 1px solid var(--line-dark); }
+  .glass svg { width: 22px; height: 22px; }
+
+  /* Tabs (flat underline) */
+  .tabs { display: flex; border-bottom: 1px solid var(--line); padding: 0 20px; background: var(--paper); }
+  .tab { min-height: 48px; padding: 0 2px; margin-right: 28px; font-size: 15px; color: var(--ink-3); position: relative; font-weight: 500; }
+  .tab.is-active { color: var(--ink); }
+  .tab.is-active::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--ink); }
+
+  /* Composer strip */
+  .composer { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 20px; border-bottom: 1px solid var(--line); text-align: left; }
+  .composer .ph { flex: 1; color: var(--ink-3); font-size: 14px; }
+  .composer .cta { font-size: 13px; color: var(--verm); font-weight: 500; border: 1px solid var(--verm); padding: 6px 12px; }
+
+  .avatar { width: 40px; height: 40px; display: grid; place-items: center; color: #fff; font-family: var(--serif); font-size: 16px; flex: none; border-radius: 50%; }
+  .avatar.sm { width: 32px; height: 32px; font-size: 13px; }
+  .avatar.lg { width: 72px; height: 72px; font-size: 28px; border: 2px solid var(--paper); }
+  .av-lin { background: #9E2A2B; } .av-ye { background: #2E524E; } .av-xie { background: #A67C3E; }
+  .av-chen { background: #3B3A44; } .av-huang { background: #6B4A5A; } .av-luo { background: #7A5C3E; }
+  .av-wu { background: #2F4858; } .av-zhou { background: #5A4B3C; } .av-gao { background: #4A5A3E; }
+  .av-zheng { background: #44403C; } .av-jian { background: #3E4A5A; } .av-zhang { background: #6A5A48; }
+
+  /* Poster rail */
+  .rail { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 24px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .rail::-webkit-scrollbar { display: none; }
+  .poster { position: relative; flex: none; width: 236px; height: 316px; overflow: hidden; scroll-snap-align: start; text-align: left; color: #fff; background: var(--ink); display: block; }
+  .poster img, .ph-bg img { width: 100%; height: 100%; object-fit: cover; }
+  .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,22,.08) 0%, rgba(20,20,22,.18) 38%, rgba(20,20,22,.86) 100%); }
+  .poster .tag { position: absolute; top: 12px; left: 12px; font-size: 11px; letter-spacing: .08em; padding: 4px 8px; background: rgba(20,20,22,.62); border: 1px solid var(--line-dark); }
+  .poster .body { position: absolute; left: 14px; right: 14px; bottom: 14px; }
+  .poster .t { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: .03em; }
+  .poster .m { font-size: 12px; color: rgba(255,255,255,.82); margin-top: 4px; }
+  .poster .r { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-dark); font-size: 12px; display: flex; justify-content: space-between; gap: 8px; color: rgba(255,255,255,.92); }
+
+  /* Feed posts */
+  .post { border-top: 1px solid var(--line); padding-top: 18px; }
+  .post + .post { margin-top: 6px; }
+  .post-head { display: flex; align-items: center; gap: 12px; padding: 0 12px 0 20px; }
+  .post-head .who { flex: 1; min-width: 0; }
+  .post-head .who-btn { min-height: 44px; display: flex; flex-direction: column; justify-content: center; text-align: left; }
+  .author { font-size: 15px; font-weight: 500; display: flex; align-items: center; gap: 8px; }
+  .rel { font-size: 11px; color: var(--teal); border: 1px solid #B9CCCA; padding: 1px 6px; letter-spacing: .04em; font-weight: 500; }
+  .sub { font-size: 12px; color: var(--ink-3); }
+  .post-tag { font-size: 11px; letter-spacing: .1em; color: var(--amber); padding: 14px 20px 0; }
+  .post-text { padding: 4px 20px 14px; font-size: 15px; line-height: 1.75; }
+  .post-media { position: relative; width: 100%; aspect-ratio: 4 / 3; background: var(--ink); overflow: hidden; }
+  .post-media img { width: 100%; height: 100%; object-fit: cover; }
+  .post-media .cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 20px 12px; color: #fff; font-size: 12px; background: linear-gradient(180deg, rgba(20,20,22,0), rgba(20,20,22,.78)); display: flex; justify-content: space-between; gap: 12px; }
+  .prod-ref { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 8px 20px; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); text-align: left; margin-top: 14px; }
+  .post-media + .prod-ref { margin-top: 0; border-top: 0; }
+  .prod-ref .thumb { width: 48px; height: 48px; object-fit: cover; flex: none; }
+  .prod-ref .t { font-family: var(--serif); font-size: 15px; font-weight: 600; }
+  .prod-ref .m { font-size: 12px; color: var(--ink-3); }
+  .prod-ref .arr { margin-left: auto; color: var(--ink-3); }
+  .actions { display: flex; align-items: center; padding: 0 8px 0 12px; }
+  .act { min-height: 48px; padding: 0 10px; display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
+  .act svg { width: 18px; height: 18px; }
+  .act.is-on { color: var(--verm); }
+  .act.is-on svg { fill: var(--verm); }
+  .comments { padding: 4px 20px 16px; border-top: 1px solid var(--line); background: var(--white); }
+  .c-row { display: flex; gap: 10px; padding: 10px 0; }
+  .c-row .c-body { flex: 1; font-size: 14px; line-height: 1.6; }
+  .c-row .c-name { font-weight: 500; margin-right: 6px; }
+  .c-row .c-role { font-size: 12px; color: var(--ink-3); }
+  .c-form { display: flex; gap: 8px; padding-top: 8px; }
+  .c-input { flex: 1; min-height: 44px; border: 1px solid var(--line-strong); background: var(--paper); padding: 0 12px; font-size: 14px; border-radius: 0; outline: none; }
+  .c-input:focus { border-color: var(--ink); }
+  .c-send { min-height: 44px; min-width: 60px; padding: 0 14px; background: var(--ink); color: #fff; font-size: 14px; }
+
+  /* Hero (production / profile) */
+  .hero { position: relative; width: 100%; background: var(--ink); color: #fff; overflow: hidden; }
+  .hero img.bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .hero .scrim { background: linear-gradient(180deg, rgba(20,20,22,.55) 0%, rgba(20,20,22,.12) 30%, rgba(20,20,22,.55) 62%, rgba(20,20,22,.9) 100%); }
+  .hero-prod { height: 440px; }
+  .hero-prof { height: 300px; }
+  .hero-in { position: absolute; left: 20px; right: 20px; bottom: 22px; }
+  .hero .kicker { display: flex; gap: 8px; margin-bottom: 10px; }
+  .hero .chip { font-size: 11px; letter-spacing: .08em; padding: 4px 8px; border: 1px solid var(--line-dark); background: rgba(20,20,22,.5); }
+  .hero h2 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: .03em; line-height: 1.25; }
+  .hero-prod h2 { font-size: 34px; }
+  .hero-prof h2 { font-size: 28px; }
+  .hero .meta { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.86); }
+  .hero .meta div { display: flex; align-items: center; gap: 6px; }
+  .stack { display: flex; align-items: center; margin-top: 14px; }
+  .stack .avatar { width: 30px; height: 30px; font-size: 12px; border: 1.5px solid rgba(255,255,255,.9); margin-right: -6px; }
+  .stack span.lbl { margin-left: 14px; font-size: 12px; color: rgba(255,255,255,.86); }
+
+  .prof-head { display: flex; align-items: flex-end; gap: 14px; }
+  .prof-head .txt { flex: 1; min-width: 0; padding-bottom: 2px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .role { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line-dark); color: #fff; }
+  .role.light { border-color: var(--line-strong); color: var(--ink-2); }
+
+  .strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: 13.5px; background: var(--white); }
+  .strip b { font-weight: 500; }
+  .ok { color: var(--teal); font-size: 12.5px; white-space: nowrap; }
+  .bio { padding: 18px 20px; font-size: 15px; line-height: 1.8; }
+  .synopsis { padding: 20px; font-family: var(--serif); font-size: 16px; line-height: 1.9; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .stat { padding: 14px 0; text-align: center; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .n { font-family: var(--serif); font-size: 22px; }
+  .stat .l { font-size: 12px; color: var(--ink-3); }
+
+  .btn-row { display: flex; gap: 8px; padding: 16px 20px; }
+  .btn { flex: 1; min-height: 46px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-size: 14px; font-weight: 500; border: 1px solid var(--ink); padding: 0 12px; }
+  .btn.solid { background: var(--ink); color: #fff; }
+  .btn.line { background: transparent; color: var(--ink); }
+  .btn.is-on { border-color: var(--verm); color: var(--verm); background: var(--verm-soft); }
+  .btn.block { width: 100%; }
+
+  /* Lists */
+  .list { border-top: 1px solid var(--line); }
+  .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 20px; border-bottom: 1px solid var(--line); text-align: left; }
+  .row .main { flex: 1; min-width: 0; }
+  .row .t { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+  .row .m { font-size: 12.5px; color: var(--ink-2); }
+  .row .yr { font-size: 13px; color: var(--ink-3); }
+  .row .arr { color: var(--ink-3); font-size: 18px; }
+  .grp-head { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 20px 8px; }
+  .grp-head .g { font-size: 13px; letter-spacing: .06em; color: var(--ink-2); font-weight: 500; }
+  .credit .nm { font-size: 15px; font-weight: 500; display: flex; gap: 8px; align-items: center; }
+  .credit .you { font-size: 11px; border: 1px solid var(--line-strong); padding: 0 5px; color: var(--ink-2); }
+  .credit .rl { font-size: 12.5px; color: var(--ink-2); }
+  .credit .sh { font-size: 12px; color: var(--verm); white-space: nowrap; }
+
+  .folio { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--paper); }
+  .folio figure { margin: 0; position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: var(--ink); }
+  .folio img { width: 100%; height: 100%; object-fit: cover; }
+  .folio figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 36px 12px 10px; color: #fff; background: linear-gradient(180deg, rgba(20,20,22,0), rgba(20,20,22,.8)); }
+  .folio .ft { font-family: var(--serif); font-size: 14px; font-weight: 600; line-height: 1.35; }
+  .folio .fc { font-size: 11px; color: rgba(255,255,255,.82); }
+
+  /* Network */
+  .picker { display: flex; gap: 4px; overflow-x: auto; padding: 14px 20px 12px; border-bottom: 1px solid var(--line); scrollbar-width: none; }
+  .picker::-webkit-scrollbar { display: none; }
+  .pk { flex: none; min-width: 60px; min-height: 72px; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 4px 6px; font-size: 12px; color: var(--ink-2); }
+  .pk .avatar { border: 2px solid transparent; }
+  .pk.is-active { color: var(--ink); font-weight: 500; }
+  .pk.is-active .avatar { border-color: var(--ink); }
+  .banner { position: relative; display: block; width: 100%; height: 132px; overflow: hidden; background: var(--ink); color: #fff; text-align: left; }
+  .banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .banner .scrim { background: linear-gradient(90deg, rgba(20,20,22,.88) 0%, rgba(20,20,22,.62) 55%, rgba(20,20,22,.35) 100%); }
+  .banner .in { position: absolute; inset: 0; padding: 16px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+  .banner .k { font-size: 11px; letter-spacing: .12em; color: rgba(255,255,255,.8); display: flex; justify-content: space-between; }
+  .banner .t { font-family: var(--serif); font-size: 24px; font-weight: 600; letter-spacing: .03em; }
+  .banner .b { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: rgba(255,255,255,.88); }
+  .peers { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--line); }
+  .peer { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 12px 8px 20px; text-align: left; border-bottom: 1px solid var(--line); }
+  .peer:nth-child(odd) { border-right: 1px solid var(--line); }
+  .peer .pn { font-size: 14px; font-weight: 500; }
+  .peer .pr { font-size: 12px; color: var(--ink-3); }
+  .node-gap { height: 20px; }
+
+  /* Explore */
+  .search { padding: 14px 20px 6px; }
+  .search input { width: 100%; min-height: 46px; border: 1px solid var(--line-strong); background: var(--white); padding: 0 14px; font-size: 14px; border-radius: 0; outline: none; }
+  .search input:focus { border-color: var(--ink); }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px 14px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip-f { flex: none; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); font-size: 13.5px; color: var(--ink-2); background: transparent; }
+  .chip-f.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+  .count { padding: 0 20px 10px; font-size: 12px; color: var(--ink-3); }
+  .person { display: flex; gap: 14px; width: 100%; padding: 16px 20px; border-top: 1px solid var(--line); text-align: left; }
+  .person .main { flex: 1; min-width: 0; }
+  .person .nm { font-family: var(--serif); font-size: 18px; font-weight: 600; }
+  .person .rl { font-size: 12.5px; color: var(--ink-2); }
+  .person .bio2 { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; line-height: 1.65; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .person .conn { margin-top: 8px; display: flex; justify-content: space-between; font-size: 12.5px; }
+  .person .conn .c { color: var(--verm); }
+  .person .conn .w { color: var(--ink-3); }
+  .work-card { position: relative; display: block; width: 100%; height: 220px; overflow: hidden; background: var(--ink); color: #fff; text-align: left; margin-bottom: 2px; }
+  .work-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .work-card .in { position: absolute; left: 20px; right: 20px; bottom: 16px; }
+  .work-card .t { font-family: var(--serif); font-size: 24px; font-weight: 600; }
+  .work-card .m { font-size: 12.5px; color: rgba(255,255,255,.86); margin-top: 2px; }
+  .work-card .tag { position: absolute; top: 14px; left: 20px; font-size: 11px; letter-spacing: .08em; padding: 4px 8px; background: rgba(20,20,22,.62); border: 1px solid var(--line-dark); }
+
+  /* Empty */
+  .empty { padding: 48px 28px; text-align: center; }
+  .empty-img { width: 100%; height: 200px; object-fit: cover; }
+  .empty h2 { font-family: var(--serif); font-size: 21px; margin: 24px 0 10px; }
+  .empty p { color: var(--ink-2); font-size: 14px; line-height: 1.8; margin: 0 0 22px; }
+  .empty .btn { width: 100%; margin-bottom: 8px; }
+
+  /* Bottom nav */
+  .nav { position: absolute; left: 0; right: 0; bottom: 0; height: var(--nav-h); display: grid; grid-template-columns: repeat(4, 1fr); background: var(--paper); border-top: 1px solid var(--line); z-index: 6; padding-bottom: env(safe-area-inset-bottom); }
+  .nav a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; min-height: 44px; font-size: 11px; color: var(--ink-3); letter-spacing: .06em; }
+  .nav a svg { width: 22px; height: 22px; }
+  .nav a.is-active { color: var(--verm); }
+
+  /* Sheet + toast */
+  .backdrop { position: absolute; inset: 0; background: rgba(20,20,22,.45); display: none; z-index: 10; }
+  .backdrop.is-open { display: block; }
+  .sheet { position: absolute; left: 0; right: 0; bottom: 0; background: var(--paper); border-top: 1px solid var(--line-strong); padding-bottom: 16px; }
+  .sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 4px 8px; border-bottom: 1px solid var(--line); }
+  .sheet-head .st { font-family: var(--serif); font-weight: 600; }
+  .sheet-head button { min-height: 44px; padding: 0 12px; font-size: 14px; }
+  .sheet textarea { width: calc(100% - 40px); margin: 16px 20px 8px; min-height: 120px; border: 1px solid var(--line-strong); background: var(--white); padding: 12px; font-size: 15px; resize: none; border-radius: 0; outline: none; }
+  .sheet .lbl { padding: 4px 20px 6px; font-size: 12px; color: var(--ink-3); }
+  .sheet .chips { padding-top: 0; }
+  .toast { position: absolute; left: 50%; bottom: 84px; transform: translateX(-50%); background: var(--ink); color: #fff; font-size: 13px; padding: 10px 16px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; white-space: nowrap; }
+  .toast.is-visible { opacity: 1; }
+  .bottom-space { height: 24px; }
+  /* touch targets >= 44px */
+  .post-head > a, .c-row > a { min-width: 44px; min-height: 44px; display: grid; place-items: center; margin: -2px; }
+  .c-name { display: inline-block; padding: 13px 6px; margin: -13px -6px; }
+  .sec-link { min-width: 44px; justify-content: flex-end; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="review" aria-label="設計稿導覽">
+    <h1>同台 視覺稿 v2</h1>
+    <p>圖片當底 × 典雅現代扁平風。手機寬度下此欄會隱藏。</p>
+    <nav class="qn">
+      <a href="#/feed">動態首頁</a>
+      <a href="#/works/tidal">作品頁：《潮汐身體》</a>
+      <a href="#/works/rain">作品頁：《雨後的排練室》</a>
+      <a href="#/me">我的名片：林可恩</a>
+      <a href="#/people/ye">個人頁：葉品妍</a>
+      <a href="#/people/xie">個人頁：謝宜真</a>
+      <a href="#/network">人脈</a>
+      <a href="#/explore">探索</a>
+      <a href="#/empty">空狀態示範</a>
+    </nav>
+  </aside>
+
+  <main class="phone" id="phone">
+    <div class="viewport" id="viewport">
+      <section class="screen" id="screen-feed" aria-label="動態"></section>
+      <section class="screen" id="screen-production" aria-label="作品頁"></section>
+      <section class="screen" id="screen-profile" aria-label="個人頁"></section>
+      <section class="screen" id="screen-network" aria-label="人脈"></section>
+      <section class="screen" id="screen-explore" aria-label="探索"></section>
+      <section class="screen" id="screen-empty" aria-label="空狀態"></section>
+    </div>
+
+    <nav class="nav" aria-label="主導覽">
+      <a href="#/feed" data-tab="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 11.5 12 4l8 7.5V20H4z"/></svg><span>動態</span></a>
+      <a href="#/explore" data-tab="explore"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8.5"/><path d="m15 9-2 5-4 1 2-5z"/></svg><span>探索</span></a>
+      <a href="#/network" data-tab="network"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="17.5" r="2.5"/><circle cx="18.5" cy="17.5" r="2.5"/><path d="M10.8 7.7 6.7 15.3M13.2 7.7l4.1 7.6M8 17.5h8"/></svg><span>人脈</span></a>
+      <a href="#/me" data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.2-4 4-6 7.5-6s6.3 2 7.5 6"/></svg><span>我的</span></a>
+    </nav>
+
+    <div class="backdrop" id="composerSheet" aria-hidden="true">
+      <div class="sheet" role="dialog" aria-label="發布近況">
+        <div class="sheet-head">
+          <button type="button" id="cancelPost" style="color:var(--ink-2)">取消</button>
+          <span class="st">寫一則近況</span>
+          <button type="button" id="submitPost" style="color:var(--verm);font-weight:500">發布</button>
+        </div>
+        <textarea id="composerText" placeholder="分享排練心得、展演預告，或紀錄剛完成的合作…"></textarea>
+        <div class="lbl">連結作品</div>
+        <div class="chips" id="composerChips"></div>
+      </div>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </main>
+</div>
+
+<script>
+const IMG = './preview-assets/';
+const PEOPLE = {
+  lin:  { id:'lin',  name:'林可恩', ini:'林', av:'av-lin',  she:false, city:'臺北', years:11, focus:'大安區成人現代舞', roles:['舞者','舞蹈老師','編舞'], cat:'舞蹈', works:4, peers:11, likes:18, cover:'dance-rehearsal',
+          bio:'在大安區帶成人現代舞，也為劇場編排動作。相信一個人可以同時是舞者與舞蹈老師：課堂上的九十分鐘，和舞台上的那一場，用的是同一種誠實。',
+          shared:[], mutual:[],
+          folio:[['《潮汐身體》排練光譜','雙人動作筆記 · 2027','dance-stage'],['大安區週四現代舞課','身體延展練習 · 2026','dance-rehearsal']],
+          credits:[['tidal','2027','舞者、編舞'],['thirdrow','2026','動作設計'],['harbor','2026','動作指導'],['rain','2025','舞蹈老師、動作引導']] },
+  ye:   { id:'ye',   name:'葉品妍', ini:'葉', av:'av-ye',   she:true,  city:'臺北', years:3, focus:'獨立製作與成人班', roles:['舞者'], cat:'舞蹈', works:4, peers:12, likes:14, cover:'dance-stage',
+          bio:'獨立製作裡的舞者，也還在上林可恩的成人班。腳踝上常常有一條還沒拆的肌貼。靜止的時候，她開始學會聽音樂裡的空白。',
+          shared:[['tidal','2027','舞者、編舞','舞者'],['harbor','2026','動作指導','群舞'],['rain','2025','舞蹈老師','舞者']], mutual:[],
+          folio:[['《港邊的信》獨舞片段','衛武營彩排側拍 · 2026','vocal-hall'],['靜止與呼吸練習','排練室紀實 · 2025','rain-studio']],
+          credits:[['tidal','2027','舞者'],['harbor','2026','群舞'],['rain','2025','舞者']] },
+  xie:  { id:'xie',  name:'謝宜真', ini:'謝', av:'av-xie',  she:true,  city:'臺中', years:16, focus:'臺中成人繪畫與聯展', roles:['繪畫','繪畫老師'], cat:'繪畫', works:2, peers:4, likes:21, cover:'painter-studio',
+          bio:'在臺中開成人繪畫課，也參加聯展。學生多半下班後才拿得起筆。她覺得這樣剛好，石膏和炭筆都不該只屬於白天有空的人。',
+          shared:[], mutual:['zhou','zhang','wu','chen'],
+          folio:[['《晚風與石膏》炭筆系列','木炭、棉紙 · 2026','painter-studio'],['夜間素描課一隅','臺中畫室紀錄 · 2026','gallery-foyer']],
+          credits:[['plaster','2026','參展畫家、工作坊講師']] },
+  chen: { id:'chen', name:'陳子謙', ini:'陳', av:'av-chen', she:false, city:'臺北', years:9, focus:'劇場與當代舞燈光', roles:['燈光設計'], cat:'燈光', works:6, peers:15, likes:19, cover:'backstage-lights',
+          bio:'偏好用地板低角度冷光與緩慢明暗變化，讓光像空氣與潮汐一樣陪伴表演者，而不是追著人跑。',
+          shared:[['tidal','2027','舞者、編舞','燈光設計'],['thirdrow','2026','動作設計','燈光設計'],['harbor','2026','動作指導','燈光設計']], mutual:[],
+          folio:[['《潮汐身體》燈光佈局','地板低角度側光 · 2027','dance-stage'],['《第三排》讀劇光位','水源劇場技術排練 · 2026','theatre-seats']],
+          credits:[['tidal','2027','燈光設計'],['thirdrow','2026','燈光設計'],['harbor','2026','燈光設計']] },
+  huang:{ id:'huang',name:'黃詩涵', ini:'黃', av:'av-huang',she:true,  city:'高雄', years:7, focus:'女高音與跨界音樂劇場', roles:['聲樂'], cat:'聲樂', works:5, peers:10, likes:16, cover:'vocal-hall',
+          bio:'活躍於高雄與台北的跨界聲樂家，喜歡在無麥克風的空間裡測試人聲與器樂的共鳴距離。',
+          shared:[['harbor','2026','動作指導','聲樂']], mutual:[],
+          folio:[['《港邊的信》現場人聲彩排','衛武營戲劇院 · 2026','vocal-hall'],['無麥克風聲響測試','排練紀實 · 2026','theatre-seats']],
+          credits:[['harbor','2026','聲樂']] },
+  luo:  { id:'luo',  name:'羅安祈', ini:'羅', av:'av-luo',  she:true,  city:'臺南', years:8, focus:'美聲教學與室內樂', roles:['聲樂','聲樂老師'], cat:'聲樂', works:3, peers:6, likes:9, cover:'vocal-hall',
+          bio:'在臺南教授聲樂與呼吸發聲，致力於讓非科班成人也能享受用聲音說故事的自由。',
+          shared:[], mutual:['huang','wu'],
+          folio:[['府城室內樂沙龍','現場錄音紀實 · 2026','vocal-hall']],
+          credits:[] },
+  wu:   { id:'wu',   name:'吳承翰', ini:'吳', av:'av-wu',   she:false, city:'臺北', years:10, focus:'劇場配樂與鋼琴編曲', roles:['作曲','聲音設計'], cat:'作曲', works:7, peers:14, likes:22, cover:'vocal-hall',
+          bio:'為舞蹈與戲劇寫作極簡器樂作品，常用鋼琴延音與環境聲響構築時間感。',
+          shared:[['tidal','2027','舞者、編舞','作曲'],['harbor','2026','動作指導','作曲']], mutual:[],
+          folio:[['《潮汐身體》六段鋼琴總譜','手寫修訂稿 · 2026','dance-stage'],['鋼琴與環境聲響','錄音室 · 2026','backstage-lights']],
+          credits:[['tidal','2027','作曲'],['harbor','2026','作曲']] },
+  zhou: { id:'zhou', name:'周以安', ini:'周', av:'av-zhou', she:false, city:'臺北', years:12, focus:'演出主視覺與展覽裝幀', roles:['主視覺','平面設計'], cat:'布景與視覺', works:9, peers:18, likes:27, cover:'gallery-foyer',
+          bio:'專注於劇場主視覺、節目冊裝幀與展覽空間字體設計，相信平面也能延續舞台上的呼吸感。',
+          shared:[['tidal','2027','舞者、編舞','主視覺'],['thirdrow','2026','動作設計','主視覺']], mutual:[],
+          folio:[['《晚風與石膏》展場字體系統','展覽視覺 · 2026','gallery-foyer'],['《潮汐身體》節目冊','裝幀 · 2027','painter-studio']],
+          credits:[['tidal','2027','主視覺'],['thirdrow','2026','主視覺'],['plaster','2026','展覽視覺']] },
+  gao:  { id:'gao',  name:'高子傑', ini:'高', av:'av-gao',  she:false, city:'臺北', years:6, focus:'現代舞現場鋼琴演奏', roles:['現場鋼琴'], cat:'作曲', works:4, peers:9, likes:11, cover:'vocal-hall',
+          bio:'擅長與舞者即興對話的鋼琴家，常駐劇場現場演奏。',
+          shared:[['tidal','2027','舞者、編舞','現場鋼琴']], mutual:[],
+          folio:[['《潮汐身體》現場鋼琴','彩排 · 2027','dance-stage']],
+          credits:[['tidal','2027','現場鋼琴']] },
+  zheng:{ id:'zheng',name:'鄭浩然', ini:'鄭', av:'av-zheng',she:false, city:'新北', years:13, focus:'舞台監督與布景技術統籌', roles:['舞台監督','布景製作'], cat:'布景與視覺', works:11, peers:22, likes:24, cover:'backstage-lights',
+          bio:'把所有排練表、換景秒數與安全細節穩穩接住的人，讓台上台下都能專心交付作品。',
+          shared:[['tidal','2027','舞者、編舞','舞台監督'],['thirdrow','2026','動作設計','舞台監督']], mutual:[],
+          folio:[['裝台日的側台','淡水雲門劇場 · 2027','backstage-lights']],
+          credits:[['tidal','2027','舞台監督'],['thirdrow','2026','舞台監督']] },
+  jian: { id:'jian', name:'簡沐辰', ini:'簡', av:'av-jian', she:false, city:'臺北', years:8, focus:'當代劇本創作與讀劇導演', roles:['編劇','導演'], cat:'戲劇', works:5, peers:11, likes:13, cover:'theatre-seats',
+          bio:'寫日常對話裡藏不住的裂縫，近期熱愛以極簡讀劇形式測試劇本的聲音節奏。',
+          shared:[['thirdrow','2026','動作設計','編劇、導演']], mutual:[],
+          folio:[['《第三排》劇本修訂','讀劇排練 · 2026','theatre-seats']],
+          credits:[['thirdrow','2026','編劇、導演']] },
+  zhang:{ id:'zhang',name:'張雅筑', ini:'張', av:'av-zhang',she:true,  city:'臺北', years:7, focus:'布景木作與展場空間', roles:['布景製作','空間美術'], cat:'布景與視覺', works:6, peers:13, likes:15, cover:'backstage-lights',
+          bio:'在劇場布景與藝廊展牆之間遊走，專長以原木、鐵件與織品打造低調耐看的空間質地。',
+          shared:[['harbor','2026','動作指導','布景製作']], mutual:[],
+          folio:[['《晚風與石膏》展牆木作','空間搭建 · 2026','gallery-foyer']],
+          credits:[['plaster','2026','展場布景'],['harbor','2026','布景製作']] }
+};
+const liked = {};
+
+const PRODUCTIONS = {
+  tidal: { id:'tidal', title:'《潮汐身體》', type:'舞蹈演出', status:'彩排中', date:'2027年3月20日—21日', short:'2027.03.20', venue:'淡水雲門劇場 · 新北', myRole:'舞者、編舞', likes:26, liked:true, img:'dance-stage', cast:7,
+    synopsis:'六段跟著滿潮時間走的雙人與群舞，現場只有鋼琴。編舞不想模仿海，只想讓身體記得被水推著的重量。光從地板慢慢漲起來，像潮水，不追著舞者跑。',
+    groups:[ ['演出 · Cast', [['lin','舞者'],['ye','舞者'],['gao','現場鋼琴']]], ['創作 · Creative', [['lin','編舞'],['wu','作曲'],['zhou','主視覺']]], ['技術與製作 · Technical & Production', [['chen','燈光設計'],['zheng','舞台監督']]] ],
+    comments:[ ['chen','燈光設計','昨天進劇場試了地板冷光的漸亮速度，第三段進滿潮時和鋼琴延音剛好重疊，很動人。','3 小時前'], ['ye','舞者','從舞台上看出去光線像真的淹過腳踝，排完超有感覺！','1 小時前'] ] },
+  thirdrow: { id:'thirdrow', title:'《第三排》', type:'讀劇', status:'即將上演', date:'2026年12月27日', short:'2026.12.27', venue:'水源劇場 · 臺北', myRole:'動作設計', likes:15, liked:false, img:'theatre-seats', cast:5,
+    synopsis:'五位不相識的觀眾在熄燈前的第三排座位交換半段記憶。這場讀劇不靠繁複走位，而以細微的身體停頓與呼吸支撐文字張力。',
+    groups:[ ['創作 · Creative', [['jian','編劇、導演'],['lin','動作設計'],['zhou','主視覺']]], ['技術與製作 · Technical', [['chen','燈光設計'],['zheng','舞台監督']]] ],
+    comments:[ ['jian','編劇、導演','謝謝可恩把讀劇的身體節奏調得這麼乾淨，下週見！','昨天'] ] },
+  plaster: { id:'plaster', title:'《晚風與石膏》', type:'展覽與工作坊', status:'展期中', date:'2026年12月10日—2027年1月18日', short:'2026.12.10', venue:'工家美術館空間 · 臺中', myRole:null, likes:19, liked:false, img:'painter-studio', cast:3,
+    synopsis:'集結夜間成人素描畫室三年間的炭筆研究與空間裝置，週末並開放炭筆與光影觀察工作坊。',
+    groups:[ ['參展與教學 · Artists', [['xie','參展畫家、工作坊講師']]], ['空間與視覺 · Exhibition Design', [['zhou','展覽主視覺'],['zhang','展場木作與布景']]] ],
+    comments:[ ['zhang','展場布景','這次展牆保留了未上漆的夾板紋理，和宜真老師的炭筆灰階非常合拍。','2 天前'] ] },
+  harbor: { id:'harbor', title:'《港邊的信》', type:'跨界音樂劇場', status:'已落幕', date:'2026年8月15日—16日', short:'2026.08.15', venue:'衛武營戲劇院 · 高雄', myRole:'動作指導', likes:31, liked:true, img:'vocal-hall', cast:6,
+    synopsis:'結合女高音、室內樂與群舞的港都書信劇場，紀錄離岸與返航之間的等待。',
+    groups:[ ['演出 · Cast', [['huang','聲樂（女高音）'],['ye','群舞']]], ['創作與技術 · Creative & Crew', [['lin','動作指導'],['wu','作曲'],['chen','燈光設計'],['zhang','布景製作']]] ],
+    comments:[] },
+  rain: { id:'rain', title:'《雨後的排練室》', type:'工作坊呈現', status:'已落幕', date:'2025年11月8日', short:'2025.11.08', venue:'牯嶺街小劇場一館 · 臺北', myRole:'舞蹈老師、動作引導', likes:12, liked:false, img:'rain-studio', cast:4,
+    synopsis:'大安區成人現代舞班的年度呈現。學員把一整季在雨天排練室裡練習的重心轉移與停頓，整理成四十分鐘的小型演出，結尾是一段沒有音樂、只聽雨聲的群舞。',
+    groups:[ ['演出 · 學員舞者', [['ye','舞者']]] , ['引導與教學 · Direction', [['lin','舞蹈老師、動作引導']]] ],
+    comments:[ ['ye','舞者','最後那段只有雨聲的群舞，排到第三次才敢真的停下來。謝謝可恩老師。','2025.11.09'] ] }
+};
+// rain crew beyond the named profiles above (kept as plain names)
+PRODUCTIONS.rain.extra = [ ['技術與製作 · Technical', [['燈光與音響','工作坊技術'],['舞台監督','呈現統籌']]] ];
+
+let POSTS = [
+  { id:'p1', author:'lin', time:'2 小時前', tag:'新合作確認', rel:null, text:'《潮汐身體》確定了。這次同台的有葉品妍、吳承翰、高子傑，燈光還是陳子謙。想把編舞這件事，也放進學員看得到的地方。', media:['dance-stage','淡水雲門劇場第一次地板側光排練筆記','2026.12'], prod:'tidal', likes:12, liked:true, open:false,
+    comments:[['ye','舞者','很期待這次把課堂裡練的重心轉移帶上淡水舞台！'],['chen','燈光設計','低角度燈架已經準備好，下週進館見。']] },
+  { id:'p2', author:'chen', time:'昨天', tag:'技術排練', rel:'同台 3 場', text:'剛收完《第三排》水源劇場的燈圖。讀劇最迷人的地方在於沒有多餘的景，每一度色溫的移動都像一句沒說出口的台詞。', media:['backstage-lights','水源劇場側台燈架','技術排練'], prod:'thirdrow', likes:9, liked:false, open:false,
+    comments:[['zheng','舞台監督','Cue 表剛同步完畢，明天裝台順利！']] },
+  { id:'p3', author:'zhou', time:'3 天前', tag:'展覽開幕', rel:'同台 4 場', text:'幫臺中《晚風與石膏》做的展場字體剛上牆。和張雅筑一起調整了木作展板的角度，下午四點的斜陽打在謝宜真老師的炭筆畫上非常安靜。', media:['painter-studio','展場主牆與手繪炭筆局部','臺中 · 展期中'], prod:'plaster', likes:17, liked:false, open:false, comments:[] }
+];
+
+const state = { screen:'feed', profileId:'lin', prodId:'tidal', netMode:'people', netPerson:'lin', expMode:'people', expFilter:'全部', expQuery:'', composerProd:'tidal' };
+const vp = document.getElementById('viewport');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img = (name, alt='') => '<img src="' + IMG + name + '.jpg" alt="' + esc(alt) + '" loading="eager" decoding="async" />';
+const avatar = (p, size='') => '<span class="avatar ' + size + ' ' + p.av + '" aria-hidden="true">' + p.ini + '</span>';
+const hrefPerson = id => id === 'lin' ? '#/me' : '#/people/' + id;
+const ICON = {
+  back: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 5v14M5 12h14"/></svg>',
+  bell: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>',
+  heart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7.5-4.6-7.5-10A4.2 4.2 0 0 1 12 7.4 4.2 4.2 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z"/></svg>',
+  chat: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h16v11H9l-5 4z"/></svg>',
+  share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="12" r="2.2"/><circle cx="17.5" cy="6" r="2.2"/><circle cx="17.5" cy="18" r="2.2"/><path d="m8 11 7.6-4M8 13l7.6 4"/></svg>'
+};
+function sharedCount(pid) { const p = PEOPLE[pid]; return p && p.shared ? p.shared.length : 0; }
+
+/* ---------- Routing ---------- */
+function parseHash() {
+  const h = (location.hash || '').replace(/^#\/?/, '');
+  const [a, b] = h.split('/');
+  if (!a || a === 'feed') return { screen:'feed' };
+  if (a === 'works') return { screen:'production', id: PRODUCTIONS[b] ? b : 'tidal' };
+  if (a === 'people') return { screen:'profile', id: PEOPLE[b] ? b : 'lin' };
+  if (a === 'me') return { screen:'profile', id:'lin' };
+  if (a === 'network') return { screen:'network' };
+  if (a === 'explore') return { screen:'explore', mode: b };
+  if (a === 'empty') return { screen:'empty' };
+  return { screen:'feed' };
+}
+function applyRoute() {
+  const r = parseHash();
+  state.screen = r.screen;
+  if (r.screen === 'profile') state.profileId = r.id;
+  if (r.screen === 'production') state.prodId = r.id;
+  if (r.screen === 'explore' && r.mode) { state.expMode = r.mode; state.expFilter = '全部'; }
+  renderAll();
+  vp.scrollTop = 0;
+}
+function go(hash) { if (location.hash === hash) applyRoute(); else location.hash = hash; }
+function goBack() {
+  if (history.state && history.state.tt) history.back();
+  else location.replace('#/feed');
+}
+window.addEventListener('hashchange', applyRoute);
+
+/* ---------- Feed ---------- */
+function renderFeed() {
+  const rail = ['tidal','thirdrow','rain'].map(id => { const p = PRODUCTIONS[id]; return '' +
+    '<a class="poster" href="#/works/' + id + '">' + img(p.img, p.title) + '<div class="scrim"></div>' +
+    '<span class="tag">' + p.status + '</span>' +
+    '<div class="body"><div class="eyebrow eyebrow-light">' + p.type + '</div><div class="t">' + p.title + '</div>' +
+    '<div class="m num">' + p.short + ' · ' + p.venue.split(' · ')[0] + '</div>' +
+    '<div class="r"><span>' + (p.myRole ? '你擔任 ' + p.myRole : '合作夥伴的作品') + '</span><span class="num">' + p.cast + ' 人同台</span></div></div></a>'; }).join('');
+  const posts = POSTS.map(post => {
+    const a = PEOPLE[post.author]; const pr = post.prod ? PRODUCTIONS[post.prod] : null;
+    return '<article class="post">' +
+      '<div class="post-head"><a href="' + hrefPerson(a.id) + '" aria-label="' + a.name + ' 個人頁">' + avatar(a) + '</a>' +
+      '<div class="who"><a class="who-btn" href="' + hrefPerson(a.id) + '"><span class="author">' + a.name + (post.rel ? '<span class="rel">' + post.rel + '</span>' : '') + '</span>' +
+      '<span class="sub">' + a.roles.join('・') + ' · ' + a.city + ' · ' + post.time + '</span></a></div></div>' +
+      '<div class="post-tag">' + esc(post.tag) + '</div>' +
+      '<div class="post-text">' + esc(post.text) + '</div>' +
+      (post.media ? '<div class="post-media">' + img(post.media[0], post.media[1]) + '<div class="cap"><span>' + esc(post.media[1]) + '</span><span class="num">' + esc(post.media[2]) + '</span></div></div>' : '') +
+      (pr ? '<a class="prod-ref" href="#/works/' + pr.id + '">' + img(pr.img) .replace('<img', '<img class="thumb"') + '<span><span class="t">' + pr.title + '</span><br><span class="m">' + pr.type + ' · ' + pr.venue + '</span></span><span class="arr">›</span></a>' : '') +
+      '<div class="actions"><button class="act ' + (post.liked ? 'is-on' : '') + '" data-like-post="' + post.id + '" aria-pressed="' + post.liked + '">' + ICON.heart + '<span>' + (post.liked ? '已致意 ' : '致意 ') + post.likes + '</span></button>' +
+      '<button class="act" data-toggle-comments="' + post.id + '">' + ICON.chat + '<span>留言 ' + post.comments.length + '</span></button></div>' +
+      (post.open ? '<div class="comments">' + post.comments.map(c => commentRow(c[0], c[1], c[2])).join('') +
+        '<div class="c-form"><input class="c-input" id="ci-' + post.id + '" placeholder="留一句話給合作夥伴…" /><button class="c-send" data-send-post="' + post.id + '">送出</button></div></div>' : '') +
+      '</article>';
+  }).join('');
+  document.getElementById('screen-feed').innerHTML =
+    '<header class="topbar"><div class="brand"><span class="mark">同<br>台</span><span class="name">同台</span></div>' +
+    '<div style="display:flex"><button class="icon-btn" data-open-composer aria-label="發布近況">' + ICON.plus + '</button><button class="icon-btn" data-toast="目前沒有未讀通知" aria-label="通知">' + ICON.bell + '</button></div></header>' +
+    '<button class="composer" data-open-composer>' + avatar(PEOPLE.lin, 'sm') + '<span class="ph">記下排練、創作或演出片刻…</span><span class="cta">發布</span></button>' +
+    '<div class="sec-head" style="border-top:0"><h2 class="sec-title">進行中的作品</h2><a class="sec-link" href="#/network">全部 ' + Object.keys(PRODUCTIONS).length + ' 部</a></div>' +
+    '<div class="rail">' + rail + '</div>' +
+    '<div class="sec-head"><h2 class="sec-title">同台近況</h2><span class="eyebrow">FOLLOWING</span></div>' +
+    posts + '<div class="bottom-space"></div>';
+}
+function commentRow(pid, role, text, time) {
+  const p = PEOPLE[pid];
+  return '<div class="c-row"><a href="' + hrefPerson(pid) + '">' + avatar(p, 'sm') + '</a><div class="c-body"><a class="c-name" href="' + hrefPerson(pid) + '">' + p.name + '</a><span class="c-role">' + esc(role) + (time ? ' · ' + esc(time) : '') + '</span><br>' + esc(text) + '</div></div>';
+}
+
+/* ---------- Production ---------- */
+function renderProduction() {
+  const p = PRODUCTIONS[state.prodId];
+  const ids = [];
+  p.groups.forEach(g => g[1].forEach(it => { if (!ids.includes(it[0])) ids.push(it[0]); }));
+  const groups = p.groups.map(g => '<div class="grp-head"><span class="g">' + g[0] + '</span><span class="eyebrow num">' + g[1].length + '</span></div><div class="list">' +
+    g[1].map(it => { const u = PEOPLE[it[0]]; const sc = it[0] === 'lin' ? 0 : sharedCount(it[0]);
+      return '<a class="row credit" href="' + hrefPerson(u.id) + '">' + avatar(u) + '<span class="main"><span class="nm">' + u.name + (u.id === 'lin' ? '<span class="you">你</span>' : '') + '</span><br><span class="rl">' + it[1] + '</span></span>' + (sc ? '<span class="sh">同台 ' + sc + ' 場</span>' : '') + '<span class="arr">›</span></a>'; }).join('') + '</div>').join('') +
+    (p.extra || []).map(g => '<div class="grp-head"><span class="g">' + g[0] + '</span><span class="eyebrow num">' + g[1].length + '</span></div><div class="list">' +
+      g[1].map(it => '<div class="row credit"><span class="avatar av-zheng">' + it[0].slice(0,1) + '</span><span class="main"><span class="nm">' + it[0] + '</span><br><span class="rl">' + it[1] + '</span></span></div>').join('') + '</div>').join('');
+  document.getElementById('screen-production').innerHTML =
+    '<div class="hero hero-prod">' + img(p.img, p.title).replace('<img', '<img class="bg"') + '<div class="scrim"></div>' +
+      '<header class="topbar over"><button class="glass" data-back aria-label="返回">' + ICON.back + '</button><button class="glass" data-toast="已複製作品頁面連結" aria-label="分享">' + ICON.share + '</button></header>' +
+      '<div class="hero-in"><div class="kicker"><span class="chip">' + p.type + '</span><span class="chip">' + p.status + '</span></div>' +
+      '<h2>' + p.title + '</h2><div class="meta"><div class="num">' + p.date + '</div><div>' + p.venue + '</div></div>' +
+      '<div class="stack">' + ids.map(i => avatar(PEOPLE[i])).join('') + '<span class="lbl">' + p.cast + ' 位幕前幕後同台</span></div></div></div>' +
+    '<div class="synopsis">' + p.synopsis + '</div>' +
+    (p.myRole ? '<div class="strip"><span>你在這部作品擔任 <b>' + p.myRole + '</b></span><span class="ok">✓ 已確認同台</span></div>' : '<div class="strip"><span>合作夥伴參與的作品</span><button class="text-btn" data-toast="已送出同台職務認領請求">認領參與</button></div>') +
+    '<div class="actions" style="border-bottom:1px solid var(--line)"><button class="act ' + (p.liked ? 'is-on' : '') + '" data-like-prod="' + p.id + '">' + ICON.heart + '<span>' + (p.liked ? '已致意 ' : '致意 ') + p.likes + '</span></button>' +
+      '<button class="act" data-scroll-comments>' + ICON.chat + '<span>留言 ' + p.comments.length + '</span></button></div>' +
+    '<div class="sec-head" style="border-top:0"><h2 class="sec-title">演職員與製作名單</h2><button class="sec-link" data-toast="已開啟新增幕前幕後夥伴表單">＋ 補登名單</button></div>' +
+    groups +
+    '<div id="prodComments"><div class="sec-head"><h2 class="sec-title">作品筆記與留言</h2><span class="eyebrow num">' + p.comments.length + ' 則</span></div>' +
+    '<div class="pad" style="padding-bottom:20px">' + (p.comments.length ? p.comments.map(c => commentRow(c[0], c[1], c[2], c[3])).join('') : '<p class="sub" style="margin:0 0 8px">還沒有留言，留下第一句致意吧。</p>') +
+    '<div class="c-form"><input class="c-input" id="pci" placeholder="在' + p.title + '留下筆記或致意…" /><button class="c-send" data-send-prod="' + p.id + '">送出</button></div></div></div>';
+}
+
+/* ---------- Profile ---------- */
+function renderProfile() {
+  const u = PEOPLE[state.profileId];
+  const self = u.id === 'lin';
+  const isLiked = !!liked[u.id];
+  let relation = '';
+  if (!self) {
+    if (u.shared.length) {
+      relation = '<div class="sec-head"><h2 class="sec-title">同台紀錄</h2><a class="sec-link" href="#/network">查看人脈</a></div><div class="pad" style="margin-top:-8px;padding-bottom:8px;font-size:13px;color:var(--ink-2)">與你合作過 ' + u.shared.length + ' 部作品</div><div class="list">' +
+        u.shared.map(s => { const pr = PRODUCTIONS[s[0]]; return '<a class="row" href="#/works/' + s[0] + '">' + img(pr.img).replace('<img', '<img class="thumb" style="width:48px;height:48px;object-fit:cover"') + '<span class="main"><span class="t">' + pr.title + '</span><br><span class="m">你：' + s[2] + ' × ' + u.name + '：' + s[3] + '</span></span><span class="yr num">' + s[1] + '</span><span class="arr">›</span></a>'; }).join('') + '</div>';
+    } else {
+      relation = '<div class="sec-head"><h2 class="sec-title">合作圈連結</h2><a class="sec-link" href="#/network">看關係</a></div><div class="pad" style="font-size:14px;color:var(--ink-2);padding-bottom:16px">透過 ' + u.mutual.length + ' 位共同合作者相連。你與' + u.name + '尚未一起出現在同一份演職員或展覽名單上；未來共同參與同一部作品或工作坊時，兩人會自動建立同台連結。</div>' +
+        '<div class="pad" style="display:flex;align-items:center;gap:8px;padding-bottom:20px">' + u.mutual.map(m => avatar(PEOPLE[m], 'sm')).join('') + '<span class="sub" style="margin-left:6px">' + PEOPLE[u.mutual[0]].name + '、' + PEOPLE[u.mutual[1]].name + ' 等 ' + u.mutual.length + ' 人</span></div>';
+    }
+  }
+  const actions = self
+    ? '<a class="btn solid" href="#" data-open-composer>＋ 發布近況</a><a class="btn line" href="#/network">查看我的合作圈</a>'
+    : '<button class="btn line ' + (isLiked ? 'is-on' : '') + '" data-like-person="' + u.id + '">' + ICON.heart.replace('<svg', '<svg width="18" height="18"') + (isLiked ? '已致意 ' : '向' + (u.she ? '她' : '他') + '致意 ') + (u.likes + (isLiked ? 1 : 0)) + '</button><button class="btn solid" data-toast="已開啟給 ' + u.name + ' 的留言板">留言交流</button>';
+  document.getElementById('screen-profile').innerHTML =
+    '<div class="hero hero-prof">' + img(u.cover, u.name).replace('<img', '<img class="bg"') + '<div class="scrim"></div>' +
+      '<header class="topbar over">' + (self ? '<span class="page-title" style="color:#fff">我的名片</span>' : '<button class="glass" data-back aria-label="返回">' + ICON.back + '</button>') +
+      '<div style="display:flex;align-items:center">' + (self ? '<button class="text-btn" style="color:#fff" data-toast="已開啟編輯個人檔案">編輯</button>' : '') + '<button class="glass" data-toast="已複製名片連結" aria-label="分享名片">' + ICON.share + '</button></div></header>' +
+      '<div class="hero-in"><div class="prof-head">' + avatar(u, 'lg') + '<div class="txt"><h2>' + u.name + '</h2><div class="meta">' + u.city + ' · 從業 ' + u.years + ' 年 · ' + u.focus + '</div></div></div>' +
+      '<div class="roles">' + u.roles.map(r => '<span class="role">' + r + '</span>').join('') + '</div></div></div>' +
+    '<p class="bio">' + u.bio + '</p>' +
+    '<div class="stats"><div class="stat"><div class="n num">' + u.works + '</div><div class="l">參與作品</div></div><div class="stat"><div class="n num">' + u.peers + '</div><div class="l">同台夥伴</div></div><div class="stat"><div class="n num">' + u.years + ' 年</div><div class="l">創作資歷</div></div></div>' +
+    '<div class="btn-row">' + actions + '</div>' +
+    relation +
+    '<div class="sec-head"><h2 class="sec-title">作品集與紀錄</h2><span class="eyebrow">FOLIO</span></div>' +
+    '<div class="folio">' + u.folio.map(f => '<figure>' + img(f[2], f[0]) + '<figcaption><div class="ft">' + f[0] + '</div><div class="fc">' + f[1] + '</div></figcaption></figure>').join('') + '</div>' +
+    '<div class="sec-head"><h2 class="sec-title">作品資歷</h2><span class="eyebrow num">' + u.credits.length + ' 部</span></div>' +
+    '<div class="list">' + (u.credits.length ? u.credits.map(c => { const pr = PRODUCTIONS[c[0]]; return '<a class="row" href="#/works/' + c[0] + '"><span class="yr num" style="width:40px">' + c[1] + '</span>' + img(pr.img).replace('<img', '<img style="width:44px;height:44px;object-fit:cover"') + '<span class="main"><span class="t">' + pr.title + '</span><br><span class="m">' + c[2] + ' · ' + pr.type + '</span></span><span class="arr">›</span></a>'; }).join('') : '<div class="row"><span class="m">尚未登錄作品</span></div>') + '</div>' +
+    '<div class="bottom-space"></div>';
+}
+
+/* ---------- Network ---------- */
+function prodMembers(p) { const out = []; p.groups.forEach(g => g[1].forEach(it => { if (!out.find(o => o[0] === it[0])) out.push(it); })); return out; }
+function banner(p, kicker, right) {
+  return '<a class="banner" href="#/works/' + p.id + '">' + img(p.img) + '<div class="scrim"></div><div class="in"><div class="k"><span>' + kicker + '</span><span>' + right + '</span></div><div class="t">' + p.title + '</div><div class="b"><span class="num">' + p.date + ' · ' + p.venue.split(' · ')[0] + '</span><span>' + p.cast + ' 人同台</span></div></div></a>';
+}
+function renderNetwork() {
+  const people = ['lin','chen','huang','wu','zhou','ye','zheng','jian'];
+  let body = '';
+  if (state.netMode === 'people') {
+    const cur = PEOPLE[state.netPerson];
+    const prods = Object.values(PRODUCTIONS).filter(p => prodMembers(p).some(m => m[0] === cur.id));
+    body = '<div class="picker">' + people.map(id => '<button class="pk ' + (id === cur.id ? 'is-active' : '') + '" data-net-person="' + id + '">' + avatar(PEOPLE[id]) + '<span>' + PEOPLE[id].name + '</span></button>').join('') + '</div>' +
+      '<div class="sec-head" style="border-top:0"><h2 class="sec-title">' + cur.name + ' 的作品節點</h2><a class="sec-link" href="' + hrefPerson(cur.id) + '">個人頁</a></div>' +
+      '<div class="count">' + prods.length + ' 部作品 · 以作品串起幕前幕後</div>' +
+      prods.map(p => { const me = prodMembers(p).find(m => m[0] === cur.id); return banner(p, p.type, cur.name + '擔任 ' + me[1]) +
+        '<div class="peers">' + prodMembers(p).filter(m => m[0] !== cur.id).map(m => '<a class="peer" href="' + hrefPerson(m[0]) + '">' + avatar(PEOPLE[m[0]], 'sm') + '<span><span class="pn">' + PEOPLE[m[0]].name + '</span><br><span class="pr">' + m[1] + '</span></span></a>').join('') + '</div><div class="node-gap"></div>'; }).join('');
+  } else {
+    body = '<div class="count" style="padding-top:14px">以共同作品瀏覽幕前幕後連結</div>' +
+      Object.values(PRODUCTIONS).map(p => banner(p, p.type + ' · ' + p.venue, p.status) +
+        '<div class="peers">' + prodMembers(p).map(m => '<a class="peer" href="' + hrefPerson(m[0]) + '">' + avatar(PEOPLE[m[0]], 'sm') + '<span><span class="pn">' + PEOPLE[m[0]].name + '</span><br><span class="pr">' + m[1] + '</span></span></a>').join('') + '</div><div class="node-gap"></div>').join('');
+  }
+  document.getElementById('screen-network').innerHTML =
+    '<header class="topbar"><span class="page-title">合作人脈</span><a class="text-btn" href="#/explore">找新夥伴</a></header>' +
+    '<div class="tabs" role="tablist"><button class="tab ' + (state.netMode === 'people' ? 'is-active' : '') + '" data-net-mode="people">從人看</button><button class="tab ' + (state.netMode === 'works' ? 'is-active' : '') + '" data-net-mode="works">從作品看</button></div>' + body;
+}
+
+/* ---------- Explore ---------- */
+function connLabel(u) {
+  if (u.id === 'lin') return '你自己';
+  if (u.shared.length) return '與你同台過 ' + u.shared.length + ' 場';
+  if (u.mutual.length) return '透過 ' + PEOPLE[u.mutual[0]].name + ' 等 ' + u.mutual.length + ' 人相連';
+  return '';
+}
+function renderExplore() {
+  const cats = state.expMode === 'people' ? ['全部','舞蹈','繪畫','聲樂','作曲','燈光','戲劇','布景與視覺'] : ['全部','彩排中','即將上演','展期中','已落幕'];
+  const q = state.expQuery.trim();
+  let list = '';
+  if (state.expMode === 'people') {
+    const arr = Object.values(PEOPLE).filter(u => (state.expFilter === '全部' || u.cat === state.expFilter) && (!q || (u.name + u.roles.join('') + u.city + u.bio).includes(q)));
+    list = '<div class="count">共 ' + arr.length + ' 位藝術工作者</div>' + (arr.length ? arr.map(u => '<a class="person" href="' + hrefPerson(u.id) + '">' + avatar(u) + '<span class="main"><span class="nm">' + u.name + '</span><br><span class="rl">' + u.roles.join('・') + ' · ' + u.city + '</span><span class="bio2" style="display:-webkit-box">' + u.bio + '</span><span class="conn"><span class="c">' + connLabel(u) + '</span><span class="w num">' + u.works + ' 部作品</span></span></span></a>').join('') : '<div class="empty"><h2>沒有符合的工作者</h2><button class="btn line" data-reset-explore>重設篩選</button></div>');
+  } else {
+    const arr = Object.values(PRODUCTIONS).filter(p => (state.expFilter === '全部' || p.status === state.expFilter) && (!q || (p.title + p.type + p.venue).includes(q)));
+    list = '<div class="count">共 ' + arr.length + ' 部作品</div>' + arr.map(p => '<a class="work-card" href="#/works/' + p.id + '">' + img(p.img, p.title) + '<div class="scrim"></div><span class="tag">' + p.status + '</span><div class="in"><div class="eyebrow eyebrow-light">' + p.type + '</div><div class="t">' + p.title + '</div><div class="m num">' + p.date + ' · ' + p.venue + '</div></div></a>').join('');
+  }
+  document.getElementById('screen-explore').innerHTML =
+    '<header class="topbar"><span class="page-title">探索</span><span class="eyebrow">跨領域名錄</span></header>' +
+    '<div class="tabs" role="tablist"><button class="tab ' + (state.expMode === 'people' ? 'is-active' : '') + '" data-exp-mode="people">找同行</button><button class="tab ' + (state.expMode === 'works' ? 'is-active' : '') + '" data-exp-mode="works">看作品</button></div>' +
+    '<div class="search"><input type="search" id="expSearch" placeholder="搜尋姓名、職務、城市或作品…" value="' + esc(state.expQuery) + '" /></div>' +
+    '<div class="chips">' + cats.map(c => '<button class="chip-f ' + (state.expFilter === c ? 'is-active' : '') + '" data-exp-filter="' + c + '">' + c + '</button>').join('') + '</div>' + list + '<div class="bottom-space"></div>';
+  const s = document.getElementById('expSearch');
+  s.addEventListener('input', e => { state.expQuery = e.target.value; const pos = e.target.selectionStart; renderExplore(); const n = document.getElementById('expSearch'); n.focus(); n.setSelectionRange(pos, pos); });
+}
+
+/* ---------- Empty ---------- */
+function renderEmpty() {
+  document.getElementById('screen-empty').innerHTML =
+    '<header class="topbar"><button class="icon-btn" data-back aria-label="返回">' + ICON.back + '</button><span class="page-title">新進工作者首頁</span><span class="eyebrow">空狀態</span></header>' +
+    '<div class="empty"><img class="empty-img" src="' + IMG + 'rain-studio.jpg" alt="" /><h2>你的第一場同台，從這裡開始</h2><p>在同台，不需要先寄出好友邀請。只要認領或建立你參與過的演出、展覽、課程或工作坊，名單上的幕前幕後夥伴就會自動與你相連。</p>' +
+    '<a class="btn solid" href="#/explore/works">搜尋並認領參與過的作品</a><button class="btn line" data-toast="已開啟建立作品草稿流程">建立第一部作品或展覽</button></div>';
+}
+
+/* ---------- Render all ---------- */
+function renderAll() {
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('is-active'));
+  document.getElementById('screen-' + state.screen).classList.add('is-active');
+  document.querySelectorAll('.nav a').forEach(a => {
+    const t = a.dataset.tab;
+    a.classList.toggle('is-active', (t === 'feed' && state.screen === 'feed') || (t === 'explore' && state.screen === 'explore') || (t === 'network' && state.screen === 'network') || (t === 'me' && state.screen === 'profile' && state.profileId === 'lin'));
+  });
+  if (state.screen === 'feed') renderFeed();
+  if (state.screen === 'production') renderProduction();
+  if (state.screen === 'profile') renderProfile();
+  if (state.screen === 'network') renderNetwork();
+  if (state.screen === 'explore') renderExplore();
+  if (state.screen === 'empty') renderEmpty();
+}
+
+/* ---------- Interactions (event delegation) ---------- */
+document.addEventListener('click', e => {
+  const t = e.target.closest('button, a');
+  if (!t) return;
+  const d = t.dataset;
+  if (t.matches('a[href^="#/"]')) {
+    // mark in-app navigations so the in-app back button knows there is history
+    if (location.hash !== t.getAttribute('href')) history.replaceState({ tt: true, from: location.hash }, '');
+  }
+  if ('back' in d) { e.preventDefault(); goBack(); return; }
+  if ('toast' in d) { e.preventDefault(); showToast(d.toast); return; }
+  if ('likePost' in d) { const p = POSTS.find(x => x.id === d.likePost); p.liked = !p.liked; p.likes += p.liked ? 1 : -1; renderFeed(); return; }
+  if ('toggleComments' in d) { const p = POSTS.find(x => x.id === d.toggleComments); p.open = !p.open; renderFeed(); if (p.open) { const i = document.getElementById('ci-' + p.id); i && i.focus({ preventScroll: true }); } return; }
+  if ('sendPost' in d) { sendPostComment(d.sendPost); return; }
+  if ('likeProd' in d) { const p = PRODUCTIONS[d.likeProd]; p.liked = !p.liked; p.likes += p.liked ? 1 : -1; renderProduction(); return; }
+  if ('sendProd' in d) { const i = document.getElementById('pci'); if (i.value.trim()) { PRODUCTIONS[d.sendProd].comments.push(['lin', '你', i.value.trim(), '剛剛']); renderProduction(); document.getElementById('prodComments').scrollIntoView(); } return; }
+  if ('scrollComments' in d) { document.getElementById('prodComments').scrollIntoView({ behavior: 'smooth' }); return; }
+  if ('likePerson' in d) { liked[d.likePerson] = !liked[d.likePerson]; renderProfile(); return; }
+  if ('netMode' in d) { state.netMode = d.netMode; renderNetwork(); return; }
+  if ('netPerson' in d) { state.netPerson = d.netPerson; renderNetwork(); return; }
+  if ('expMode' in d) { state.expMode = d.expMode; state.expFilter = '全部'; renderExplore(); return; }
+  if ('expFilter' in d) { state.expFilter = d.expFilter; renderExplore(); return; }
+  if ('resetExplore' in d) { state.expFilter = '全部'; state.expQuery = ''; renderExplore(); return; }
+  if ('openComposer' in d) { e.preventDefault(); openComposer(); return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList.contains('c-input')) {
+    if (e.target.id === 'pci') { document.querySelector('[data-send-prod]').click(); }
+    else sendPostComment(e.target.id.slice(3));
+  }
+  if (e.key === 'Escape') closeComposer();
+});
+function sendPostComment(id) {
+  const i = document.getElementById('ci-' + id); if (!i || !i.value.trim()) return;
+  POSTS.find(x => x.id === id).comments.push(['lin', '你', i.value.trim()]); renderFeed();
+}
+
+/* Composer */
+const sheet = document.getElementById('composerSheet');
+function openComposer() {
+  document.getElementById('composerChips').innerHTML = ['tidal','thirdrow','rain',''].map(id => '<button class="chip-f ' + (state.composerProd === id ? 'is-active' : '') + '" data-cprod="' + id + '">' + (id ? PRODUCTIONS[id].title : '不連結') + '</button>').join('');
+  sheet.classList.add('is-open'); sheet.setAttribute('aria-hidden', 'false');
+  setTimeout(() => document.getElementById('composerText').focus({ preventScroll: true }), 50);
+}
+function closeComposer() { sheet.classList.remove('is-open'); sheet.setAttribute('aria-hidden', 'true'); }
+sheet.addEventListener('click', e => {
+  if (e.target === sheet) closeComposer();
+  const c = e.target.closest('[data-cprod]');
+  if (c) { state.composerProd = c.dataset.cprod; openComposer(); }
+});
+document.getElementById('cancelPost').addEventListener('click', closeComposer);
+document.getElementById('submitPost').addEventListener('click', () => {
+  const ta = document.getElementById('composerText');
+  if (!ta.value.trim()) { showToast('先寫點什麼再發布吧'); return; }
+  POSTS.unshift({ id: 'n' + Date.now(), author: 'lin', time: '剛剛', tag: '近況', rel: null, text: ta.value.trim(), media: null, prod: state.composerProd || null, likes: 0, liked: false, open: false, comments: [] });
+  ta.value = ''; closeComposer(); go('#/feed'); renderFeed(); vp.scrollTop = 0; showToast('已發布近況');
+});
+
+let toastTimer;
+function showToast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('is-visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove('is-visible'), 2200); }
+
+if (!location.hash) history.replaceState(null, '', '#/feed');
+applyRoute();
+</script>
+</body>
 </html>
