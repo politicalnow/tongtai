@@ -96,16 +96,17 @@
   .av-chen { background: #3B3A44; } .av-huang { background: #6B4A5A; } .av-luo { background: #7A5C3E; }
   .av-wu { background: #2F4858; } .av-zhou { background: #5A4B3C; } .av-gao { background: #4A5A3E; }
   .av-zheng { background: #44403C; } .av-jian { background: #3E4A5A; } .av-zhang { background: #6A5A48; }
+  .av-xu { background: #3A3142; } .av-su { background: #7A4E5C; } .av-liang { background: #34505E; } .av-tsai { background: #8A6A3C; } .av-pan { background: #5E6A4A; }
 
   /* Poster rail */
   .rail { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 24px; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
-  .poster { position: relative; flex: none; width: 236px; height: 316px; overflow: hidden; scroll-snap-align: start; text-align: left; color: #fff; background: var(--ink); display: block; }
+  .poster { position: relative; flex: none; width: 262px; height: 316px; overflow: hidden; scroll-snap-align: start; text-align: left; color: #fff; background: var(--ink); display: block; }
   .poster img, .ph-bg img { width: 100%; height: 100%; object-fit: cover; }
   .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,22,.08) 0%, rgba(20,20,22,.18) 38%, rgba(20,20,22,.86) 100%); }
   .poster .tag { position: absolute; top: 12px; left: 12px; font-size: 11px; letter-spacing: .08em; padding: 4px 8px; background: rgba(20,20,22,.62); border: 1px solid var(--line-dark); }
   .poster .body { position: absolute; left: 14px; right: 14px; bottom: 14px; }
-  .poster .t { font-family: var(--serif); font-size: 22px; font-weight: 600; line-height: 1.3; letter-spacing: .03em; }
+  .poster .t { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: .03em; }
   .poster .m { font-size: 12px; color: rgba(255,255,255,.82); margin-top: 4px; }
   .poster .r { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-dark); font-size: 12px; display: flex; justify-content: space-between; gap: 8px; color: rgba(255,255,255,.92); }
 
@@ -154,7 +155,7 @@
   .hero .kicker { display: flex; gap: 8px; margin-bottom: 10px; }
   .hero .chip { font-size: 11px; letter-spacing: .08em; padding: 4px 8px; border: 1px solid var(--line-dark); background: rgba(20,20,22,.5); }
   .hero h2 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: .03em; line-height: 1.25; }
-  .hero-prod h2 { font-size: 34px; }
+  .hero-prod h2 { font-size: 28px; }
   .hero-prof h2 { font-size: 28px; }
   .hero .meta { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.86); }
   .hero .meta div { display: flex; align-items: center; gap: 6px; }
@@ -284,6 +285,29 @@
   .post-head > a, .c-row > a { min-width: 44px; min-height: 44px; display: grid; place-items: center; margin: -2px; }
   .c-name { display: inline-block; padding: 13px 6px; margin: -13px -6px; }
   .sec-link { min-width: 44px; justify-content: flex-end; }
+  /* v3: mentorship / lineage */
+  .rel { white-space: nowrap; }
+  .rel.mentor { color: var(--amber); border-color: #D9C7A6; }
+  .rbadge { display: inline-flex; align-items: center; min-height: 22px; font-size: 11.5px; padding: 1px 7px; border: 1px solid var(--line-strong); color: var(--ink-2); letter-spacing: .03em; white-space: nowrap; flex: none; }
+  .rbadge.teacher { color: var(--amber); border-color: #D9C7A6; }
+  .rbadge.student { color: var(--teal); border-color: #B9CCCA; }
+  .rbadge.fellow { color: #5A4B3C; border-color: #CFC3B3; }
+  .ok-s { color: var(--teal); font-size: 12px; white-space: nowrap; }
+  .lin-row .nm { font-size: 15px; font-weight: 500; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  .lin-row .rl { font-size: 12.5px; color: var(--ink-2); }
+  .lin-head { position: relative; display: block; width: 100%; height: 150px; overflow: hidden; background: var(--ink); color: #fff; text-align: left; }
+  .lin-head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .lin-head .scrim { background: linear-gradient(90deg, rgba(20,20,22,.88) 0%, rgba(20,20,22,.62) 55%, rgba(20,20,22,.35) 100%); }
+  .lin-head .in { position: absolute; inset: 0; padding: 16px 20px; display: flex; align-items: flex-end; gap: 14px; }
+  .lin-head .k { font-size: 11px; letter-spacing: .12em; color: rgba(255,255,255,.82); }
+  .lin-head .t { font-family: var(--serif); font-size: 23px; font-weight: 600; letter-spacing: .03em; line-height: 1.3; }
+  .lin-head .m { font-size: 12.5px; color: rgba(255,255,255,.86); }
+  .lin-note { padding: 12px 20px; font-size: 12.5px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
+  .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 12px 20px 4px; font-size: 12.5px; color: var(--ink-2); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .legend i { width: 10px; height: 10px; display: inline-block; border: 1px solid; }
+  .sub-h { padding: 14px 20px 6px; font-size: 13px; letter-spacing: .06em; color: var(--ink-2); font-weight: 500; display: flex; justify-content: space-between; }
+  .tabs .tab { margin-right: 24px; }
 </style>
 </head>
 <body>
@@ -299,6 +323,9 @@
       <a href="#/people/ye">個人頁：葉品妍</a>
       <a href="#/people/xie">個人頁：謝宜真</a>
       <a href="#/network">人脈</a>
+      <a href="#/network/lineage">人脈：師承脈絡</a>
+      <a href="#/people/xu">個人頁：許明德（聲樂指導）</a>
+      <a href="#/works/wintersong">作品頁：《冬夜藝術歌曲獨唱會》</a>
       <a href="#/explore">探索</a>
       <a href="#/empty">空狀態示範</a>
     </nav>
@@ -364,17 +391,17 @@ const PEOPLE = {
           bio:'活躍於高雄與台北的跨界聲樂家，喜歡在無麥克風的空間裡測試人聲與器樂的共鳴距離。',
           shared:[['harbor','2026','動作指導','聲樂']], mutual:[],
           folio:[['《港邊的信》現場人聲彩排','衛武營戲劇院 · 2026','vocal-hall'],['無麥克風聲響測試','排練紀實 · 2026','theatre-seats']],
-          credits:[['harbor','2026','聲樂']] },
+          credits:[['harbor','2026','聲樂'],['wintersong','2026','聲樂（門生）'],['masterclass','2027','門生發表']] },
   luo:  { id:'luo',  name:'羅安祈', ini:'羅', av:'av-luo',  she:true,  city:'臺南', years:8, focus:'美聲教學與室內樂', roles:['聲樂','聲樂老師'], cat:'聲樂', works:3, peers:6, likes:9, cover:'vocal-hall',
           bio:'在臺南教授聲樂與呼吸發聲，致力於讓非科班成人也能享受用聲音說故事的自由。',
           shared:[], mutual:['huang','wu'],
           folio:[['府城室內樂沙龍','現場錄音紀實 · 2026','vocal-hall']],
           credits:[] },
-  wu:   { id:'wu',   name:'吳承翰', ini:'吳', av:'av-wu',   she:false, city:'臺北', years:10, focus:'劇場配樂與鋼琴編曲', roles:['作曲','聲音設計'], cat:'作曲', works:7, peers:14, likes:22, cover:'vocal-hall',
+  wu:   { id:'wu',   name:'吳承翰', ini:'吳', av:'av-wu',   she:false, city:'臺北', years:10, focus:'劇場配樂與鋼琴編曲', roles:['作曲','鋼琴合作','聲音設計'], cat:'作曲', cats:['鋼琴'], works:7, peers:14, likes:22, cover:'vocal-hall',
           bio:'為舞蹈與戲劇寫作極簡器樂作品，常用鋼琴延音與環境聲響構築時間感。',
           shared:[['tidal','2027','舞者、編舞','作曲'],['harbor','2026','動作指導','作曲']], mutual:[],
           folio:[['《潮汐身體》六段鋼琴總譜','手寫修訂稿 · 2026','dance-stage'],['鋼琴與環境聲響','錄音室 · 2026','backstage-lights']],
-          credits:[['tidal','2027','作曲'],['harbor','2026','作曲']] },
+          credits:[['tidal','2027','作曲'],['harbor','2026','作曲'],['wintersong','2026','鋼琴合作']] },
   zhou: { id:'zhou', name:'周以安', ini:'周', av:'av-zhou', she:false, city:'臺北', years:12, focus:'演出主視覺與展覽裝幀', roles:['主視覺','平面設計'], cat:'布景與視覺', works:9, peers:18, likes:27, cover:'gallery-foyer',
           bio:'專注於劇場主視覺、節目冊裝幀與展覽空間字體設計，相信平面也能延續舞台上的呼吸感。',
           shared:[['tidal','2027','舞者、編舞','主視覺'],['thirdrow','2026','動作設計','主視覺']], mutual:[],
@@ -399,9 +426,69 @@ const PEOPLE = {
           bio:'在劇場布景與藝廊展牆之間遊走，專長以原木、鐵件與織品打造低調耐看的空間質地。',
           shared:[['harbor','2026','動作指導','布景製作']], mutual:[],
           folio:[['《晚風與石膏》展牆木作','空間搭建 · 2026','gallery-foyer']],
-          credits:[['plaster','2026','展場布景'],['harbor','2026','布景製作']] }
+          credits:[['plaster','2026','展場布景'],['harbor','2026','布景製作']] },
+  xu:   { id:'xu',   name:'許明德', ini:'許', av:'av-xu',   she:false, city:'臺北', years:32, focus:'聲樂教學與藝術歌曲', roles:['聲樂指導','男中音'], cat:'聲樂', works:12, peers:26, likes:34, cover:'vocal-hall',
+          bio:'男中音，教授聲樂三十餘年。每年冬天為門生辦一場藝術歌曲發表會，相信聲音要先找到說話的方式，才找得到歌。',
+          shared:[], mutual:['huang','wu'],
+          folio:[['門生藝術歌曲發表會','國家演奏廳 · 2025','vocal-hall'],['舒伯特聯篇歌曲講座','大師班紀錄 · 2024','theatre-seats']],
+          credits:[['wintersong','2026','指導老師、男中音'],['masterclass','2027','大師班指導']] },
+  su:   { id:'su',   name:'蘇映彤', ini:'蘇', av:'av-su',   she:true,  city:'臺北', years:3, focus:'聲樂主修・藝術歌曲', roles:['聲樂'], cat:'聲樂', works:3, peers:7, likes:8, cover:'vocal-hall',
+          bio:'跟隨許明德老師學聲樂第三年，白天在音樂教室彈琴，晚上練德布西的藝術歌曲。',
+          shared:[], mutual:['huang'],
+          folio:[['德布西《被遺忘的小詠嘆調》','課堂錄音 · 2026','vocal-hall'],['門生發表會側拍','國家演奏廳 · 2025','theatre-seats']],
+          credits:[['wintersong','2026','聲樂（門生）'],['masterclass','2027','門生發表']] },
+  liang:{ id:'liang',name:'梁以安', ini:'梁', av:'av-liang',she:false, city:'新北', years:5, focus:'聲樂・合唱指導', roles:['聲樂','合唱指導'], cat:'聲樂', works:6, peers:12, likes:12, cover:'vocal-hall',
+          bio:'許明德老師早期的門生，現在也帶社區合唱團。每年冬天回到師門的發表會，和師弟妹一起唱。',
+          shared:[], mutual:['huang','wu'],
+          folio:[['社區合唱團冬季音樂會','合唱指導 · 2026','theatre-seats'],['師門冬季發表','聲樂 · 2025','vocal-hall']],
+          credits:[['wintersong','2026','聲樂（門生）'],['masterclass','2027','門生發表']] },
+  tsai: { id:'tsai', name:'蔡予安', ini:'蔡', av:'av-tsai', she:true,  city:'臺中', years:2, focus:'夜間素描・人物速寫', roles:['繪畫'], cat:'繪畫', works:2, peers:3, likes:6, cover:'painter-studio',
+          bio:'下班後到謝宜真老師的夜間畫室畫素描，從石膏像開始，最近第一次畫完整的人物。',
+          shared:[], mutual:['xie'],
+          folio:[['石膏像素描','炭筆、畫紙 · 2026','painter-studio'],['夜間畫室一隅','畫室紀錄 · 2026','gallery-foyer']],
+          credits:[['sketch','2027','參展學員']] },
+  pan:  { id:'pan',  name:'潘若寧', ini:'潘', av:'av-pan',  she:true,  city:'臺中', years:4, focus:'油畫・靜物', roles:['繪畫'], cat:'繪畫', works:3, peers:4, likes:7, cover:'gallery-foyer',
+          bio:'在謝宜真老師的畫室學畫四年，喜歡畫午後窗邊的靜物與光。',
+          shared:[], mutual:['xie'],
+          folio:[['窗邊靜物','油彩、畫布 · 2026','gallery-foyer'],['畫室師生聯展','佈展 · 2027','painter-studio']],
+          credits:[['sketch','2027','參展學員'],['plaster','2026','參展畫家']] }
 };
 const liked = {};
+
+/* 師承與指導關係：雙方確認後才顯示 */
+const MENTORSHIPS = [
+  { mentor:'xu',  student:'huang', field:'聲樂主修', period:'2015—2019', years:'4 年' },
+  { mentor:'xu',  student:'liang', field:'聲樂主修', period:'2017—2021', years:'4 年' },
+  { mentor:'xu',  student:'su',    field:'聲樂主修', period:'2024—至今', years:'3 年' },
+  { mentor:'xie', student:'tsai',  field:'素描・夜間畫室', period:'2025—至今', years:'2 年' },
+  { mentor:'xie', student:'pan',   field:'素描與油畫', period:'2023—至今', years:'4 年' },
+  { mentor:'lin', student:'ye',    field:'成人現代舞', period:'2024—至今', years:'3 年' }
+];
+const LINEAGES = [
+  { mentor:'xu',  title:'許明德 聲樂門下', kicker:'聲樂 · 師承脈絡', img:'vocal-hall', events:['wintersong','masterclass'] },
+  { mentor:'xie', title:'謝宜真 畫室門下', kicker:'繪畫 · 師承脈絡', img:'painter-studio', events:['sketch','plaster'] },
+  { mentor:'lin', title:'林可恩 舞蹈課', kicker:'舞蹈 · 師承脈絡', img:'dance-rehearsal', events:['rain'] }
+];
+function mentorsOf(id) { return MENTORSHIPS.filter(m => m.student === id); }
+function studentsOf(id) { return MENTORSHIPS.filter(m => m.mentor === id); }
+function mentorTie(a, b) {
+  if (a === b) return null;
+  const t = MENTORSHIPS.find(m => m.student === a && m.mentor === b);
+  if (t) return { kind:'teacher', label:'指導老師', detail:'師承 · ' + t.field + ' ' + t.years, t };
+  const st = MENTORSHIPS.find(m => m.mentor === a && m.student === b);
+  if (st) return { kind:'student', label:'門生', detail:'指導 · ' + st.field + ' ' + st.years, t: st };
+  for (const m1 of mentorsOf(a)) { const m2 = MENTORSHIPS.find(m => m.mentor === m1.mentor && m.student === b); if (m2) return { kind:'fellow', label:'同門', detail:'同門 · ' + PEOPLE[m1.mentor].name + '門下', t: m2 }; }
+  return null;
+}
+function viewerTieBadges(id) {
+  const out = [];
+  const sc = id === 'lin' ? 0 : sharedCount(id);
+  if (sc) out.push('<span class="rel">同台 ' + sc + ' 場</span>');
+  const tie = mentorTie('lin', id);
+  if (tie) out.push('<span class="rel mentor">' + (tie.kind === 'teacher' ? '師承 · 指導老師' : tie.kind === 'student' ? '師承 · 門生' : tie.detail) + '</span>');
+  else if (id !== 'lin') { const ms = mentorsOf(id); if (ms.length) out.push('<span class="rel mentor">師承 · ' + PEOPLE[ms[0].mentor].name + '門下</span>'); else if (studentsOf(id).length) out.push('<span class="rel mentor">指導老師</span>'); }
+  return out.join('');
+}
 
 const PRODUCTIONS = {
   tidal: { id:'tidal', title:'《潮汐身體》', type:'舞蹈演出', status:'彩排中', date:'2027年3月20日—21日', short:'2027.03.20', venue:'淡水雲門劇場 · 新北', myRole:'舞者、編舞', likes:26, liked:true, img:'dance-stage', cast:7,
@@ -426,13 +513,33 @@ const PRODUCTIONS = {
     comments:[ ['ye','舞者','最後那段只有雨聲的群舞，排到第三次才敢真的停下來。謝謝可恩老師。','2025.11.09'] ] }
 };
 // rain crew beyond the named profiles above (kept as plain names)
+PRODUCTIONS.wintersong = { id:'wintersong', title:'《冬夜藝術歌曲獨唱會》', type:'聲樂獨唱會', status:'即將上演', date:'2026年12月26日', short:'2026.12.26', venue:'國家演奏廳 · 臺北', myRole:null, likes:18, liked:false, img:'vocal-hall', cast:5,
+  mentorNote:'師承 · 許明德門下發表', lineageStrip:'指導老師 <b>許明德</b> 與門生 <b>黃詩涵、梁以安、蘇映彤</b>', lineageLabel:' 位演出與指導同台',
+  synopsis:'許明德老師與門生一年一度的藝術歌曲發表會。從舒伯特、德布西到台灣藝術歌曲，每位門生唱出這一年練出來的聲音，最後由老師與門生同台唱一首〈冬夜〉。',
+  groups:[ ['演出 · 指導老師與門生', [['xu','指導老師、男中音'],['huang','聲樂（門生）'],['liang','聲樂（門生）'],['su','聲樂（門生）']]], ['音樂合作 · Music', [['wu','鋼琴合作']]] ],
+  comments:[ ['huang','聲樂（門生）','老師說這次不用唱得漂亮，要唱得像在說一件事。練了一整個秋天。','2 天前'] ] };
+PRODUCTIONS.masterclass = { id:'masterclass', title:'《聲樂大師班・門生發表》', type:'大師班', status:'開放報名', date:'2027年1月16日', short:'2027.01.16', venue:'牯嶺街小劇場二館 · 臺北', myRole:null, likes:9, liked:false, img:'theatre-seats', cast:4,
+  mentorNote:'大師班 · 許明德指導', lineageStrip:'大師班指導 <b>許明德</b> · 門生發表 <b>3 位</b>', lineageLabel:' 位指導與門生',
+  synopsis:'公開大師班：許明德老師現場指導門生與旁聽學員，後半場由門生發表近期曲目，並開放提問交流。',
+  groups:[ ['指導 · Masterclass', [['xu','大師班指導']]], ['發表 · 門生', [['huang','門生發表'],['liang','門生發表'],['su','門生發表']]] ],
+  comments:[] };
+PRODUCTIONS.sketch = { id:'sketch', title:'《光影素描：畫室師生聯展》', type:'師生聯展', status:'展期中', date:'2027年1月9日—1月24日', short:'2027.01.09', venue:'臺中・宜真畫室', myRole:null, likes:14, liked:false, img:'painter-studio', cast:4,
+  mentorNote:'畫室 · 謝宜真師生聯展', lineageStrip:'指導老師 <b>謝宜真</b> 與畫室學員 <b>蔡予安、潘若寧</b>', lineageLabel:' 位師生與合作夥伴',
+  synopsis:'謝宜真老師與夜間畫室學員的聯展。同一組石膏像與窗光，老師和學生各自畫了三年與兩年，並排掛在一起，看光影如何被不同的手記下來。',
+  groups:[ ['指導 · 畫室老師', [['xie','指導老師、參展畫家']]], ['參展學員 · Students', [['tsai','參展學員'],['pan','參展學員']]], ['空間與視覺 · Exhibition Design', [['zhou','展覽視覺']]] ],
+  comments:[ ['pan','參展學員','把自己的畫掛在老師旁邊，才發現我一直在學她怎麼留白。','昨天'] ] };
 PRODUCTIONS.rain.extra = [ ['技術與製作 · Technical', [['燈光與音響','工作坊技術'],['舞台監督','呈現統籌']]] ];
 
 let POSTS = [
+  { id:'m1', author:'huang', time:'5 小時前', tag:'獨唱會排練', rel:null, text:'《冬夜藝術歌曲獨唱會》第一次合樂。許老師坐在最後一排聽，唱完只說：「這句話，你是對誰說的？」我想了一整晚。', media:['vocal-hall','國家演奏廳合樂','2026.12'], prod:'wintersong', likes:21, liked:false, open:false,
+    comments:[['su','聲樂（門生）','師姐唱德布西那段，換氣的地方好自然。']] },
+  { id:'m2', author:'xu', time:'昨天', tag:'師門發表', rel:null, text:'每年冬天都和門生一起辦這場發表會。看著映彤、以安、詩涵從第一堂課唱到今天，比我自己上台還緊張。歡迎同好來聽。', media:null, prod:'wintersong', likes:33, liked:false, open:false,
+    comments:[['liang','聲樂（門生）','今年一樣坐第一排幫師妹們打氣。']] },
   { id:'p1', author:'lin', time:'2 小時前', tag:'新合作確認', rel:null, text:'《潮汐身體》確定了。這次同台的有葉品妍、吳承翰、高子傑，燈光還是陳子謙。想把編舞這件事，也放進學員看得到的地方。', media:['dance-stage','淡水雲門劇場第一次地板側光排練筆記','2026.12'], prod:'tidal', likes:12, liked:true, open:false,
     comments:[['ye','舞者','很期待這次把課堂裡練的重心轉移帶上淡水舞台！'],['chen','燈光設計','低角度燈架已經準備好，下週進館見。']] },
   { id:'p2', author:'chen', time:'昨天', tag:'技術排練', rel:'同台 3 場', text:'剛收完《第三排》水源劇場的燈圖。讀劇最迷人的地方在於沒有多餘的景，每一度色溫的移動都像一句沒說出口的台詞。', media:['backstage-lights','水源劇場側台燈架','技術排練'], prod:'thirdrow', likes:9, liked:false, open:false,
     comments:[['zheng','舞台監督','Cue 表剛同步完畢，明天裝台順利！']] },
+  { id:'m3', author:'xie', time:'2 天前', tag:'畫室師生聯展', rel:null, text:'《光影素描：畫室師生聯展》佈展完成。予安第一次參展，把自己的石膏像和我十年前畫的同一尊擺在一起，說想看看差在哪裡。', media:['painter-studio','宜真畫室佈展','臺中 · 展期中'], prod:'sketch', likes:19, liked:false, open:false, comments:[] },
   { id:'p3', author:'zhou', time:'3 天前', tag:'展覽開幕', rel:'同台 4 場', text:'幫臺中《晚風與石膏》做的展場字體剛上牆。和張雅筑一起調整了木作展板的角度，下午四點的斜陽打在謝宜真老師的炭筆畫上非常安靜。', media:['painter-studio','展場主牆與手繪炭筆局部','臺中 · 展期中'], prod:'plaster', likes:17, liked:false, open:false, comments:[] }
 ];
 
@@ -460,7 +567,7 @@ function parseHash() {
   if (a === 'works') return { screen:'production', id: PRODUCTIONS[b] ? b : 'tidal' };
   if (a === 'people') return { screen:'profile', id: PEOPLE[b] ? b : 'lin' };
   if (a === 'me') return { screen:'profile', id:'lin' };
-  if (a === 'network') return { screen:'network' };
+  if (a === 'network') return { screen:'network', mode: b };
   if (a === 'explore') return { screen:'explore', mode: b };
   if (a === 'empty') return { screen:'empty' };
   return { screen:'feed' };
@@ -471,6 +578,7 @@ function applyRoute() {
   if (r.screen === 'profile') state.profileId = r.id;
   if (r.screen === 'production') state.prodId = r.id;
   if (r.screen === 'explore' && r.mode) { state.expMode = r.mode; state.expFilter = '全部'; }
+  if (r.screen === 'network' && r.mode) state.netMode = r.mode === 'lineage' ? 'lineage' : r.mode === 'works' ? 'works' : 'people';
   renderAll();
   vp.scrollTop = 0;
 }
@@ -483,17 +591,17 @@ window.addEventListener('hashchange', applyRoute);
 
 /* ---------- Feed ---------- */
 function renderFeed() {
-  const rail = ['tidal','thirdrow','rain'].map(id => { const p = PRODUCTIONS[id]; return '' +
+  const rail = ['wintersong','sketch','tidal','masterclass','rain','thirdrow'].map(id => { const p = PRODUCTIONS[id]; return '' +
     '<a class="poster" href="#/works/' + id + '">' + img(p.img, p.title) + '<div class="scrim"></div>' +
     '<span class="tag">' + p.status + '</span>' +
     '<div class="body"><div class="eyebrow eyebrow-light">' + p.type + '</div><div class="t">' + p.title + '</div>' +
     '<div class="m num">' + p.short + ' · ' + p.venue.split(' · ')[0] + '</div>' +
-    '<div class="r"><span>' + (p.myRole ? '你擔任 ' + p.myRole : '合作夥伴的作品') + '</span><span class="num">' + p.cast + ' 人同台</span></div></div></a>'; }).join('');
+    '<div class="r"><span>' + (p.myRole ? '你擔任 ' + p.myRole : (p.mentorNote || '合作夥伴的作品')) + '</span><span class="num">' + p.cast + ' 人同台</span></div></div></a>'; }).join('');
   const posts = POSTS.map(post => {
     const a = PEOPLE[post.author]; const pr = post.prod ? PRODUCTIONS[post.prod] : null;
     return '<article class="post">' +
       '<div class="post-head"><a href="' + hrefPerson(a.id) + '" aria-label="' + a.name + ' 個人頁">' + avatar(a) + '</a>' +
-      '<div class="who"><a class="who-btn" href="' + hrefPerson(a.id) + '"><span class="author">' + a.name + (post.rel ? '<span class="rel">' + post.rel + '</span>' : '') + '</span>' +
+      '<div class="who"><a class="who-btn" href="' + hrefPerson(a.id) + '"><span class="author">' + a.name + (post.rel ? '<span class="rel">' + post.rel + '</span>' : viewerTieBadges(a.id)) + '</span>' +
       '<span class="sub">' + a.roles.join('・') + ' · ' + a.city + ' · ' + post.time + '</span></a></div></div>' +
       '<div class="post-tag">' + esc(post.tag) + '</div>' +
       '<div class="post-text">' + esc(post.text) + '</div>' +
@@ -511,7 +619,7 @@ function renderFeed() {
     '<button class="composer" data-open-composer>' + avatar(PEOPLE.lin, 'sm') + '<span class="ph">記下排練、創作或演出片刻…</span><span class="cta">發布</span></button>' +
     '<div class="sec-head" style="border-top:0"><h2 class="sec-title">進行中的作品</h2><a class="sec-link" href="#/network">全部 ' + Object.keys(PRODUCTIONS).length + ' 部</a></div>' +
     '<div class="rail">' + rail + '</div>' +
-    '<div class="sec-head"><h2 class="sec-title">同台近況</h2><span class="eyebrow">FOLLOWING</span></div>' +
+    '<div class="sec-head"><h2 class="sec-title">同台與師承近況</h2><span class="eyebrow">FOLLOWING</span></div>' +
     posts + '<div class="bottom-space"></div>';
 }
 function commentRow(pid, role, text, time) {
@@ -534,9 +642,9 @@ function renderProduction() {
       '<header class="topbar over"><button class="glass" data-back aria-label="返回">' + ICON.back + '</button><button class="glass" data-toast="已複製作品頁面連結" aria-label="分享">' + ICON.share + '</button></header>' +
       '<div class="hero-in"><div class="kicker"><span class="chip">' + p.type + '</span><span class="chip">' + p.status + '</span></div>' +
       '<h2>' + p.title + '</h2><div class="meta"><div class="num">' + p.date + '</div><div>' + p.venue + '</div></div>' +
-      '<div class="stack">' + ids.map(i => avatar(PEOPLE[i])).join('') + '<span class="lbl">' + p.cast + ' 位幕前幕後同台</span></div></div></div>' +
+      '<div class="stack">' + ids.map(i => avatar(PEOPLE[i])).join('') + '<span class="lbl">' + p.cast + (p.lineageLabel || ' 位幕前幕後同台') + '</span></div></div></div>' +
     '<div class="synopsis">' + p.synopsis + '</div>' +
-    (p.myRole ? '<div class="strip"><span>你在這部作品擔任 <b>' + p.myRole + '</b></span><span class="ok">✓ 已確認同台</span></div>' : '<div class="strip"><span>合作夥伴參與的作品</span><button class="text-btn" data-toast="已送出同台職務認領請求">認領參與</button></div>') +
+    (p.myRole ? '<div class="strip"><span>你在這部作品擔任 <b>' + p.myRole + '</b></span><span class="ok">✓ 已確認同台</span></div>' : p.lineageStrip ? '<div class="strip"><span>' + p.lineageStrip + '</span><span class="ok">✓ 師承關係雙方已確認</span></div>' : '<div class="strip"><span>合作夥伴參與的作品</span><button class="text-btn" data-toast="已送出同台職務認領請求">認領參與</button></div>') +
     '<div class="actions" style="border-bottom:1px solid var(--line)"><button class="act ' + (p.liked ? 'is-on' : '') + '" data-like-prod="' + p.id + '">' + ICON.heart + '<span>' + (p.liked ? '已致意 ' : '致意 ') + p.likes + '</span></button>' +
       '<button class="act" data-scroll-comments>' + ICON.chat + '<span>留言 ' + p.comments.length + '</span></button></div>' +
     '<div class="sec-head" style="border-top:0"><h2 class="sec-title">演職員與製作名單</h2><button class="sec-link" data-toast="已開啟新增幕前幕後夥伴表單">＋ 補登名單</button></div>' +
@@ -556,10 +664,21 @@ function renderProfile() {
     if (u.shared.length) {
       relation = '<div class="sec-head"><h2 class="sec-title">同台紀錄</h2><a class="sec-link" href="#/network">查看人脈</a></div><div class="pad" style="margin-top:-8px;padding-bottom:8px;font-size:13px;color:var(--ink-2)">與你合作過 ' + u.shared.length + ' 部作品</div><div class="list">' +
         u.shared.map(s => { const pr = PRODUCTIONS[s[0]]; return '<a class="row" href="#/works/' + s[0] + '">' + img(pr.img).replace('<img', '<img class="thumb" style="width:48px;height:48px;object-fit:cover"') + '<span class="main"><span class="t">' + pr.title + '</span><br><span class="m">你：' + s[2] + ' × ' + u.name + '：' + s[3] + '</span></span><span class="yr num">' + s[1] + '</span><span class="arr">›</span></a>'; }).join('') + '</div>';
-    } else {
+    } else if (u.mutual.length) {
       relation = '<div class="sec-head"><h2 class="sec-title">合作圈連結</h2><a class="sec-link" href="#/network">看關係</a></div><div class="pad" style="font-size:14px;color:var(--ink-2);padding-bottom:16px">透過 ' + u.mutual.length + ' 位共同合作者相連。你與' + u.name + '尚未一起出現在同一份演職員或展覽名單上；未來共同參與同一部作品或工作坊時，兩人會自動建立同台連結。</div>' +
-        '<div class="pad" style="display:flex;align-items:center;gap:8px;padding-bottom:20px">' + u.mutual.map(m => avatar(PEOPLE[m], 'sm')).join('') + '<span class="sub" style="margin-left:6px">' + PEOPLE[u.mutual[0]].name + '、' + PEOPLE[u.mutual[1]].name + ' 等 ' + u.mutual.length + ' 人</span></div>';
+        '<div class="pad" style="display:flex;align-items:center;gap:8px;padding-bottom:20px">' + u.mutual.map(m => avatar(PEOPLE[m], 'sm')).join('') + '<span class="sub" style="margin-left:6px">' + (u.mutual.length > 1 ? PEOPLE[u.mutual[0]].name + '、' + PEOPLE[u.mutual[1]].name + ' 等 ' + u.mutual.length + ' 人' : PEOPLE[u.mutual[0]].name) + '</span></div>';
     }
+  }
+  const lin = [];
+  mentorsOf(u.id).forEach(m => lin.push([m.mentor, 'teacher', '指導老師', '師承 · ' + m.field + ' ' + m.years + ' · ' + m.period]));
+  studentsOf(u.id).forEach(m => lin.push([m.student, 'student', '門生', '指導 · ' + m.field + ' ' + m.years + ' · ' + m.period]));
+  const seen = new Set(lin.map(x => x[0]).concat([u.id]));
+  mentorsOf(u.id).forEach(m => studentsOf(m.mentor).forEach(st => { if (!seen.has(st.student)) { seen.add(st.student); lin.push([st.student, 'fellow', '同門', '同門 · ' + PEOPLE[m.mentor].name + '門下']); } }));
+  let lineage = '';
+  if (lin.length) {
+    lineage = '<div class="sec-head"><h2 class="sec-title">師承與指導</h2><a class="sec-link" href="#/network/lineage">師承脈絡</a></div>' +
+      '<div class="pad" style="margin-top:-8px;padding-bottom:8px;font-size:13px;color:var(--ink-2)">指導老師、門生與同門，雙方確認後顯示</div><div class="list">' +
+      lin.map(x => { const q = PEOPLE[x[0]]; return '<a class="row lin-row" href="' + hrefPerson(q.id) + '">' + avatar(q) + '<span class="main"><span class="nm">' + q.name + '<span class="rbadge ' + x[1] + '">' + x[2] + '</span></span><br><span class="rl">' + x[3] + '</span></span><span class="ok-s">✓ 雙方已確認</span><span class="arr">›</span></a>'; }).join('') + '</div>';
   }
   const actions = self
     ? '<a class="btn solid" href="#" data-open-composer>＋ 發布近況</a><a class="btn line" href="#/network">查看我的合作圈</a>'
@@ -573,6 +692,7 @@ function renderProfile() {
     '<p class="bio">' + u.bio + '</p>' +
     '<div class="stats"><div class="stat"><div class="n num">' + u.works + '</div><div class="l">參與作品</div></div><div class="stat"><div class="n num">' + u.peers + '</div><div class="l">同台夥伴</div></div><div class="stat"><div class="n num">' + u.years + ' 年</div><div class="l">創作資歷</div></div></div>' +
     '<div class="btn-row">' + actions + '</div>' +
+    lineage +
     relation +
     '<div class="sec-head"><h2 class="sec-title">作品集與紀錄</h2><span class="eyebrow">FOLIO</span></div>' +
     '<div class="folio">' + u.folio.map(f => '<figure>' + img(f[2], f[0]) + '<figcaption><div class="ft">' + f[0] + '</div><div class="fc">' + f[1] + '</div></figcaption></figure>').join('') + '</div>' +
@@ -587,7 +707,7 @@ function banner(p, kicker, right) {
   return '<a class="banner" href="#/works/' + p.id + '">' + img(p.img) + '<div class="scrim"></div><div class="in"><div class="k"><span>' + kicker + '</span><span>' + right + '</span></div><div class="t">' + p.title + '</div><div class="b"><span class="num">' + p.date + ' · ' + p.venue.split(' · ')[0] + '</span><span>' + p.cast + ' 人同台</span></div></div></a>';
 }
 function renderNetwork() {
-  const people = ['lin','chen','huang','wu','zhou','ye','zheng','jian'];
+  const people = ['lin','xu','huang','xie','chen','wu','zhou','ye','su','liang','tsai'];
   let body = '';
   if (state.netMode === 'people') {
     const cur = PEOPLE[state.netPerson];
@@ -597,6 +717,15 @@ function renderNetwork() {
       '<div class="count">' + prods.length + ' 部作品 · 以作品串起幕前幕後</div>' +
       prods.map(p => { const me = prodMembers(p).find(m => m[0] === cur.id); return banner(p, p.type, cur.name + '擔任 ' + me[1]) +
         '<div class="peers">' + prodMembers(p).filter(m => m[0] !== cur.id).map(m => '<a class="peer" href="' + hrefPerson(m[0]) + '">' + avatar(PEOPLE[m[0]], 'sm') + '<span><span class="pn">' + PEOPLE[m[0]].name + '</span><br><span class="pr">' + m[1] + '</span></span></a>').join('') + '</div><div class="node-gap"></div>'; }).join('');
+  } else if (state.netMode === 'lineage') {
+    body = '<div class="legend"><span><i style="border-color:#D9C7A6;background:#F5EFE4"></i>指導老師</span><span><i style="border-color:#B9CCCA;background:#EBF1F0"></i>門生</span><span><i style="border-color:#CFC3B3;background:#F2EFEA"></i>同門</span><span>✓ 雙方已確認</span></div>' +
+      '<div class="lin-note">師承與指導是作品以外的另一種連結：課堂、大師班與畫室裡的老師和學生，也會在這裡被記下來。</div>' +
+      LINEAGES.map(L => { const t = PEOPLE[L.mentor]; const sts = studentsOf(L.mentor);
+        return '<a class="lin-head" href="' + hrefPerson(t.id) + '">' + img(L.img) + '<div class="scrim"></div><div class="in">' + avatar(t, 'lg') + '<div><div class="k">' + L.kicker + '</div><div class="t">' + L.title + '</div><div class="m">' + t.roles.join('・') + ' · ' + t.city + ' · ' + sts.length + ' 位門生</div></div></div></a>' +
+          '<div class="sub-h"><span>門生與同門</span><span class="eyebrow num">' + sts.length + ' 位</span></div><div class="list">' +
+          sts.map(m => { const q = PEOPLE[m.student]; const fellow = sts.length > 1 ? ' · 同門 ' + (sts.length - 1) + ' 人' : ''; return '<a class="row lin-row" href="' + hrefPerson(q.id) + '">' + avatar(q) + '<span class="main"><span class="nm">' + q.name + '<span class="rbadge student">門生</span></span><br><span class="rl">' + m.field + ' · ' + m.period + '（' + m.years + '）' + fellow + '</span></span><span class="ok-s">✓ 雙方已確認</span><span class="arr">›</span></a>'; }).join('') + '</div>' +
+          '<div class="sub-h"><span>共同發表與展演</span><span class="eyebrow num">' + L.events.length + ' 場</span></div><div class="list">' +
+          L.events.map(eid => { const pr = PRODUCTIONS[eid]; return '<a class="row" href="#/works/' + eid + '">' + img(pr.img).replace('<img', '<img style="width:48px;height:48px;object-fit:cover"') + '<span class="main"><span class="t" style="font-family:var(--serif);font-size:16px;font-weight:600">' + pr.title + '</span><br><span class="m">' + pr.type + ' · ' + pr.venue + '</span></span><span class="yr num">' + pr.short.slice(0,4) + '</span><span class="arr">›</span></a>'; }).join('') + '</div><div class="node-gap"></div>'; }).join('');
   } else {
     body = '<div class="count" style="padding-top:14px">以共同作品瀏覽幕前幕後連結</div>' +
       Object.values(PRODUCTIONS).map(p => banner(p, p.type + ' · ' + p.venue, p.status) +
@@ -604,22 +733,27 @@ function renderNetwork() {
   }
   document.getElementById('screen-network').innerHTML =
     '<header class="topbar"><span class="page-title">合作人脈</span><a class="text-btn" href="#/explore">找新夥伴</a></header>' +
-    '<div class="tabs" role="tablist"><button class="tab ' + (state.netMode === 'people' ? 'is-active' : '') + '" data-net-mode="people">從人看</button><button class="tab ' + (state.netMode === 'works' ? 'is-active' : '') + '" data-net-mode="works">從作品看</button></div>' + body;
+    '<div class="tabs" role="tablist"><button class="tab ' + (state.netMode === 'people' ? 'is-active' : '') + '" data-net-mode="people">從人看</button><button class="tab ' + (state.netMode === 'works' ? 'is-active' : '') + '" data-net-mode="works">從作品看</button><button class="tab ' + (state.netMode === 'lineage' ? 'is-active' : '') + '" data-net-mode="lineage">師承脈絡</button></div>' + body;
 }
 
 /* ---------- Explore ---------- */
 function connLabel(u) {
   if (u.id === 'lin') return '你自己';
+  const tie = mentorTie('lin', u.id);
+  if (tie && u.shared.length) return '與你同台過 ' + u.shared.length + ' 場 · ' + (tie.kind === 'student' ? '師承 · 你的門生' : tie.detail);
+  if (tie) return tie.kind === 'student' ? '師承 · 你的門生' : tie.detail;
   if (u.shared.length) return '與你同台過 ' + u.shared.length + ' 場';
+  const ms = mentorsOf(u.id);
+  if (ms.length) return '師承 · ' + PEOPLE[ms[0].mentor].name + '門下 · 透過指導老師相連';
   if (u.mutual.length) return '透過 ' + PEOPLE[u.mutual[0]].name + ' 等 ' + u.mutual.length + ' 人相連';
   return '';
 }
 function renderExplore() {
-  const cats = state.expMode === 'people' ? ['全部','舞蹈','繪畫','聲樂','作曲','燈光','戲劇','布景與視覺'] : ['全部','彩排中','即將上演','展期中','已落幕'];
+  const cats = state.expMode === 'people' ? ['全部','舞蹈','聲樂','鋼琴','繪畫','作曲','燈光','戲劇','布景與視覺'] : ['全部','彩排中','即將上演','展期中','已落幕'];
   const q = state.expQuery.trim();
   let list = '';
   if (state.expMode === 'people') {
-    const arr = Object.values(PEOPLE).filter(u => (state.expFilter === '全部' || u.cat === state.expFilter) && (!q || (u.name + u.roles.join('') + u.city + u.bio).includes(q)));
+    const arr = Object.values(PEOPLE).filter(u => (state.expFilter === '全部' || u.cat === state.expFilter || (u.cats || []).includes(state.expFilter)) && (!q || (u.name + u.roles.join('') + u.city + u.bio).includes(q)));
     list = '<div class="count">共 ' + arr.length + ' 位藝術工作者</div>' + (arr.length ? arr.map(u => '<a class="person" href="' + hrefPerson(u.id) + '">' + avatar(u) + '<span class="main"><span class="nm">' + u.name + '</span><br><span class="rl">' + u.roles.join('・') + ' · ' + u.city + '</span><span class="bio2" style="display:-webkit-box">' + u.bio + '</span><span class="conn"><span class="c">' + connLabel(u) + '</span><span class="w num">' + u.works + ' 部作品</span></span></span></a>').join('') : '<div class="empty"><h2>沒有符合的工作者</h2><button class="btn line" data-reset-explore>重設篩選</button></div>');
   } else {
     const arr = Object.values(PRODUCTIONS).filter(p => (state.expFilter === '全部' || p.status === state.expFilter) && (!q || (p.title + p.type + p.venue).includes(q)));
@@ -676,7 +810,7 @@ document.addEventListener('click', e => {
   if ('sendProd' in d) { const i = document.getElementById('pci'); if (i.value.trim()) { PRODUCTIONS[d.sendProd].comments.push(['lin', '你', i.value.trim(), '剛剛']); renderProduction(); document.getElementById('prodComments').scrollIntoView(); } return; }
   if ('scrollComments' in d) { document.getElementById('prodComments').scrollIntoView({ behavior: 'smooth' }); return; }
   if ('likePerson' in d) { liked[d.likePerson] = !liked[d.likePerson]; renderProfile(); return; }
-  if ('netMode' in d) { state.netMode = d.netMode; renderNetwork(); return; }
+  if ('netMode' in d) { go(d.netMode === 'people' ? '#/network' : '#/network/' + d.netMode); return; }
   if ('netPerson' in d) { state.netPerson = d.netPerson; renderNetwork(); return; }
   if ('expMode' in d) { state.expMode = d.expMode; state.expFilter = '全部'; renderExplore(); return; }
   if ('expFilter' in d) { state.expFilter = d.expFilter; renderExplore(); return; }
@@ -698,7 +832,7 @@ function sendPostComment(id) {
 /* Composer */
 const sheet = document.getElementById('composerSheet');
 function openComposer() {
-  document.getElementById('composerChips').innerHTML = ['tidal','thirdrow','rain',''].map(id => '<button class="chip-f ' + (state.composerProd === id ? 'is-active' : '') + '" data-cprod="' + id + '">' + (id ? PRODUCTIONS[id].title : '不連結') + '</button>').join('');
+  document.getElementById('composerChips').innerHTML = ['wintersong','tidal','sketch','rain',''].map(id => '<button class="chip-f ' + (state.composerProd === id ? 'is-active' : '') + '" data-cprod="' + id + '">' + (id ? PRODUCTIONS[id].title : '不連結') + '</button>').join('');
   sheet.classList.add('is-open'); sheet.setAttribute('aria-hidden', 'false');
   setTimeout(() => document.getElementById('composerText').focus({ preventScroll: true }), 50);
 }
