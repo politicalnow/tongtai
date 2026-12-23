@@ -69,7 +69,7 @@
   .topbar { height: 56px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; background: var(--paper); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 5; }
   .topbar.over { position: absolute; left: 0; right: 0; top: 0; background: transparent; border-bottom: 0; color: #fff; }
   .brand { display: flex; align-items: center; gap: 10px; }
-  .brand .mark { width: 30px; height: 30px; background: var(--verm); color: #fff; font-family: var(--serif); font-size: 10px; line-height: 1.05; display: grid; place-items: center; text-align: center; }
+  .brand .mark { width: 30px; height: 30px; background: var(--verm); color: #fff; font-family: var(--serif); font-size: 16px; line-height: 1; display: grid; place-items: center; text-align: center; }
   .brand .name { font-family: var(--serif); font-size: 19px; letter-spacing: .1em; font-weight: 600; }
   .page-title { font-family: var(--serif); font-size: 20px; font-weight: 600; letter-spacing: .04em; }
   .icon-btn { width: 44px; height: 44px; display: inline-grid; place-items: center; color: inherit; flex: none; }
@@ -99,14 +99,14 @@
   .av-xu { background: #3A3142; } .av-su { background: #7A4E5C; } .av-liang { background: #34505E; } .av-tsai { background: #8A6A3C; } .av-pan { background: #5E6A4A; }
 
   /* Poster rail */
-  .rail { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 24px; scroll-snap-type: x mandatory; scrollbar-width: none; }
+  .rail { display: flex; gap: 10px; overflow-x: auto; padding: 0 20px 24px; scroll-padding-left: 20px; container-type: inline-size; scroll-snap-type: x mandatory; scrollbar-width: none; }
   .rail::-webkit-scrollbar { display: none; }
-  .poster { position: relative; flex: none; width: 262px; height: 316px; overflow: hidden; scroll-snap-align: start; text-align: left; color: #fff; background: var(--ink); display: block; }
+  .poster { position: relative; flex: none; width: calc(100cqw - 8px); height: 330px; overflow: hidden; scroll-snap-align: start; text-align: left; color: #fff; background: var(--ink); display: block; }
   .poster img, .ph-bg img { width: 100%; height: 100%; object-fit: cover; }
   .scrim { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,20,22,.08) 0%, rgba(20,20,22,.18) 38%, rgba(20,20,22,.86) 100%); }
   .poster .tag { position: absolute; top: 12px; left: 12px; font-size: 11px; letter-spacing: .08em; padding: 4px 8px; background: rgba(20,20,22,.62); border: 1px solid var(--line-dark); }
-  .poster .body { position: absolute; left: 14px; right: 14px; bottom: 14px; }
-  .poster .t { font-family: var(--serif); font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: .03em; }
+  .poster .body { position: absolute; left: 16px; right: 16px; bottom: 16px; }
+  .poster .t { font-family: var(--serif); font-size: 22px; text-wrap: balance; font-weight: 600; line-height: 1.3; letter-spacing: .03em; }
   .poster .m { font-size: 12px; color: rgba(255,255,255,.82); margin-top: 4px; }
   .poster .r { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line-dark); font-size: 12px; display: flex; justify-content: space-between; gap: 8px; color: rgba(255,255,255,.92); }
 
@@ -154,7 +154,7 @@
   .hero-in { position: absolute; left: 20px; right: 20px; bottom: 22px; }
   .hero .kicker { display: flex; gap: 8px; margin-bottom: 10px; }
   .hero .chip { font-size: 11px; letter-spacing: .08em; padding: 4px 8px; border: 1px solid var(--line-dark); background: rgba(20,20,22,.5); }
-  .hero h2 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: .03em; line-height: 1.25; }
+  .hero h2 { font-family: var(--serif); font-weight: 600; margin: 0; letter-spacing: .03em; line-height: 1.25; text-wrap: balance; }
   .hero-prod h2 { font-size: 28px; }
   .hero-prof h2 { font-size: 28px; }
   .hero .meta { margin-top: 8px; font-size: 13px; color: rgba(255,255,255,.86); }
@@ -169,8 +169,10 @@
   .role { font-size: 12px; padding: 3px 9px; border: 1px solid var(--line-dark); color: #fff; }
   .role.light { border-color: var(--line-strong); color: var(--ink-2); }
 
-  .strip { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: 13.5px; background: var(--white); }
+  .strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); font-size: 13.5px; background: var(--white); }
   .strip b { font-weight: 500; }
+  .strip > span:first-child { flex: 1 1 200px; }
+  .strip .ok { margin-left: auto; white-space: nowrap; }
   .ok { color: var(--teal); font-size: 12.5px; white-space: nowrap; }
   .bio { padding: 18px 20px; font-size: 15px; line-height: 1.8; }
   .synopsis { padding: 20px; font-family: var(--serif); font-size: 16px; line-height: 1.9; }
@@ -192,7 +194,7 @@
   .list { border-top: 1px solid var(--line); }
   .row { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 20px; border-bottom: 1px solid var(--line); text-align: left; }
   .row .main { flex: 1; min-width: 0; }
-  .row .t { font-family: var(--serif); font-size: 16px; font-weight: 600; }
+  .row .t { display: inline-block; font-family: var(--serif); font-size: 16px; font-weight: 600; text-wrap: balance; }
   .row .m { font-size: 12.5px; color: var(--ink-2); }
   .row .yr { font-size: 13px; color: var(--ink-3); }
   .row .arr { color: var(--ink-3); font-size: 18px; }
@@ -305,16 +307,41 @@
   .lin-note { padding: 12px 20px; font-size: 12.5px; color: var(--ink-2); border-bottom: 1px solid var(--line); }
   .legend { display: flex; flex-wrap: wrap; gap: 8px 14px; padding: 12px 20px 4px; font-size: 12.5px; color: var(--ink-2); }
   .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .nw { white-space: nowrap; }
   .legend i { width: 10px; height: 10px; display: inline-block; border: 1px solid; }
   .sub-h { padding: 14px 20px 6px; font-size: 13px; letter-spacing: .06em; color: var(--ink-2); font-weight: 500; display: flex; justify-content: space-between; }
   .tabs .tab { margin-right: 24px; }
+  /* v4: restrained feedback */
+  .btn, .act, .icon-btn, .glass, .text-btn, .tab, .nav a, .composer .cta, .chip, .poster, .work-card, .row, .prod-ref { transition: background-color .15s ease, color .15s ease, border-color .15s ease, opacity .15s ease; }
+  @media (hover: hover) {
+    .row:hover, .prod-ref:hover, .qn a:hover { background-color: var(--subtle); }
+    .btn.line:hover { background-color: var(--subtle); }
+    .btn.solid:hover { background-color: #2A2A2E; }
+  }
+  .btn:active, .composer .cta:active { opacity: .78; }
+  .act:active, .icon-btn:active, .text-btn:active { opacity: .6; }
+  .glass:active { background: rgba(20,20,22,.8); }
+  .poster:active img, .work-card:active img { opacity: .88; }
+  .credits-link { padding: 22px 20px 0; text-align: center; }
+  .credits-link a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 12px; font-size: 12px; letter-spacing: .08em; color: var(--ink-3, #8a8178); text-decoration: none; }
+  .credits { padding: 18px 20px 0; }
+  .credits-intro, .credits-note { font-size: 13px; line-height: 1.7; color: var(--ink-2); margin: 0 0 14px; }
+  .credits-note { margin-top: 14px; font-size: 12px; }
+  .credit { display: flex; gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; }
+  .credit-thumb { width: 72px; height: 54px; object-fit: cover; flex: none; }
+  .credit-txt { min-width: 0; }
+  .credit .ct { font-size: 13px; font-weight: 600; overflow-wrap: anywhere; }
+  .credit .cm { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
+  .credit .cm a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--verm); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
 <body>
 <div class="shell">
   <aside class="review" aria-label="設計稿導覽">
-    <h1>同台 視覺稿 v2</h1>
-    <p>圖片當底 × 典雅現代扁平風。手機寬度下此欄會隱藏。</p>
+    <h1>同台</h1>
+    <p>藝術工作者的社群平台・雛形示範<br>以共同作品與師承，連結幕前與幕後</p>
     <nav class="qn">
       <a href="#/feed">動態首頁</a>
       <a href="#/works/tidal">作品頁：《潮汐身體》</a>
@@ -327,7 +354,7 @@
       <a href="#/people/xu">個人頁：許明德（聲樂指導）</a>
       <a href="#/works/wintersong">作品頁：《冬夜藝術歌曲獨唱會》</a>
       <a href="#/explore">探索</a>
-      <a href="#/empty">空狀態示範</a>
+      <a href="#/empty">新進工作者首頁</a>
     </nav>
   </aside>
 
@@ -339,6 +366,7 @@
       <section class="screen" id="screen-network" aria-label="人脈"></section>
       <section class="screen" id="screen-explore" aria-label="探索"></section>
       <section class="screen" id="screen-empty" aria-label="空狀態"></section>
+      <section class="screen" id="screen-credits" aria-label="照片出處"></section>
     </div>
 
     <nav class="nav" aria-label="主導覽">
@@ -355,7 +383,7 @@
           <span class="st">寫一則近況</span>
           <button type="button" id="submitPost" style="color:var(--verm);font-weight:500">發布</button>
         </div>
-        <textarea id="composerText" placeholder="分享排練心得、展演預告，或紀錄剛完成的合作…"></textarea>
+        <textarea id="composerText" placeholder="分享排練心得、展演預告，或記錄剛完成的合作…"></textarea>
         <div class="lbl">連結作品</div>
         <div class="chips" id="composerChips"></div>
       </div>
@@ -375,22 +403,22 @@ const PEOPLE = {
   ye:   { id:'ye',   name:'葉品妍', ini:'葉', av:'av-ye',   she:true,  city:'臺北', years:3, focus:'獨立製作與成人班', roles:['舞者'], cat:'舞蹈', works:4, peers:12, likes:14, cover:'dance-stage',
           bio:'獨立製作裡的舞者，也還在上林可恩的成人班。腳踝上常常有一條還沒拆的肌貼。靜止的時候，她開始學會聽音樂裡的空白。',
           shared:[['tidal','2027','舞者、編舞','舞者'],['harbor','2026','動作指導','群舞'],['rain','2025','舞蹈老師','舞者']], mutual:[],
-          folio:[['《港邊的信》獨舞片段','衛武營彩排側拍 · 2026','vocal-hall'],['靜止與呼吸練習','排練室紀實 · 2025','rain-studio']],
+          folio:[['《港邊的信》獨舞片段','衛武營彩排側拍 · 2026','backstage-lights'],['靜止與呼吸練習','排練室紀實 · 2025','rain-studio']],
           credits:[['tidal','2027','舞者'],['harbor','2026','群舞'],['rain','2025','舞者']] },
   xie:  { id:'xie',  name:'謝宜真', ini:'謝', av:'av-xie',  she:true,  city:'臺中', years:16, focus:'臺中成人繪畫與聯展', roles:['繪畫','繪畫老師'], cat:'繪畫', works:2, peers:4, likes:21, cover:'painter-studio',
           bio:'在臺中開成人繪畫課，也參加聯展。學生多半下班後才拿得起筆。她覺得這樣剛好，石膏和炭筆都不該只屬於白天有空的人。',
           shared:[], mutual:['zhou','zhang','wu','chen'],
-          folio:[['《晚風與石膏》炭筆系列','木炭、棉紙 · 2026','painter-studio'],['夜間素描課一隅','臺中畫室紀錄 · 2026','gallery-foyer']],
+          folio:[['《晚風與石膏》炭筆系列','木炭、棉紙 · 2026','painter-studio'],['夜間素描課一隅','畫室紀錄 · 2026','gallery-foyer']],
           credits:[['plaster','2026','參展畫家、工作坊講師']] },
   chen: { id:'chen', name:'陳子謙', ini:'陳', av:'av-chen', she:false, city:'臺北', years:9, focus:'劇場與當代舞燈光', roles:['燈光設計'], cat:'燈光', works:6, peers:15, likes:19, cover:'backstage-lights',
           bio:'偏好用地板低角度冷光與緩慢明暗變化，讓光像空氣與潮汐一樣陪伴表演者，而不是追著人跑。',
           shared:[['tidal','2027','舞者、編舞','燈光設計'],['thirdrow','2026','動作設計','燈光設計'],['harbor','2026','動作指導','燈光設計']], mutual:[],
-          folio:[['《潮汐身體》燈光佈局','地板低角度側光 · 2027','dance-stage'],['《第三排》讀劇光位','水源劇場技術排練 · 2026','theatre-seats']],
+          folio:[['《潮汐身體》燈光佈局','地板低角度側光 · 2027','dance-stage'],['《第三排》讀劇光位','水源劇場技術排練 · 2026','backstage-lights']],
           credits:[['tidal','2027','燈光設計'],['thirdrow','2026','燈光設計'],['harbor','2026','燈光設計']] },
   huang:{ id:'huang',name:'黃詩涵', ini:'黃', av:'av-huang',she:true,  city:'高雄', years:7, focus:'女高音與跨界音樂劇場', roles:['聲樂'], cat:'聲樂', works:5, peers:10, likes:16, cover:'vocal-hall',
           bio:'活躍於高雄與台北的跨界聲樂家，喜歡在無麥克風的空間裡測試人聲與器樂的共鳴距離。',
           shared:[['harbor','2026','動作指導','聲樂']], mutual:[],
-          folio:[['《港邊的信》現場人聲彩排','衛武營戲劇院 · 2026','vocal-hall'],['無麥克風聲響測試','排練紀實 · 2026','theatre-seats']],
+          folio:[['《港邊的信》現場人聲彩排','衛武營戲劇院 · 2026','backstage-lights'],['無麥克風聲響測試','排練紀實 · 2026','theatre-seats']],
           credits:[['harbor','2026','聲樂'],['wintersong','2026','聲樂（門生）'],['masterclass','2027','門生發表']] },
   luo:  { id:'luo',  name:'羅安祈', ini:'羅', av:'av-luo',  she:true,  city:'臺南', years:8, focus:'美聲教學與室內樂', roles:['聲樂','聲樂老師'], cat:'聲樂', works:3, peers:6, likes:9, cover:'vocal-hall',
           bio:'在臺南教授聲樂與呼吸發聲，致力於讓非科班成人也能享受用聲音說故事的自由。',
@@ -430,12 +458,12 @@ const PEOPLE = {
   xu:   { id:'xu',   name:'許明德', ini:'許', av:'av-xu',   she:false, city:'臺北', years:32, focus:'聲樂教學與藝術歌曲', roles:['聲樂指導','男中音'], cat:'聲樂', works:12, peers:26, likes:34, cover:'vocal-hall',
           bio:'男中音，教授聲樂三十餘年。每年冬天為門生辦一場藝術歌曲發表會，相信聲音要先找到說話的方式，才找得到歌。',
           shared:[], mutual:['huang','wu'],
-          folio:[['門生藝術歌曲發表會','國家演奏廳 · 2025','vocal-hall'],['舒伯特聯篇歌曲講座','大師班紀錄 · 2024','theatre-seats']],
+          folio:[['門生藝術歌曲發表會','國家音樂廳 · 2025','vocal-hall'],['舒伯特聯篇歌曲講座','大師班紀錄 · 2024','theatre-seats']],
           credits:[['wintersong','2026','指導老師、男中音'],['masterclass','2027','大師班指導']] },
   su:   { id:'su',   name:'蘇映彤', ini:'蘇', av:'av-su',   she:true,  city:'臺北', years:3, focus:'聲樂主修・藝術歌曲', roles:['聲樂'], cat:'聲樂', works:3, peers:7, likes:8, cover:'vocal-hall',
           bio:'跟隨許明德老師學聲樂第三年，白天在音樂教室彈琴，晚上練德布西的藝術歌曲。',
           shared:[], mutual:['huang'],
-          folio:[['德布西《被遺忘的小詠嘆調》','課堂錄音 · 2026','vocal-hall'],['門生發表會側拍','國家演奏廳 · 2025','theatre-seats']],
+          folio:[['德布西《被遺忘的小詠嘆調》','課堂錄音 · 2026','vocal-hall'],['門生發表會側拍','國家音樂廳 · 2025','vocal-hall']],
           credits:[['wintersong','2026','聲樂（門生）'],['masterclass','2027','門生發表']] },
   liang:{ id:'liang',name:'梁以安', ini:'梁', av:'av-liang',she:false, city:'新北', years:5, focus:'聲樂・合唱指導', roles:['聲樂','合唱指導'], cat:'聲樂', works:6, peers:12, likes:12, cover:'vocal-hall',
           bio:'許明德老師早期的門生，現在也帶社區合唱團。每年冬天回到師門的發表會，和師弟妹一起唱。',
@@ -493,45 +521,45 @@ function viewerTieBadges(id) {
 const PRODUCTIONS = {
   tidal: { id:'tidal', title:'《潮汐身體》', type:'舞蹈演出', status:'彩排中', date:'2027年3月20日—21日', short:'2027.03.20', venue:'淡水雲門劇場 · 新北', myRole:'舞者、編舞', likes:26, liked:true, img:'dance-stage', cast:7,
     synopsis:'六段跟著滿潮時間走的雙人與群舞，現場只有鋼琴。編舞不想模仿海，只想讓身體記得被水推著的重量。光從地板慢慢漲起來，像潮水，不追著舞者跑。',
-    groups:[ ['演出 · Cast', [['lin','舞者'],['ye','舞者'],['gao','現場鋼琴']]], ['創作 · Creative', [['lin','編舞'],['wu','作曲'],['zhou','主視覺']]], ['技術與製作 · Technical & Production', [['chen','燈光設計'],['zheng','舞台監督']]] ],
+    groups:[ ['演出', [['lin','舞者'],['ye','舞者'],['gao','現場鋼琴']]], ['創作', [['lin','編舞'],['wu','作曲'],['zhou','主視覺']]], ['技術與製作', [['chen','燈光設計'],['zheng','舞台監督']]] ],
     comments:[ ['chen','燈光設計','昨天進劇場試了地板冷光的漸亮速度，第三段進滿潮時和鋼琴延音剛好重疊，很動人。','3 小時前'], ['ye','舞者','從舞台上看出去光線像真的淹過腳踝，排完超有感覺！','1 小時前'] ] },
-  thirdrow: { id:'thirdrow', title:'《第三排》', type:'讀劇', status:'即將上演', date:'2026年12月27日', short:'2026.12.27', venue:'水源劇場 · 臺北', myRole:'動作設計', likes:15, liked:false, img:'theatre-seats', cast:5,
+  thirdrow: { id:'thirdrow', title:'《第三排》', type:'讀劇', status:'即將上演', date:'2026年12月27日', short:'2026.12.27', venue:'水源劇場 · 臺北', myRole:'動作設計', likes:15, liked:false, img:'backstage-lights', cast:5,
     synopsis:'五位不相識的觀眾在熄燈前的第三排座位交換半段記憶。這場讀劇不靠繁複走位，而以細微的身體停頓與呼吸支撐文字張力。',
-    groups:[ ['創作 · Creative', [['jian','編劇、導演'],['lin','動作設計'],['zhou','主視覺']]], ['技術與製作 · Technical', [['chen','燈光設計'],['zheng','舞台監督']]] ],
+    groups:[ ['創作', [['jian','編劇、導演'],['lin','動作設計'],['zhou','主視覺']]], ['技術與製作', [['chen','燈光設計'],['zheng','舞台監督']]] ],
     comments:[ ['jian','編劇、導演','謝謝可恩把讀劇的身體節奏調得這麼乾淨，下週見！','昨天'] ] },
   plaster: { id:'plaster', title:'《晚風與石膏》', type:'展覽與工作坊', status:'展期中', date:'2026年12月10日—2027年1月18日', short:'2026.12.10', venue:'工家美術館空間 · 臺中', myRole:null, likes:19, liked:false, img:'painter-studio', cast:3,
     synopsis:'集結夜間成人素描畫室三年間的炭筆研究與空間裝置，週末並開放炭筆與光影觀察工作坊。',
-    groups:[ ['參展與教學 · Artists', [['xie','參展畫家、工作坊講師']]], ['空間與視覺 · Exhibition Design', [['zhou','展覽主視覺'],['zhang','展場木作與布景']]] ],
+    groups:[ ['參展與教學', [['xie','參展畫家、工作坊講師']]], ['空間與視覺', [['zhou','展覽主視覺'],['zhang','展場木作與布景']]] ],
     comments:[ ['zhang','展場布景','這次展牆保留了未上漆的夾板紋理，和宜真老師的炭筆灰階非常合拍。','2 天前'] ] },
-  harbor: { id:'harbor', title:'《港邊的信》', type:'跨界音樂劇場', status:'已落幕', date:'2026年8月15日—16日', short:'2026.08.15', venue:'衛武營戲劇院 · 高雄', myRole:'動作指導', likes:31, liked:true, img:'vocal-hall', cast:6,
-    synopsis:'結合女高音、室內樂與群舞的港都書信劇場，紀錄離岸與返航之間的等待。',
-    groups:[ ['演出 · Cast', [['huang','聲樂（女高音）'],['ye','群舞']]], ['創作與技術 · Creative & Crew', [['lin','動作指導'],['wu','作曲'],['chen','燈光設計'],['zhang','布景製作']]] ],
+  harbor: { id:'harbor', title:'《港邊的信》', type:'跨界音樂劇場', status:'已落幕', date:'2026年8月15日—16日', short:'2026.08.15', venue:'衛武營戲劇院 · 高雄', myRole:'動作指導', likes:31, liked:true, img:'backstage-lights', cast:6,
+    synopsis:'結合女高音、室內樂與群舞的港都書信劇場，記錄離岸與返航之間的等待。',
+    groups:[ ['演出', [['huang','聲樂（女高音）'],['ye','群舞']]], ['創作與技術', [['lin','動作指導'],['wu','作曲'],['chen','燈光設計'],['zhang','布景製作']]] ],
     comments:[] },
   rain: { id:'rain', title:'《雨後的排練室》', type:'工作坊呈現', status:'已落幕', date:'2025年11月8日', short:'2025.11.08', venue:'牯嶺街小劇場一館 · 臺北', myRole:'舞蹈老師、動作引導', likes:12, liked:false, img:'rain-studio', cast:4,
     synopsis:'大安區成人現代舞班的年度呈現。學員把一整季在雨天排練室裡練習的重心轉移與停頓，整理成四十分鐘的小型演出，結尾是一段沒有音樂、只聽雨聲的群舞。',
-    groups:[ ['演出 · 學員舞者', [['ye','舞者']]] , ['引導與教學 · Direction', [['lin','舞蹈老師、動作引導']]] ],
+    groups:[ ['演出 · 學員舞者', [['ye','舞者']]] , ['引導與教學', [['lin','舞蹈老師、動作引導']]] ],
     comments:[ ['ye','舞者','最後那段只有雨聲的群舞，排到第三次才敢真的停下來。謝謝可恩老師。','2025.11.09'] ] }
 };
 // rain crew beyond the named profiles above (kept as plain names)
-PRODUCTIONS.wintersong = { id:'wintersong', title:'《冬夜藝術歌曲獨唱會》', type:'聲樂獨唱會', status:'即將上演', date:'2026年12月26日', short:'2026.12.26', venue:'國家演奏廳 · 臺北', myRole:null, likes:18, liked:false, img:'vocal-hall', cast:5,
-  mentorNote:'師承 · 許明德門下發表', lineageStrip:'指導老師 <b>許明德</b> 與門生 <b>黃詩涵、梁以安、蘇映彤</b>', lineageLabel:' 位演出與指導同台',
+PRODUCTIONS.wintersong = { id:'wintersong', title:'《冬夜藝術歌曲獨唱會》', type:'聲樂獨唱會', status:'即將上演', date:'2026年12月26日', short:'2026.12.26', venue:'國家音樂廳 · 臺北', myRole:null, likes:18, liked:false, img:'vocal-hall', cast:5,
+  mentorNote:'師承 · 許明德門下發表', lineageStrip:'指導老師 <b class="nw">許明德</b> 與門生 <b class="nw">黃詩涵</b>、<b class="nw">梁以安</b>、<b class="nw">蘇映彤</b>', lineageLabel:' 位演出與指導同台',
   synopsis:'許明德老師與門生一年一度的藝術歌曲發表會。從舒伯特、德布西到台灣藝術歌曲，每位門生唱出這一年練出來的聲音，最後由老師與門生同台唱一首〈冬夜〉。',
-  groups:[ ['演出 · 指導老師與門生', [['xu','指導老師、男中音'],['huang','聲樂（門生）'],['liang','聲樂（門生）'],['su','聲樂（門生）']]], ['音樂合作 · Music', [['wu','鋼琴合作']]] ],
+  groups:[ ['演出 · 指導老師與門生', [['xu','指導老師、男中音'],['huang','聲樂（門生）'],['liang','聲樂（門生）'],['su','聲樂（門生）']]], ['音樂合作', [['wu','鋼琴合作']]] ],
   comments:[ ['huang','聲樂（門生）','老師說這次不用唱得漂亮，要唱得像在說一件事。練了一整個秋天。','2 天前'] ] };
-PRODUCTIONS.masterclass = { id:'masterclass', title:'《聲樂大師班・門生發表》', type:'大師班', status:'開放報名', date:'2027年1月16日', short:'2027.01.16', venue:'牯嶺街小劇場二館 · 臺北', myRole:null, likes:9, liked:false, img:'theatre-seats', cast:4,
+PRODUCTIONS.masterclass = { id:'masterclass', title:'《聲樂大師班・門生發表》', type:'大師班', status:'開放報名', date:'2027年1月16日', short:'2027.01.16', venue:'牯嶺街小劇場二館 · 臺北', myRole:null, likes:9, liked:false, img:'rain-studio', cast:4,
   mentorNote:'大師班 · 許明德指導', lineageStrip:'大師班指導 <b>許明德</b> · 門生發表 <b>3 位</b>', lineageLabel:' 位指導與門生',
   synopsis:'公開大師班：許明德老師現場指導門生與旁聽學員，後半場由門生發表近期曲目，並開放提問交流。',
-  groups:[ ['指導 · Masterclass', [['xu','大師班指導']]], ['發表 · 門生', [['huang','門生發表'],['liang','門生發表'],['su','門生發表']]] ],
+  groups:[ ['指導', [['xu','大師班指導']]], ['發表 · 門生', [['huang','門生發表'],['liang','門生發表'],['su','門生發表']]] ],
   comments:[] };
 PRODUCTIONS.sketch = { id:'sketch', title:'《光影素描：畫室師生聯展》', type:'師生聯展', status:'展期中', date:'2027年1月9日—1月24日', short:'2027.01.09', venue:'臺中・宜真畫室', myRole:null, likes:14, liked:false, img:'painter-studio', cast:4,
-  mentorNote:'畫室 · 謝宜真師生聯展', lineageStrip:'指導老師 <b>謝宜真</b> 與畫室學員 <b>蔡予安、潘若寧</b>', lineageLabel:' 位師生與合作夥伴',
+  mentorNote:'畫室 · 謝宜真師生聯展', lineageStrip:'指導老師 <b class="nw">謝宜真</b> 與畫室學員 <b class="nw">蔡予安</b>、<b class="nw">潘若寧</b>', lineageLabel:' 位師生與合作夥伴',
   synopsis:'謝宜真老師與夜間畫室學員的聯展。同一組石膏像與窗光，老師和學生各自畫了三年與兩年，並排掛在一起，看光影如何被不同的手記下來。',
-  groups:[ ['指導 · 畫室老師', [['xie','指導老師、參展畫家']]], ['參展學員 · Students', [['tsai','參展學員'],['pan','參展學員']]], ['空間與視覺 · Exhibition Design', [['zhou','展覽視覺']]] ],
+  groups:[ ['指導 · 畫室老師', [['xie','指導老師、參展畫家']]], ['參展學員', [['tsai','參展學員'],['pan','參展學員']]], ['空間與視覺', [['zhou','展覽視覺']]] ],
   comments:[ ['pan','參展學員','把自己的畫掛在老師旁邊，才發現我一直在學她怎麼留白。','昨天'] ] };
-PRODUCTIONS.rain.extra = [ ['技術與製作 · Technical', [['燈光與音響','工作坊技術'],['舞台監督','呈現統籌']]] ];
+PRODUCTIONS.rain.extra = [ ['技術與製作', [['燈光與音響','工作坊技術'],['舞台監督','呈現統籌']]] ];
 
 let POSTS = [
-  { id:'m1', author:'huang', time:'5 小時前', tag:'獨唱會排練', rel:null, text:'《冬夜藝術歌曲獨唱會》第一次合樂。許老師坐在最後一排聽，唱完只說：「這句話，你是對誰說的？」我想了一整晚。', media:['vocal-hall','國家演奏廳合樂','2026.12'], prod:'wintersong', likes:21, liked:false, open:false,
+  { id:'m1', author:'huang', time:'5 小時前', tag:'獨唱會排練', rel:null, text:'《冬夜藝術歌曲獨唱會》第一次合樂。許老師坐在最後一排聽，唱完只說：「這句話，你是對誰說的？」我想了一整晚。', media:['vocal-hall','國家音樂廳合樂','2026.12'], prod:'wintersong', likes:21, liked:false, open:false,
     comments:[['su','聲樂（門生）','師姐唱德布西那段，換氣的地方好自然。']] },
   { id:'m2', author:'xu', time:'昨天', tag:'師門發表', rel:null, text:'每年冬天都和門生一起辦這場發表會。看著映彤、以安、詩涵從第一堂課唱到今天，比我自己上台還緊張。歡迎同好來聽。', media:null, prod:'wintersong', likes:33, liked:false, open:false,
     comments:[['liang','聲樂（門生）','今年一樣坐第一排幫師妹們打氣。']] },
@@ -570,6 +598,7 @@ function parseHash() {
   if (a === 'network') return { screen:'network', mode: b };
   if (a === 'explore') return { screen:'explore', mode: b };
   if (a === 'empty') return { screen:'empty' };
+  if (a === 'credits') return { screen:'credits' };
   return { screen:'feed' };
 }
 function applyRoute() {
@@ -606,7 +635,7 @@ function renderFeed() {
       '<div class="post-tag">' + esc(post.tag) + '</div>' +
       '<div class="post-text">' + esc(post.text) + '</div>' +
       (post.media ? '<div class="post-media">' + img(post.media[0], post.media[1]) + '<div class="cap"><span>' + esc(post.media[1]) + '</span><span class="num">' + esc(post.media[2]) + '</span></div></div>' : '') +
-      (pr ? '<a class="prod-ref" href="#/works/' + pr.id + '">' + img(pr.img) .replace('<img', '<img class="thumb"') + '<span><span class="t">' + pr.title + '</span><br><span class="m">' + pr.type + ' · ' + pr.venue + '</span></span><span class="arr">›</span></a>' : '') +
+      (pr ? '<a class="prod-ref" href="#/works/' + pr.id + '">' + (post.media ? '' : img(pr.img).replace('<img', '<img class="thumb"')) + '<span><span class="t">' + pr.title + '</span><br><span class="m">' + pr.type + ' · ' + pr.venue + '</span></span><span class="arr">›</span></a>' : '') +
       '<div class="actions"><button class="act ' + (post.liked ? 'is-on' : '') + '" data-like-post="' + post.id + '" aria-pressed="' + post.liked + '">' + ICON.heart + '<span>' + (post.liked ? '已致意 ' : '致意 ') + post.likes + '</span></button>' +
       '<button class="act" data-toggle-comments="' + post.id + '">' + ICON.chat + '<span>留言 ' + post.comments.length + '</span></button></div>' +
       (post.open ? '<div class="comments">' + post.comments.map(c => commentRow(c[0], c[1], c[2])).join('') +
@@ -614,12 +643,12 @@ function renderFeed() {
       '</article>';
   }).join('');
   document.getElementById('screen-feed').innerHTML =
-    '<header class="topbar"><div class="brand"><span class="mark">同<br>台</span><span class="name">同台</span></div>' +
+    '<header class="topbar"><div class="brand"><span class="mark" aria-hidden="true">同</span><span class="name">同台</span></div>' +
     '<div style="display:flex"><button class="icon-btn" data-open-composer aria-label="發布近況">' + ICON.plus + '</button><button class="icon-btn" data-toast="目前沒有未讀通知" aria-label="通知">' + ICON.bell + '</button></div></header>' +
     '<button class="composer" data-open-composer>' + avatar(PEOPLE.lin, 'sm') + '<span class="ph">記下排練、創作或演出片刻…</span><span class="cta">發布</span></button>' +
     '<div class="sec-head" style="border-top:0"><h2 class="sec-title">進行中的作品</h2><a class="sec-link" href="#/network">全部 ' + Object.keys(PRODUCTIONS).length + ' 部</a></div>' +
     '<div class="rail">' + rail + '</div>' +
-    '<div class="sec-head"><h2 class="sec-title">同台與師承近況</h2><span class="eyebrow">FOLLOWING</span></div>' +
+    '<div class="sec-head"><h2 class="sec-title">同台與師承近況</h2></div>' +
     posts + '<div class="bottom-space"></div>';
 }
 function commentRow(pid, role, text, time) {
@@ -651,7 +680,7 @@ function renderProduction() {
     groups +
     '<div id="prodComments"><div class="sec-head"><h2 class="sec-title">作品筆記與留言</h2><span class="eyebrow num">' + p.comments.length + ' 則</span></div>' +
     '<div class="pad" style="padding-bottom:20px">' + (p.comments.length ? p.comments.map(c => commentRow(c[0], c[1], c[2], c[3])).join('') : '<p class="sub" style="margin:0 0 8px">還沒有留言，留下第一句致意吧。</p>') +
-    '<div class="c-form"><input class="c-input" id="pci" placeholder="在' + p.title + '留下筆記或致意…" /><button class="c-send" data-send-prod="' + p.id + '">送出</button></div></div></div>';
+    '<div class="c-form"><input class="c-input" id="pci" placeholder="留下筆記或致意…" /><button class="c-send" data-send-prod="' + p.id + '">送出</button></div></div></div>';
 }
 
 /* ---------- Profile ---------- */
@@ -694,10 +723,11 @@ function renderProfile() {
     '<div class="btn-row">' + actions + '</div>' +
     lineage +
     relation +
-    '<div class="sec-head"><h2 class="sec-title">作品集與紀錄</h2><span class="eyebrow">FOLIO</span></div>' +
+    '<div class="sec-head"><h2 class="sec-title">作品集與紀錄</h2></div>' +
     '<div class="folio">' + u.folio.map(f => '<figure>' + img(f[2], f[0]) + '<figcaption><div class="ft">' + f[0] + '</div><div class="fc">' + f[1] + '</div></figcaption></figure>').join('') + '</div>' +
     '<div class="sec-head"><h2 class="sec-title">作品資歷</h2><span class="eyebrow num">' + u.credits.length + ' 部</span></div>' +
     '<div class="list">' + (u.credits.length ? u.credits.map(c => { const pr = PRODUCTIONS[c[0]]; return '<a class="row" href="#/works/' + c[0] + '"><span class="yr num" style="width:40px">' + c[1] + '</span>' + img(pr.img).replace('<img', '<img style="width:44px;height:44px;object-fit:cover"') + '<span class="main"><span class="t">' + pr.title + '</span><br><span class="m">' + c[2] + ' · ' + pr.type + '</span></span><span class="arr">›</span></a>'; }).join('') : '<div class="row"><span class="m">尚未登錄作品</span></div>') + '</div>' +
+    (self ? '<div class="credits-link"><a href="#/credits">照片出處</a></div>' : '') +
     '<div class="bottom-space"></div>';
 }
 
@@ -718,12 +748,12 @@ function renderNetwork() {
       prods.map(p => { const me = prodMembers(p).find(m => m[0] === cur.id); return banner(p, p.type, cur.name + '擔任 ' + me[1]) +
         '<div class="peers">' + prodMembers(p).filter(m => m[0] !== cur.id).map(m => '<a class="peer" href="' + hrefPerson(m[0]) + '">' + avatar(PEOPLE[m[0]], 'sm') + '<span><span class="pn">' + PEOPLE[m[0]].name + '</span><br><span class="pr">' + m[1] + '</span></span></a>').join('') + '</div><div class="node-gap"></div>'; }).join('');
   } else if (state.netMode === 'lineage') {
-    body = '<div class="legend"><span><i style="border-color:#D9C7A6;background:#F5EFE4"></i>指導老師</span><span><i style="border-color:#B9CCCA;background:#EBF1F0"></i>門生</span><span><i style="border-color:#CFC3B3;background:#F2EFEA"></i>同門</span><span>✓ 雙方已確認</span></div>' +
+    body = '<div class="legend"><span class="rbadge teacher">指導老師</span><span class="rbadge student">門生</span><span class="rbadge fellow">同門</span><span>✓ 雙方已確認</span></div>' +
       '<div class="lin-note">師承與指導是作品以外的另一種連結：課堂、大師班與畫室裡的老師和學生，也會在這裡被記下來。</div>' +
       LINEAGES.map(L => { const t = PEOPLE[L.mentor]; const sts = studentsOf(L.mentor);
         return '<a class="lin-head" href="' + hrefPerson(t.id) + '">' + img(L.img) + '<div class="scrim"></div><div class="in">' + avatar(t, 'lg') + '<div><div class="k">' + L.kicker + '</div><div class="t">' + L.title + '</div><div class="m">' + t.roles.join('・') + ' · ' + t.city + ' · ' + sts.length + ' 位門生</div></div></div></a>' +
           '<div class="sub-h"><span>門生與同門</span><span class="eyebrow num">' + sts.length + ' 位</span></div><div class="list">' +
-          sts.map(m => { const q = PEOPLE[m.student]; const fellow = sts.length > 1 ? ' · 同門 ' + (sts.length - 1) + ' 人' : ''; return '<a class="row lin-row" href="' + hrefPerson(q.id) + '">' + avatar(q) + '<span class="main"><span class="nm">' + q.name + '<span class="rbadge student">門生</span></span><br><span class="rl">' + m.field + ' · ' + m.period + '（' + m.years + '）' + fellow + '</span></span><span class="ok-s">✓ 雙方已確認</span><span class="arr">›</span></a>'; }).join('') + '</div>' +
+          sts.map(m => { const q = PEOPLE[m.student]; const fellow = sts.length > 1 ? '<span class="nw sep"> · 同門 ' + (sts.length - 1) + ' 人</span>' : ''; return '<a class="row lin-row" href="' + hrefPerson(q.id) + '">' + avatar(q) + '<span class="main"><span class="nm">' + q.name + '<span class="rbadge student">門生</span></span><br><span class="rl">' + m.field + ' · <span class="nw">' + m.period + '</span>' + fellow + '</span></span><span class="ok-s">✓ 雙方已確認</span><span class="arr">›</span></a>'; }).join('') + '</div>' +
           '<div class="sub-h"><span>共同發表與展演</span><span class="eyebrow num">' + L.events.length + ' 場</span></div><div class="list">' +
           L.events.map(eid => { const pr = PRODUCTIONS[eid]; return '<a class="row" href="#/works/' + eid + '">' + img(pr.img).replace('<img', '<img style="width:48px;height:48px;object-fit:cover"') + '<span class="main"><span class="t" style="font-family:var(--serif);font-size:16px;font-weight:600">' + pr.title + '</span><br><span class="m">' + pr.type + ' · ' + pr.venue + '</span></span><span class="yr num">' + pr.short.slice(0,4) + '</span><span class="arr">›</span></a>'; }).join('') + '</div><div class="node-gap"></div>'; }).join('');
   } else {
@@ -760,7 +790,7 @@ function renderExplore() {
     list = '<div class="count">共 ' + arr.length + ' 部作品</div>' + arr.map(p => '<a class="work-card" href="#/works/' + p.id + '">' + img(p.img, p.title) + '<div class="scrim"></div><span class="tag">' + p.status + '</span><div class="in"><div class="eyebrow eyebrow-light">' + p.type + '</div><div class="t">' + p.title + '</div><div class="m num">' + p.date + ' · ' + p.venue + '</div></div></a>').join('');
   }
   document.getElementById('screen-explore').innerHTML =
-    '<header class="topbar"><span class="page-title">探索</span><span class="eyebrow">跨領域名錄</span></header>' +
+    '<header class="topbar"><span class="page-title">探索</span></header>' +
     '<div class="tabs" role="tablist"><button class="tab ' + (state.expMode === 'people' ? 'is-active' : '') + '" data-exp-mode="people">找同行</button><button class="tab ' + (state.expMode === 'works' ? 'is-active' : '') + '" data-exp-mode="works">看作品</button></div>' +
     '<div class="search"><input type="search" id="expSearch" placeholder="搜尋姓名、職務、城市或作品…" value="' + esc(state.expQuery) + '" /></div>' +
     '<div class="chips">' + cats.map(c => '<button class="chip-f ' + (state.expFilter === c ? 'is-active' : '') + '" data-exp-filter="' + c + '">' + c + '</button>').join('') + '</div>' + list + '<div class="bottom-space"></div>';
@@ -771,9 +801,32 @@ function renderExplore() {
 /* ---------- Empty ---------- */
 function renderEmpty() {
   document.getElementById('screen-empty').innerHTML =
-    '<header class="topbar"><button class="icon-btn" data-back aria-label="返回">' + ICON.back + '</button><span class="page-title">新進工作者首頁</span><span class="eyebrow">空狀態</span></header>' +
-    '<div class="empty"><img class="empty-img" src="' + IMG + 'rain-studio.jpg" alt="" /><h2>你的第一場同台，從這裡開始</h2><p>在同台，不需要先寄出好友邀請。只要認領或建立你參與過的演出、展覽、課程或工作坊，名單上的幕前幕後夥伴就會自動與你相連。</p>' +
+    '<header class="topbar"><button class="icon-btn" data-back aria-label="返回">' + ICON.back + '</button><span class="page-title">新進工作者首頁</span></header>' +
+    '<div class="empty"><img class="empty-img" src="' + IMG + 'dance-rehearsal.jpg" alt="" /><h2>你的第一場同台，從這裡開始</h2><p>在同台，不需要先寄出好友邀請。只要認領或建立你參與過的演出、展覽、課程或工作坊，名單上的幕前幕後夥伴就會自動與你相連。</p>' +
     '<a class="btn solid" href="#/explore/works">搜尋並認領參與過的作品</a><button class="btn line" data-toast="已開啟建立作品草稿流程">建立第一部作品或展覽</button></div>';
+}
+
+
+/* ---------- Photo credits ---------- */
+const PHOTO_CREDITS = [
+  ['vocal-hall', 'Taipei concert hall inside.png', 'Bpp88520', 'CC0', 'http://creativecommons.org/publicdomain/zero/1.0/deed.en', 'https://commons.wikimedia.org/wiki/File:Taipei_concert_hall_inside.png'],
+  ['dance-stage', 'Cloud Gate Theater interior 03.jpg', 'Tzuhsun Hsu', 'CC BY-SA 2.0', 'https://creativecommons.org/licenses/by-sa/2.0', 'https://commons.wikimedia.org/wiki/File:Cloud_Gate_Theater_interior_03.jpg'],
+  ['dance-rehearsal', 'Studio4.FotoCamillaStorvollen.jpg', 'Camilla Storvollen', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Studio4.FotoCamillaStorvollen.jpg'],
+  ['rain-studio', '牯嶺街小劇場 7094.jpg', '林高志', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:%E7%89%AF%E5%B6%BA%E8%A1%97%E5%B0%8F%E5%8A%87%E5%A0%B4_7094.jpg'],
+  ['painter-studio', 'Studio rysunku.jpg', 'MałgorzataKram', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Studio_rysunku.jpg'],
+  ['gallery-foyer', 'Lisboa, Atelier, 2023.jpg', 'IOPSS', 'CC BY-SA 4.0', 'https://creativecommons.org/licenses/by-sa/4.0', 'https://commons.wikimedia.org/wiki/File:Lisboa,_Atelier,_2023.jpg'],
+  ['theatre-seats', 'Derby Theatre Auditorium.jpg', 'Derby Theatre', 'CC BY-SA 3.0', 'https://creativecommons.org/licenses/by-sa/3.0', 'https://commons.wikimedia.org/wiki/File:Derby_Theatre_Auditorium.jpg'],
+  ['backstage-lights', 'Electric flown in.jpg', 'User:Catsquisher', 'Public domain', 'https://commons.wikimedia.org/wiki/File:Electric_flown_in.jpg', 'https://commons.wikimedia.org/wiki/File:Electric_flown_in.jpg']
+];
+function renderCredits() {
+  document.getElementById('screen-credits').innerHTML =
+    '<header class="topbar"><button class="icon-btn" data-back aria-label="返回">' + ICON.back + '</button><span class="page-title">照片出處</span></header>' +
+    '<div class="credits"><p class="credits-intro">本雛形的背景照片皆為真實攝影作品，取自 Wikimedia Commons，並經裁切、縮放與調色。人物與作品皆為虛構示範，照片中的場地與人物不代表站上的成員。</p>' +
+    PHOTO_CREDITS.map(c => '<div class="credit">' + img(c[0]).replace('<img', '<img class="credit-thumb"') +
+      '<div class="credit-txt"><div class="ct">' + esc(c[1]) + '</div><div class="cm">作者：' + esc(c[2]) + '</div>' +
+      '<div class="cm">授權：<a href="' + c[4] + '" target="_blank" rel="noopener">' + esc(c[3]) + '</a> · <a href="' + c[5] + '" target="_blank" rel="noopener">原始頁面</a></div></div></div>').join('') +
+    '<p class="credits-note">CC BY-SA 照片依原授權使用；修改：經裁切、縮放與調色。</p></div>' +
+    '<div class="bottom-space"></div>';
 }
 
 /* ---------- Render all ---------- */
@@ -790,6 +843,7 @@ function renderAll() {
   if (state.screen === 'network') renderNetwork();
   if (state.screen === 'explore') renderExplore();
   if (state.screen === 'empty') renderEmpty();
+  if (state.screen === 'credits') renderCredits();
 }
 
 /* ---------- Interactions (event delegation) ---------- */
